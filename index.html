@@ -224,7 +224,7 @@ html.cc:not(.off-cursor),html.cc:not(.off-cursor) a,html.cc:not(.off-cursor) but
 html.off-grid .bg-grid,html.off-particles #particles,html.off-stars #stars,html.off-progress #scrollProgress,html.off-intro #intro{display:none}
 html.off-vignette body::before,html.off-grain body::after,html.off-shine .btn-grad::after,html.off-cursor .cur-dot,html.off-cursor .cur-ring{display:none}
 html.off-gradanim .grad-anim{animation:none;background-position:0 0}
-html.off-sec_marquee [data-sec=marquee],html.off-sec_zalety [data-sec=zalety],html.off-sec_kroki [data-sec=kroki],html.off-sec_mapa [data-sec=mapa],
+html.off-sec_kategorie [data-sec=kategorie],html.off-sec_marquee [data-sec=marquee],html.off-sec_zalety [data-sec=zalety],html.off-sec_kroki [data-sec=kroki],html.off-sec_mapa [data-sec=mapa],
 html.off-sec_sklepy [data-sec=sklepy],html.off-sec_galeria [data-sec=galeria],html.off-sec_oferta [data-sec=oferta],html.off-sec_faq [data-sec=faq]{display:none}
 .ico-tile{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:var(--a1)}
 .ico-tile.font-display{color:var(--txt)}
@@ -235,9 +235,71 @@ html.off-sec_sklepy [data-sec=sklepy],html.off-sec_galeria [data-sec=galeria],ht
 #panelModal:not(.hidden){animation:pfade .25s ease}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
 </style>
+<style id="v3-css">
+/* INTRO 3.0 */
+#intro{position:fixed;inset:0;z-index:300;cursor:pointer;overflow:hidden;background:transparent;clip-path:none;transition:none}
+body.intro-done #intro{clip-path:none;opacity:1;pointer-events:none;visibility:hidden;transition:visibility 0s 1.3s}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(circle at var(--ox) 50%,#0d1024,#000 70%);transition:transform 1.15s cubic-bezier(.8,0,.15,1) .12s}
+.door.l{left:0;--ox:100%;border-right:1px solid var(--a1);box-shadow:0 0 40px var(--a1)}
+.door.r{right:0;--ox:0%;border-left:1px solid var(--a2);box-shadow:0 0 40px var(--a2)}
+body.intro-done .door.l{transform:translateX(-102%)} body.intro-done .door.r{transform:translateX(102%)}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
+.intro-ui{position:absolute;left:0;right:0;bottom:11%;display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .35s,transform .5s}
+body.intro-done :is(#introCanvas,.intro-ui,.intro-skip,.intro-flash){opacity:0}
+body.intro-done .intro-ui{transform:translateY(30px)}
+#introName{font-size:clamp(1.3rem,4vw,2.4rem);opacity:0;animation:inName 1s cubic-bezier(.2,1,.2,1) 2.1s forwards;text-align:center;padding:0 20px}
+@keyframes inName{from{opacity:0;letter-spacing:.5em;filter:blur(14px)}to{opacity:1;letter-spacing:.01em;filter:none}}
+.intro-bar{width:min(320px,70vw)} .intro-bar>span{animation-duration:3.6s}
+.intro-skip{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#aab;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:8px 16px}
+.intro-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff,transparent 60%);opacity:0;animation:flash .8s ease-out 2s}
+@keyframes flash{0%{opacity:0;transform:scale(.2)}20%{opacity:.8}100%{opacity:0;transform:scale(2.5)}}
+body.intro-done .intro-item{animation:rise3 1.2s cubic-bezier(.2,1,.2,1) forwards;animation-delay:calc(.55s + var(--d,0)*.13s)}
+@keyframes rise3{0%{opacity:0;transform:perspective(900px) translateY(70px) rotateX(-45deg);filter:blur(14px)}100%{opacity:1;transform:none;filter:none}}
+body.intro-done .hero-visual{animation:hv 1.7s cubic-bezier(.2,1,.2,1) .6s both}
+@keyframes hv{from{opacity:0;transform:perspective(1200px) translateX(90px) rotateY(-38deg) scale(.7);filter:blur(18px)}to{opacity:1;transform:none;filter:none}}
+body.intro-done header{animation:drop 1s cubic-bezier(.2,1.3,.3,1) .5s both}
+@keyframes drop{from{transform:translateY(-120%);opacity:0}}
+/* kategorie */
+.cat-tile{position:relative;overflow:hidden;text-align:left;border-radius:1.4rem;padding:1.1rem;background:rgba(10,11,18,.75);border:1px solid rgba(255,255,255,.08);transition:transform .25s,border-color .3s,box-shadow .3s;transform-style:preserve-3d}
+.cat-tile:hover{border-color:var(--c);box-shadow:0 18px 50px -22px var(--c)}
+.cat-tile::before{content:"";position:absolute;width:120px;height:120px;right:-40px;top:-40px;border-radius:99px;background:var(--c);filter:blur(45px);opacity:.28;transition:opacity .3s}
+.cat-tile:hover::before{opacity:.6}
+.cat-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);flex-shrink:0;transition:transform .45s cubic-bezier(.2,2,.4,1)}
+.cat-tile:hover .cat-ic{transform:rotate(-8deg) scale(1.12)}
+.cat-ic svg{width:22px;height:22px}
+/* panel */
+#panelNav .tab-btn.hidden{display:none!important}
+#panelModal{background:radial-gradient(900px 500px at 100% -10%,rgba(var(--a2c),.13),transparent 60%),radial-gradient(900px 600px at 0 110%,rgba(var(--a1c),.14),transparent 60%),#050507}
+.pane:not(.hidden){animation:paneIn .45s cubic-bezier(.2,1,.2,1)}
+@keyframes paneIn{from{opacity:0;transform:translateY(18px)}}
+.box{border-radius:1.25rem;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.075);padding:1.25rem}
+.stat{position:relative;overflow:hidden;transition:transform .25s,border-color .25s}.stat:hover{transform:translateY(-3px);border-color:rgba(var(--a1c),.4)}
+.stat::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad)}
+.mini{font-size:11px;font-weight:700;padding:.4rem .7rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#e7e9f5;white-space:nowrap}
+.mini:hover{background:rgba(255,255,255,.12)} .mini.red{color:#fda4af;border-color:rgba(244,63,94,.3);background:rgba(244,63,94,.1)}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:150px;min-width:0}
+.bar-col i{display:block;width:100%;max-width:42px;border-radius:8px 8px 3px 3px;background:var(--grad);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,1,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.perm{display:flex;gap:.7rem;align-items:flex-start;padding:.8rem;border-radius:.9rem;border:1px solid rgba(255,255,255,.09);cursor:pointer;font-size:12px}
+.perm:has(input:checked){border-color:var(--a1);background:rgba(var(--a1c),.1)}
+.perm input{margin-top:2px;accent-color:var(--a1)}
+/* edycja na stronie */
+#editBar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:55;display:none;gap:8px;align-items:center;padding:10px 12px;border-radius:16px;background:#0b0c14;border:1px solid var(--a1);box-shadow:0 20px 60px -10px #000;white-space:nowrap}
+body.editing #editBar{display:flex}
+@media(min-width:1024px){#editBar{bottom:20px}}
+body.editing [data-path]{outline:1.5px dashed rgba(var(--a1c),.75);outline-offset:3px;cursor:text;border-radius:4px;-webkit-text-fill-color:currentColor}
+body.editing [data-path]:focus{outline:2px solid var(--a2);background:rgba(var(--a2c),.1)}
+body.editing [data-img]{outline:2px dashed var(--a2);outline-offset:-6px;cursor:pointer}
+body.editing .grad-anim,body.editing .grad-text{-webkit-text-fill-color:var(--a1)}
+body.editing .marquee{animation-play-state:paused}
+body.editing .faq-a{grid-template-rows:1fr}
+body.editing .reveal{opacity:1;transform:none}
+#dlg{z-index:120}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
 <script id="upgrade-head">
 (function(){
-var D={"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#000000", "txt": "#ffffff", "glass": 72, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true}, R=document.documentElement;
+var D={"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#000000", "txt": "#ffffff", "glass": 72, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kategorie": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true}, R=document.documentElement;
 function rgb(h){h=String(h||'#000').replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16)||0;return [n>>16&255,n>>8&255,n&255];}
 window.__txt=function(){var t=window.__T||{};document.querySelectorAll('[data-t]').forEach(function(el){
  var p=el.dataset.t.split('.'),v=(t[p[0]]||{})[p[1]];if(el.dataset.o===undefined)el.dataset.o=el.textContent;el.textContent=v?v:el.dataset.o;});};
@@ -278,29 +340,76 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
 
     <!-- INTRO -->
     <div id="intro" title="Kliknij, aby pominąć">
-        <div class="intro-burst"></div>
-        <div class="intro-ring mb-8"><div class="intro-core"><span id="introLogo" class="font-display font-extrabold text-4xl grad-anim">CH</span></div></div>
-        <h1 id="introName" class="font-display font-extrabold text-white text-2xl sm:text-4xl tracking-tight text-center px-6 mb-6" style="perspective:600px">Centrum Handlowe OB</h1>
-        <div class="intro-bar"><span></span></div>
-        <p class="mt-4 text-[10px] uppercase tracking-[.35em] text-slate-500 font-bold">Otwieramy drzwi…</p>
+        <div class="door l"></div><div class="door r"></div>
+        <canvas id="introCanvas"></canvas>
+        <div class="intro-flash"></div>
+        <span class="intro-skip">Pomiń ➜</span>
+        <div class="intro-ui">
+            <h1 id="introName" class="font-display font-bold text-white">Centrum Handlowe OB</h1>
+            <div class="intro-bar"><span></span></div>
+            <p class="text-[10px] uppercase tracking-[.35em] text-slate-500 font-bold">Otwieramy drzwi…</p>
+        </div>
     </div>
     <script>
-        // Intro działa niezależnie od Firebase
-        (function () {
-            document.body.classList.add('intro-lock');
-            var name = document.getElementById('introName');
-            var txt = name.textContent; name.textContent = '';
-            txt.split('').forEach(function (ch, i) {
-                var s = document.createElement('span'); s.className = 'intro-letter';
-                s.style.animationDelay = (0.15 + i * 0.035) + 's';
-                s.innerHTML = ch === ' ' ? '&nbsp;' : ch; name.appendChild(s);
-            });
-            var done = false;
-            function finish() { if (done) return; done = true; document.body.classList.add('intro-done'); document.body.classList.remove('intro-lock'); }
+    // Intro działa niezależnie od bazy danych
+    (function () {
+        var el = document.getElementById('intro'), c = document.getElementById('introCanvas'), body = document.body, run = 0, timer;
+        function play() {
+            var id = ++run; clearTimeout(timer);
             var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            setTimeout(finish, (reduced || document.documentElement.classList.contains('off-intro')) ? 50 : 2100);
-            document.getElementById('intro').addEventListener('click', finish);
-        })();
+            if (reduced || document.documentElement.classList.contains('off-intro')) { body.classList.add('intro-done'); return; }
+            var logo = 'CH', name = '';
+            try { var s = JSON.parse(localStorage.getItem('chob_brand')) || {}; logo = s.logo || logo; name = s.name || ''; } catch (e) {}
+            if (name) document.getElementById('introName').textContent = name;
+            el.style.display = 'none'; void el.offsetWidth; el.style.display = '';
+            body.classList.remove('intro-done'); body.classList.add('intro-lock');
+            var W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2), x = c.getContext('2d');
+            c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+            var css = getComputedStyle(document.documentElement), A = css.getPropertyValue('--a1').trim() || '#38b6ff', B = css.getPropertyValue('--a2').trim() || '#ff4d9d';
+            // piksele logo -> bloki
+            var o = document.createElement('canvas'); o.width = 360; o.height = 170; var q = o.getContext('2d');
+            q.fillStyle = '#fff'; q.font = '900 140px Sora, Arial, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(logo, 180, 88, 340);
+            var px = q.getImageData(0, 0, 360, 170).data, step = 8, scale = Math.min(W * .8 / 360, H * .42 / 170, 2.4), blocks = [];
+            for (var j = 0; j < 170; j += step) for (var i = 0; i < 360; i += step) if (px[(j * 360 + i) * 4 + 3] > 128) {
+                var an = Math.random() * 6.283, r = Math.max(W, H) * (.6 + Math.random() * .6);
+                blocks.push({ tx: W / 2 + (i - 180) * scale, ty: H * .42 + (j - 85) * scale, sx: W / 2 + Math.cos(an) * r, sy: H / 2 + Math.sin(an) * r, dl: Math.random() * .55 + i / 360 * .3, col: i < 180 ? A : B, vx: (Math.random() - .5) * 16, vy: (Math.random() - .8) * 14 });
+            }
+            var stars = []; for (var k = 0; k < (W < 640 ? 140 : 320); k++) stars.push({ x: (Math.random() - .5) * 2, y: (Math.random() - .5) * 2, z: Math.random() });
+            var t0 = performance.now(), size = step * scale * .82;
+            (function frame(now) {
+                if (id !== run) return;
+                var t = Math.max(0, (now - t0) / 1000);
+                x.clearRect(0, 0, W, H);
+                var speed = t < 1.7 ? .004 + t * .009 : .003;
+                stars.forEach(function (s, n) {
+                    var pz = s.z; s.z -= speed; if (s.z <= .02) { s.z = 1; pz = 1; }
+                    var f = .35; x.strokeStyle = n % 2 ? A : B; x.globalAlpha = (1 - s.z) * .8; x.lineWidth = (1 - s.z) * 2.2;
+                    x.beginPath(); x.moveTo(W / 2 + s.x / pz * W * f, H / 2 + s.y / pz * H * f); x.lineTo(W / 2 + s.x / s.z * W * f + .5, H / 2 + s.y / s.z * H * f); x.stroke();
+                });
+                // fale uderzeniowe po złożeniu
+                [0, .18, .36].forEach(function (off, n) { var p = (t - 2 - off) / 1.1; if (p > 0 && p < 1) { x.globalAlpha = (1 - p) * .7; x.strokeStyle = n % 2 ? B : A; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, H * .42, p * Math.max(W, H) * .7, 0, 6.283); x.stroke(); } });
+                blocks.forEach(function (b) {
+                    var p = Math.min(1, Math.max(0, (t - .35 - b.dl) / 1.05)), e = 1 - Math.pow(1 - p, 4);
+                    var X = b.sx + (b.tx - b.sx) * e, Y = b.sy + (b.ty - b.sy) * e, boom = Math.max(0, t - 3.55);
+                    X += b.vx * boom * boom * 140; Y += b.vy * boom * boom * 140;
+                    var sz = size * (1 + (1 - e) * 2) * (1 + Math.max(0, .25 - Math.abs(t - 2.1)) * 1.4);
+                    x.save(); x.translate(X, Y); x.rotate((1 - e) * 4 + boom * b.vx * .4); x.globalAlpha = p;
+                    x.fillStyle = b.col; x.fillRect(-sz / 2, -sz / 2, sz, sz);
+                    x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(-sz / 2, -sz / 2, sz, sz * .22);
+                    x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(-sz / 2, sz * .28, sz, sz * .22);
+                    x.restore();
+                });
+                x.globalAlpha = 1;
+                if (t < 5.4) requestAnimationFrame(frame);
+            })(t0);
+            timer = setTimeout(finish, 4000);
+        }
+        function finish() { clearTimeout(timer); body.classList.add('intro-done'); body.classList.remove('intro-lock'); }
+        el.addEventListener('click', finish);
+        addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Enter') { if (!body.classList.contains('intro-done')) finish(); } });
+        window.__intro = play;
+        play();
+    })();
     </script>
 
     <!-- NAWIGACJA -->
@@ -309,7 +418,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             <a href="#home" class="flex items-center gap-3 min-w-0">
                 <span id="brandLogo" class="w-10 h-10 rounded-xl grad-bg flex items-center justify-center font-display font-extrabold text-white shadow-[0_0_24px_rgba(56,182,255,.55)] overflow-hidden flex-shrink-0">CH</span>
                 <span class="min-w-0">
-                    <span data-s="nazwa" class="block font-display font-bold text-white tracking-tight truncate leading-tight">Centrum Handlowe OB</span>
+                    <span data-path="nazwa" data-s="nazwa" class="block font-display font-bold text-white tracking-tight truncate leading-tight">Centrum Handlowe OB</span>
                     <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest">
                         <span id="centerStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                         <span id="centerStatusText" class="text-emerald-400">Otwarte</span>
@@ -318,10 +427,10 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             </a>
 
             <div class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-400">
-                <a href="#home" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Start</a>
-                <a href="#sklepy" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Sklepy</a>
-                <a href="#oferta" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Wynajem</a>
-                <a href="#faq" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">FAQ</a>
+                <a href="#home" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><span data-path="napisy.nav1">Start</span></a>
+                <a href="#sklepy" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><span data-path="napisy.nav2">Sklepy</span></a>
+                <a href="#oferta" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><span data-path="napisy.nav3">Wynajem</span></a>
+                <a href="#faq" class="px-3 py-2 rounded-lg hover:text-white hover:bg-white/5 transition"><span data-path="napisy.nav4">FAQ</span></a>
             </div>
 
             <div class="flex items-center gap-2">
@@ -352,10 +461,10 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <span class="w-11 h-11 rounded-xl ico-tile flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h3 id="annTitle" class="font-display font-bold text-white">Informacja</h3>
-                            <span id="annTag" class="px-2 py-0.5 rounded-md text-[9px] font-black tracking-widest uppercase bg-pink-500/15 text-pink-300 border border-pink-500/30">WAŻNE</span>
+                            <h3 id="annTitle" data-path="ogloszenie.tytul" class="font-display font-bold text-white">Informacja</h3>
+                            <span id="annTag" data-path="ogloszenie.etykieta" class="px-2 py-0.5 rounded-md text-[9px] font-black tracking-widest uppercase bg-pink-500/15 text-pink-300 border border-pink-500/30">WAŻNE</span>
                         </div>
-                        <p id="annText" class="text-sm text-slate-400 mt-0.5"></p>
+                        <p id="annText" data-path="ogloszenie.tresc" class="text-sm text-slate-400 mt-0.5"></p>
                     </div>
                 </div>
                 <a href="#sklepy" class="sm:ml-auto px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 whitespace-nowrap text-center transition">Zobacz boksy →</a>
@@ -367,18 +476,18 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             <div class="lg:col-span-6">
                 <span class="intro-item inline-flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full glass text-[11px] font-bold uppercase tracking-widest text-violet-200 mb-7" style="--d:0">
                     <span class="w-1.5 h-1.5 rounded-full" style="background:var(--a2)"></span>
-                    <span id="heroBadge">Budowa nowego centrum</span>
+                    <span id="heroBadge" data-path="hero.badge">Budowa nowego centrum</span>
                 </span>
                 <h1 class="font-display text-[2.4rem] leading-[1.05] sm:text-6xl xl:text-7xl font-extrabold text-white tracking-tight mb-6">
-                    <span id="heroTitle1" class="intro-item block" style="--d:1">Nowe, najlepsze</span>
-                    <span id="heroTitle2" class="intro-item block grad-anim pb-1" style="--d:2">Centrum Handlowe</span>
+                    <span id="heroTitle1" data-path="hero.tytul1" class="intro-item block" style="--d:1">Nowe, najlepsze</span>
+                    <span id="heroTitle2" data-path="hero.tytul2" class="intro-item block grad-anim pb-1" style="--d:2">Centrum Handlowe</span>
                 </h1>
-                <p id="heroDesc" class="intro-item text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mb-8" style="--d:3">Pierwsze centrum handlowe na trybie OneBlock, Anarchia.GG.</p>
+                <p id="heroDesc" data-path="hero.opis" class="intro-item text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mb-8" style="--d:3">Pierwsze centrum handlowe na trybie OneBlock, Anarchia.GG.</p>
 
                 <div class="intro-item glass rounded-2xl p-2 pl-4 flex items-center gap-3 w-full sm:max-w-md mb-4 sm:mb-6" style="--d:4">
                     <div class="min-w-0 flex-1">
-                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500">Teleport do centrum</span>
-                        <code id="warpCmd" class="block font-mono font-bold text-cyan-300 truncate">/is warp kubagood</code>
+                        <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-500"><span data-path="napisy.tp">Teleport do centrum</span></span>
+                        <code id="warpCmd" data-path="hero.komenda" class="block font-mono font-bold text-cyan-300 truncate">/is warp kubagood</code>
                     </div>
                     <button data-action="copy-warp" class="px-4 py-2.5 rounded-xl btn-grad text-white text-xs font-bold flex items-center gap-1.5 flex-shrink-0">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -387,21 +496,21 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 </div>
 
                 <div class="intro-item grid grid-cols-2 sm:flex sm:flex-wrap gap-3" style="--d:5">
-                    <a data-t="przyciski.btn1" href="#sklepy" class="px-6 py-3 rounded-xl bg-white text-ink-950 text-sm font-bold hover:bg-slate-200 transition text-center">Przeglądaj sklepy</a>
-                    <a data-t="przyciski.btn2" href="#oferta" class="px-6 py-3 rounded-xl border border-white/15 hover:border-violet-400/60 text-white text-sm font-bold transition text-center">Wynajmij lokal</a>
+                    <a data-t="przyciski.btn1" data-path="teksty.przyciski.btn1" href="#sklepy" class="px-6 py-3 rounded-xl bg-white text-ink-950 text-sm font-bold hover:bg-slate-200 transition text-center">Przeglądaj sklepy</a>
+                    <a data-t="przyciski.btn2" data-path="teksty.przyciski.btn2" href="#oferta" class="px-6 py-3 rounded-xl border border-white/15 hover:border-violet-400/60 text-white text-sm font-bold transition text-center">Wynajmij lokal</a>
                 </div>
             </div>
 
-            <div class="lg:col-span-6 relative hero-visual" id="heroVisual">
+            <div data-img-wrap class="lg:col-span-6 relative hero-visual" id="heroVisual">
                 <div class="absolute -inset-6 grad-bg opacity-25 blur-3xl rounded-[3rem]"></div>
                 <div id="heroTilt" class="relative rounded-[2rem] p-[1.5px] grad-bg shadow-2xl transition-transform duration-300 ease-out" style="transform-style:preserve-3d">
                     <div class="rounded-[calc(2rem-1.5px)] overflow-hidden bg-ink-900 aspect-[4/3] relative">
-                        <img id="heroImage" src="https://imgur.com/oAN3zRr.png" alt="Centrum handlowe" class="w-full h-full object-cover scale-105">
+                        <img id="heroImage" data-img="hero.obraz" src="https://imgur.com/oAN3zRr.png" alt="Centrum handlowe" class="w-full h-full object-cover scale-105">
                         <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-transparent"></div>
                         <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 grid grid-cols-3 gap-2">
-                            <div class="glass rounded-xl p-2.5 sm:p-3 text-center"><div id="statShops" class="font-display text-xl sm:text-2xl font-extrabold text-white">0</div><div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 font-bold">Lokali</div></div>
-                            <div class="glass rounded-xl p-2.5 sm:p-3 text-center"><div id="statOpen" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-300">0</div><div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 font-bold">Otwartych</div></div>
-                            <div class="glass rounded-xl p-2.5 sm:p-3 text-center"><div id="statSoon" class="font-display text-xl sm:text-2xl font-extrabold text-pink-300">0</div><div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 font-bold">Wkrótce</div></div>
+                            <div class="glass rounded-xl p-2.5 sm:p-3 text-center"><div id="statShops" class="font-display text-xl sm:text-2xl font-extrabold text-white">0</div><div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 font-bold"><span data-path="napisy.st1">Lokali</span></div></div>
+                            <div class="glass rounded-xl p-2.5 sm:p-3 text-center"><div id="statOpen" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-300">0</div><div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 font-bold"><span data-path="napisy.st2">Otwartych</span></div></div>
+                            <div class="glass rounded-xl p-2.5 sm:p-3 text-center"><div id="statSoon" class="font-display text-xl sm:text-2xl font-extrabold text-pink-300">0</div><div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 font-bold"><span data-path="napisy.st3">Wkrótce</span></div></div>
                         </div>
                     </div>
                 </div>
@@ -413,11 +522,20 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             <div id="marqueeTrack" class="marquee flex w-max gap-10 font-display font-bold text-lg sm:text-2xl text-slate-500 whitespace-nowrap"></div>
         </div>
 
+        <!-- KATEGORIE -->
+        <section class="mb-24" data-sec="kategorie">
+            <div class="reveal text-center mb-8">
+                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-path="napisy.katE">Branże</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1" data-path="napisy.katH">Kategorie lokali</h2>
+            </div>
+            <div id="catGrid" class="reveal stagger grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3"></div>
+        </section>
+
         <!-- ZALETY -->
         <section class="mb-24">
             <div class="reveal text-center max-w-2xl mx-auto mb-10">
-                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="zalety.e">Dlaczego my</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="zalety.h">Więcej niż zwykły rynek</h2>
+                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="zalety.e" data-path="teksty.zalety.e">Dlaczego my</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="zalety.h" data-path="teksty.zalety.h">Więcej niż zwykły rynek</h2>
             </div>
             <div id="featuresGrid" class="reveal stagger grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </section>
@@ -426,30 +544,11 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         <section class="mb-24">
             <div class="reveal grid lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-4">
-                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="kroki.e">Jak to działa</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1 mb-3" data-t="kroki.h">3 kroki do zakupów</h2>
-                    <p class="text-slate-400 text-sm">Nie musisz nic instalować. Wystarczy jedna komenda na serwerze.</p>
+                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="kroki.e" data-path="teksty.kroki.e">Jak to działa</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1 mb-3" data-t="kroki.h" data-path="teksty.kroki.h">3 kroki do zakupów</h2>
+                    <p class="text-slate-400 text-sm"><span data-path="napisy.krokiOpis">Nie musisz nic instalować. Wystarczy jedna komenda na serwerze.</span></p>
                 </div>
-                <div class="lg:col-span-8 stagger reveal grid sm:grid-cols-3 gap-4">
-                    <div class="spot lift glass rounded-3xl p-6 relative">
-                        <span class="absolute top-4 right-5 font-display text-5xl font-extrabold text-white/5">01</span>
-                        <div class="w-11 h-11 rounded-xl ico-tile flex items-center justify-center font-display text-lg mb-4">01</div>
-                        <h3 class="font-display font-bold text-white mb-1">Teleportuj się</h3>
-                        <p class="text-xs text-slate-400">Wpisz <code id="stepWarp" class="font-mono text-cyan-300">/is warp kubagood</code></p>
-                    </div>
-                    <div class="spot lift glass rounded-3xl p-6 relative">
-                        <span class="absolute top-4 right-5 font-display text-5xl font-extrabold text-white/5">02</span>
-                        <div class="w-11 h-11 rounded-xl ico-tile flex items-center justify-center font-display text-lg mb-4">02</div>
-                        <h3 class="font-display font-bold text-white mb-1">Znajdź sklep</h3>
-                        <p class="text-xs text-slate-400">Sprawdź w katalogu numer boksu i poziom.</p>
-                    </div>
-                    <div class="spot lift glass rounded-3xl p-6 relative">
-                        <span class="absolute top-4 right-5 font-display text-5xl font-extrabold text-white/5">03</span>
-                        <div class="w-11 h-11 rounded-xl ico-tile flex items-center justify-center font-display text-lg mb-4">03</div>
-                        <h3 class="font-display font-bold text-white mb-1">Kupuj lub sprzedawaj</h3>
-                        <p class="text-xs text-slate-400">Albo wynajmij własny lokal i zarabiaj.</p>
-                    </div>
-                </div>
+                <div id="stepsGrid" class="lg:col-span-8 stagger reveal grid sm:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
@@ -457,10 +556,10 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         <section class="mb-24">
             <div class="reveal flex items-end justify-between gap-4 mb-6">
                 <div>
-                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="mapa.e">Mapa</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="mapa.h">Poziomy centrum</h2>
+                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="mapa.e" data-path="teksty.mapa.e">Mapa</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="mapa.h" data-path="teksty.mapa.h">Poziomy centrum</h2>
                 </div>
-                <p class="hidden sm:block text-xs text-slate-500">Kliknij poziom, aby zobaczyć jego sklepy</p>
+                <p class="hidden sm:block text-xs text-slate-500"><span data-path="napisy.mapaOpis">Kliknij poziom, aby zobaczyć jego sklepy</span></p>
             </div>
             <div id="levelsGrid" class="reveal stagger grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
         </section>
@@ -469,9 +568,9 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         <section id="sklepy" class="mb-24 scroll-mt-28">
             <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
-                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="sklepy.e">Katalog</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="sklepy.h">Znajdź swój sklep</h2>
-                    <p class="text-slate-400 text-sm mt-1">Szukaj po nazwie, właścicielu, boksie lub opisie. Kliknij kartę, aby zobaczyć szczegóły.</p>
+                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="sklepy.e" data-path="teksty.sklepy.e">Katalog</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="sklepy.h" data-path="teksty.sklepy.h">Znajdź swój sklep</h2>
+                    <p class="text-slate-400 text-sm mt-1"><span data-path="napisy.katalogOpis">Szukaj po nazwie, właścicielu, boksie lub opisie. Kliknij kartę, aby zobaczyć szczegóły.</span></p>
                 </div>
                 <div class="relative w-full md:w-96">
                     <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
@@ -524,13 +623,13 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
 
         <!-- GALERIA -->
         <section class="mb-24 reveal">
-            <div class="relative rounded-[2rem] overflow-hidden glass grad-border group">
-                <img id="galleryImage" src="https://imgur.com/oAN3zRr.png" alt="Projekt centrum" class="w-full h-72 sm:h-[420px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-[1200ms]">
+            <div data-img-wrap class="relative rounded-[2rem] overflow-hidden glass grad-border group">
+                <img id="galleryImage" data-img="galeria.obraz" src="https://imgur.com/oAN3zRr.png" alt="Projekt centrum" class="w-full h-72 sm:h-[420px] object-cover opacity-80 group-hover:scale-105 transition-transform duration-[1200ms]">
                 <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/60 to-transparent"></div>
                 <div class="absolute inset-0 p-6 sm:p-12 flex flex-col justify-end sm:justify-center max-w-xl">
-                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text mb-2" data-t="galeria.e">Galeria</span>
-                    <h3 id="galleryTitle" class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Projekt nowego centrum</h3>
-                    <p id="galleryDesc" class="text-slate-300 text-sm mt-3"></p>
+                    <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text mb-2" data-t="galeria.e" data-path="teksty.galeria.e">Galeria</span>
+                    <h3 id="galleryTitle" data-path="galeria.tytul" class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Projekt nowego centrum</h3>
+                    <p id="galleryDesc" data-path="galeria.opis" class="text-slate-300 text-sm mt-3"></p>
                 </div>
             </div>
         </section>
@@ -538,9 +637,9 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         <!-- CENNIK -->
         <section id="oferta" class="mb-24 scroll-mt-28">
             <div class="reveal text-center max-w-2xl mx-auto mb-10">
-                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="oferta.e">Wynajem</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="oferta.h">Cennik lokali</h2>
-                <p class="text-slate-400 text-sm mt-2">Wybierz rozmiar dopasowany do Twojego biznesu.</p>
+                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="oferta.e" data-path="teksty.oferta.e">Wynajem</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="oferta.h" data-path="teksty.oferta.h">Cennik lokali</h2>
+                <p class="text-slate-400 text-sm mt-2"><span data-path="napisy.cennikOpis">Wybierz rozmiar dopasowany do Twojego biznesu.</span></p>
             </div>
             <div id="pricingGrid" class="reveal stagger flex sm:grid sm:grid-cols-2 xl:grid-cols-4 gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pt-3 pb-2"></div>
             <p class="sm:hidden text-center text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-2">← przesuń, aby zobaczyć więcej →</p>
@@ -549,8 +648,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         <!-- FAQ + CTA -->
         <section id="faq" class="reveal grid lg:grid-cols-12 gap-6 scroll-mt-28">
             <div class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8">
-                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="faq.e">FAQ</span>
-                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1 mb-6" data-t="faq.h">Najczęstsze pytania</h2>
+                <span class="text-[11px] font-black uppercase tracking-[.2em] grad-text" data-t="faq.e" data-path="teksty.faq.e">FAQ</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1 mb-6" data-t="faq.h" data-path="teksty.faq.h">Najczęstsze pytania</h2>
                 <div id="faqList" class="divide-y divide-white/5"></div>
             </div>
             <div class="lg:col-span-5 relative rounded-3xl p-[1.5px] grad-bg">
@@ -558,10 +657,10 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <div class="absolute -top-20 -right-20 w-64 h-64 grad-bg opacity-20 blur-3xl rounded-full"></div>
                     <div class="relative">
                         <span class="w-12 h-12 rounded-2xl ico-tile flex items-center justify-center mb-5"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg></span>
-                        <h3 id="ctaTitle" class="font-display text-2xl font-extrabold text-white">Zgłoś chęć wynajmu lokalu</h3>
-                        <p id="ctaDesc" class="text-slate-400 text-sm mt-2"></p>
+                        <h3 id="ctaTitle" data-path="cta.tytul" class="font-display text-2xl font-extrabold text-white">Zgłoś chęć wynajmu lokalu</h3>
+                        <p id="ctaDesc" data-path="cta.opis" class="text-slate-400 text-sm mt-2"></p>
                     </div>
-                    <a data-discord href="https://discord.gg/c5CXQ7EY5s" target="_blank" rel="noopener" id="ctaBtn" class="relative mt-8 w-full py-3.5 rounded-xl bg-white text-ink-950 hover:bg-slate-200 text-sm font-bold text-center transition">Złóż wniosek przez Discord</a>
+                    <a data-discord href="https://discord.gg/c5CXQ7EY5s" target="_blank" rel="noopener" id="ctaBtn" data-path="cta.przycisk" class="relative mt-8 w-full py-3.5 rounded-xl bg-white text-ink-950 hover:bg-slate-200 text-sm font-bold text-center transition">Złóż wniosek przez Discord</a>
                 </div>
             </div>
         </section>
@@ -573,7 +672,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 <span class="w-6 h-6 rounded-lg grad-bg"></span>
                 <span data-s="nazwa" class="font-bold text-slate-300">Centrum Handlowe OB</span>
             </div>
-            <p id="footerText">&copy; 2026 Centrum Handlowe OB. Wszelkie prawa zastrzeżone.</p>
+            <button data-action="replay-intro" class="font-bold hover:text-white">▶ Odtwórz intro</button>
+            <p id="footerText" data-path="stopka">&copy; 2026 Centrum Handlowe OB. Wszelkie prawa zastrzeżone.</p>
         </div>
     </footer>
 
@@ -631,12 +731,13 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <div id="panelBrand" class="font-display font-bold text-white text-lg truncate mt-1">Centrum</div>
                 </div>
                 <nav class="flex-1 overflow-y-auto scroll-thin p-3 space-y-1">
-                    <button class="tab-btn" data-tab="przeglad" data-roles="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Przegląd</span></button>
-                    <button class="tab-btn" data-tab="lokale" data-roles="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg><span>Lokale</span></button>
-                    <button class="tab-btn" data-tab="finanse" data-roles="boss platnosci"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"/></svg><span>Płatności</span></button>
-                    <button class="tab-btn" data-tab="strona" data-roles="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Treści i wygląd</span></button>
-                    <button class="tab-btn" data-tab="konta" data-roles="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.4c2 .7 3.5 2.5 3.5 5.6"/></svg><span>Konta i pracownicy</span></button>
-                    <button class="tab-btn" data-tab="moj" data-roles="pracownik"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg><span>Mój lokal</span></button>
+                    <button class="tab-btn" data-tab="przeglad" data-perm="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Przegląd</span></button>
+                    <button class="tab-btn" data-tab="lokale" data-perm="lokale"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg><span>Lokale</span></button>
+                    <button class="tab-btn" data-tab="kategorie" data-perm="lokale"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM8 8h.01"/></svg><span>Kategorie</span></button>
+                    <button class="tab-btn" data-tab="finanse" data-perm="platnosci"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"/></svg><span>Płatności</span></button>
+                    <button class="tab-btn" data-tab="strona" data-perm="tresci"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Treści i wygląd</span></button>
+                    <button class="tab-btn" data-tab="konta" data-perm="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.4c2 .7 3.5 2.5 3.5 5.6"/></svg><span>Pracownicy</span></button>
+                    <button class="tab-btn" data-tab="moj" data-perm="moj"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg><span>Mój lokal</span></button>
                 </nav>
                 <div class="p-3 border-t border-white/5 space-y-2">
                     <div id="panelUser" class="flex items-center gap-3 px-2 py-1"></div>
@@ -665,10 +766,14 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                         <!-- ZAKŁADKA: PRZEGLĄD -->
                         <section data-pane="przeglad" class="pane hidden space-y-6">
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-5"><div class="lbl">Lokale</div><div id="ovShops" class="font-display text-3xl font-bold text-white">0</div><div id="ovOpen" class="text-[11px] text-slate-500 mt-1"></div></div>
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-5"><div class="lbl">Wpływy w tym miesiącu</div><div id="ovIncome" class="font-display text-3xl font-bold text-white">$0</div><div id="ovPays" class="text-[11px] text-slate-500 mt-1"></div></div>
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-5"><div class="lbl">Bez wpłaty</div><div id="ovUnpaid" class="font-display text-3xl font-bold text-white">0</div><div class="text-[11px] text-slate-500 mt-1">lokali w tym miesiącu</div></div>
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-5"><div class="lbl">Konta</div><div id="ovAccounts" class="font-display text-3xl font-bold text-white">0</div><div id="ovStaff" class="text-[11px] text-slate-500 mt-1"></div></div>
+                                <div class="box stat"><div class="lbl">Lokale</div><div id="ovShops" class="font-display text-3xl font-bold text-white">0</div><div id="ovOpen" class="text-[11px] text-slate-500 mt-1"></div></div>
+                                <div class="box stat"><div class="lbl">Wpływy w tym miesiącu</div><div id="ovIncome" class="font-display text-3xl font-bold text-white">$0</div><div id="ovPays" class="text-[11px] text-slate-500 mt-1"></div></div>
+                                <div class="box stat"><div class="lbl">Bez wpłaty</div><div id="ovUnpaid" class="font-display text-3xl font-bold text-white">0</div><div class="text-[11px] text-slate-500 mt-1">lokali w tym miesiącu</div></div>
+                                <div class="box stat"><div class="lbl">Konta</div><div id="ovAccounts" class="font-display text-3xl font-bold text-white">0</div><div id="ovStaff" class="text-[11px] text-slate-500 mt-1"></div></div>
+                            </div>
+                            <div class="grid lg:grid-cols-3 gap-6">
+                                <div class="lg:col-span-2 box"><h3 class="font-display font-bold text-white mb-3">Wpływy – ostatnie 6 miesięcy</h3><div id="ovChart" class="flex gap-3 items-end"></div></div>
+                                <div class="box"><h3 class="font-display font-bold text-white mb-3">Lokale wg kategorii</h3><div id="ovCats" class="space-y-3"></div></div>
                             </div>
                             <div class="grid lg:grid-cols-3 gap-6">
                                 <div class="lg:col-span-2 rounded-2xl bg-black/30 border border-white/5 p-5">
@@ -681,6 +786,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                         <button data-action="goto-tab" data-tab="lokale" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Dodaj lub edytuj lokal</button>
                                         <button data-action="goto-tab" data-tab="finanse" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Zapisz wpłatę</button>
                                         <button data-action="goto-tab" data-tab="konta" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Dodaj pracownika</button>
+                                        <button data-action="start-edit" class="text-left px-4 py-3 rounded-xl btn-grad text-sm font-bold text-white">Edytuj teksty na stronie</button>
                                         <button data-action="goto-tab" data-tab="strona" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Zmień wygląd strony</button>
                                     </div>
                                 </div>
@@ -711,6 +817,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                             <span class="text-sm text-slate-300 font-semibold">Wyróżniony lokal</span>
                                         </label>
                                     </div>
+                                    <div class="sm:col-span-2 lg:col-span-4"><label class="lbl">Zdjęcie lokalu – URL (opcjonalnie)</label><input id="formShopImg" placeholder="https://…" class="field"></div>
                                     <div class="sm:col-span-2 lg:col-span-4"><label class="lbl">Opis działalności</label><textarea id="formShopDesc" rows="2" placeholder="Krótki opis asortymentu…" class="field resize-y"></textarea></div>
                                     <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
                                         <button type="submit" class="px-6 py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Zapisz lokal</button>
@@ -721,7 +828,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                             <div>
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                                     <h3 class="font-display font-bold text-white">Wszystkie lokale <span id="sklepyCount" class="text-slate-500 font-normal">(0)</span></h3>
-                                    <input id="adminShopSearch" placeholder="Filtruj tabelę…" class="field sm:!w-64 !py-2 !text-xs">
+                                    <div class="flex flex-col sm:flex-row gap-2"><select id="adminShopCat" class="field sm:!w-48 !py-2 !text-xs"></select><input id="adminShopSearch" placeholder="Szukaj lokalu…" class="field sm:!w-56 !py-2 !text-xs"></div>
                                 </div>
                                 <div class="overflow-x-auto rounded-2xl border border-white/5 scroll-thin">
                                     <table class="w-full min-w-[620px] text-left text-xs text-slate-300 bg-black/30">
@@ -734,18 +841,35 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                             </div>
                         </section>
 
+                        <section data-pane="kategorie" class="pane hidden space-y-5">
+                            <div class="box">
+                                <div class="flex justify-between mb-4"><h3 id="catFormTitle" class="font-display font-bold text-white">Dodaj kategorię</h3><button id="catCancel" data-action="cat-cancel" class="hidden mini">Anuluj</button></div>
+                                <form id="catForm" class="grid sm:grid-cols-4 gap-3 items-end">
+                                    <input type="hidden" id="catId">
+                                    <div><label class="lbl">Nazwa</label><input id="catName" required maxlength="30" class="field" placeholder="np. Transport"></div>
+                                    <div><label class="lbl">Ikona</label><select id="catIcon" class="field"></select></div>
+                                    <div><label class="lbl">Kolor</label><input id="catColor" type="color" value="#38b6ff" class="field" style="height:2.6rem;padding:.25rem"></div>
+                                    <button class="py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Zapisz kategorię</button>
+                                </form>
+                            </div>
+                            <div id="catAdmin" class="grid md:grid-cols-2 gap-3"></div>
+                        </section>
+
                         <!-- ZAKŁADKA: FINANSE -->
                         <section data-pane="finanse" class="pane hidden space-y-6">
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-4"><div class="lbl">Suma (wybrany miesiąc)</div><div id="finSumMonth" class="font-display text-2xl font-extrabold text-emerald-300">$0</div></div>
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-4"><div class="lbl">Suma (wszystko)</div><div id="finSumAll" class="font-display text-2xl font-extrabold text-white">$0</div></div>
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-4"><div class="lbl">Wpłat w miesiącu</div><div id="finCountMonth" class="font-display text-2xl font-extrabold text-violet-300">0</div></div>
-                                <div class="rounded-2xl bg-black/30 border border-white/5 p-4"><div class="lbl">Nieopłaceni</div><div id="finUnpaidCount" class="font-display text-2xl font-extrabold text-pink-300">0</div></div>
+                                <div class="box stat"><div class="lbl">Suma (wybrany miesiąc)</div><div id="finSumMonth" class="font-display text-2xl font-extrabold text-emerald-300">$0</div></div>
+                                <div class="box stat"><div class="lbl">Suma (wszystko)</div><div id="finSumAll" class="font-display text-2xl font-extrabold text-white">$0</div></div>
+                                <div class="box stat"><div class="lbl">Wpłat w miesiącu</div><div id="finCountMonth" class="font-display text-2xl font-extrabold text-violet-300">0</div></div>
+                                <div class="box stat"><div class="lbl">Nieopłaceni</div><div id="finUnpaidCount" class="font-display text-2xl font-extrabold text-pink-300">0</div></div>
                             </div>
 
                             <div class="rounded-2xl bg-black/30 border border-white/5 p-5">
-                                <h3 class="font-display font-bold text-white mb-4">Zapisz wpłatę</h3>
-                                <form id="financeForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                <div class="flex justify-between gap-3 mb-4"><h3 id="finFormTitle" class="font-display font-bold text-white">Zapisz wpłatę</h3><div class="flex gap-2"><button type="button" id="finCancel" data-action="fin-cancel" class="hidden mini">Anuluj</button><button type="button" data-action="export-csv" class="mini">Eksport CSV</button></div></div>
+                                <form id="financeForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <input type="hidden" id="finId">
+                                    <div><label class="lbl">Lokal</label><select id="finShop" class="field"></select></div>
+                                    <div><label class="lbl">Status</label><select id="finStatus" class="field"><option value="1">Opłacone</option><option value="0">Oczekuje</option></select></div>
                                     <div><label class="lbl">Miesiąc</label><input type="month" id="finMonth" required class="field"></div>
                                     <div><label class="lbl">Nick</label><input id="finNick" list="payersDatalist" required placeholder="Pracownik / właściciel" class="field"></div>
                                     <div><label class="lbl">Kwota ($)</label><input type="number" min="0" step="any" id="finAmount" required placeholder="100000" class="field"></div>
@@ -758,12 +882,12 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                 <div class="lg:col-span-2">
                                     <div class="flex items-center justify-between gap-3 mb-3">
                                         <h3 class="font-display font-bold text-white">Rejestr wpłat</h3>
-                                        <div class="flex items-center gap-2"><span class="text-[10px] text-slate-500 font-bold uppercase">Miesiąc</span><input type="month" id="finFilterMonth" class="field !w-auto !py-1.5 !text-xs"></div>
+                                        <div class="flex items-center gap-2"><span class="text-[10px] text-slate-500 font-bold uppercase">Miesiąc</span><input type="month" id="finFilterMonth" class="field !w-auto !py-1.5 !text-xs"><input id="finSearch" placeholder="Szukaj nicku…" class="field !w-32 !py-1.5 !text-xs"></div>
                                     </div>
                                     <div class="overflow-x-auto rounded-2xl border border-white/5 scroll-thin">
                                         <table class="w-full min-w-[620px] text-left text-xs text-slate-300 bg-black/30">
                                             <thead><tr class="bg-white/5 text-slate-400 uppercase tracking-wider text-[10px]">
-                                                <th class="py-3 px-4">Miesiąc</th><th class="py-3 px-4">Nick</th><th class="py-3 px-4">Kwota</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right" data-roles="boss">Akcje</th>
+                                                <th class="py-3 px-4">Miesiąc</th><th class="py-3 px-4">Nick</th><th class="py-3 px-4">Kwota</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right" >Akcje</th>
                                             </tr></thead>
                                             <tbody id="adminFinancesTableBody" class="divide-y divide-white/5"></tbody>
                                         </table>
@@ -780,7 +904,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                         <section data-pane="strona" class="pane hidden space-y-5">
                             <div class="sticky top-0 z-10 -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 px-4 sm:px-6 py-3 bg-ink-900/95 backdrop-blur border-b border-white/5 flex items-center justify-between gap-3">
                                 <p class="text-xs text-slate-400">Zmiany są widoczne dla wszystkich po zapisaniu.</p>
-                                <div class="flex gap-2">
+                                <div class="flex gap-2 flex-wrap justify-end">
+                                    <button data-action="start-edit" class="mini">✎ Edytuj na stronie</button>
                                     <button data-action="restore-defaults" class="px-3 py-2 rounded-xl border border-white/10 text-slate-400 hover:text-white text-xs font-bold">Przywróć domyślne</button>
                                     <button data-action="save-settings" class="px-5 py-2 rounded-xl btn-grad text-white text-xs font-bold">Zapisz zmiany</button>
                                 </div>
@@ -825,10 +950,9 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                             </details>
 
                             <details class="rounded-2xl bg-black/30 border border-white/5 p-5">
-                                <summary class="cursor-pointer font-display font-bold text-white">Kategorie sklepów</summary>
-                                <p class="text-[11px] text-slate-500 mt-3">„Klucz” łączy kategorię z lokalami – zmiana klucza odepnie przypisane lokale.</p>
-                                <div id="edKategorie" class="space-y-2 mt-3"></div>
-                                <button data-action="add-row" data-list="kategorie" class="mt-3 text-xs font-bold text-violet-300 hover:text-white">+ Dodaj kategorię</button>
+                                <summary class="cursor-pointer font-display font-bold text-white">Kroki „Jak to działa”</summary>
+                                <div id="edKroki" class="space-y-2 mt-4"></div>
+                                <button data-action="add-row" data-list="kroki" class="mt-3 text-xs font-bold text-violet-300 hover:text-white">+ Dodaj krok</button>
                             </details>
 
                             <details class="rounded-2xl bg-black/30 border border-white/5 p-5">
@@ -858,25 +982,28 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                     <div class="sm:col-span-2"><label class="lbl">Stopka</label><input data-set="stopka" class="field"></div>
                                 </div>
                             </details>
-<details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Motyw i kolory</summary><div class="flex flex-wrap gap-2 mt-4"><button type="button" data-preset="klasyk" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Błękit i róż</button><button type="button" data-preset="chlodny" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Chłodny</button><button type="button" data-preset="cieply" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Ciepły róż</button><button type="button" data-preset="granat" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Granat</button></div><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Kolor detali 1 (błękit)</label><input type="color" data-set="wyglad.a1" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Kolor detali 2 (róż)</label><input type="color" data-set="wyglad.a2" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Tło strony</label><input type="color" data-set="wyglad.bg" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Kolor tekstu</label><input type="color" data-set="wyglad.txt" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Krycie kart i paneli (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.glass" min="30" max="98" class="w-full" style="accent-color:var(--a2)"></div><div><label class="lbl">Poświata tła <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.glow" min="0" max="100" class="w-full" style="accent-color:var(--a2)"></div><div><label class="lbl">Widoczność obrazu tła (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.bgimg" min="0" max="40" class="w-full" style="accent-color:var(--a2)"></div></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Typografia i kształty</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Czcionka nagłówków</label><select data-set="wyglad.font" class="field"><option value="Playfair Display">Playfair Display (elegancka)</option><option value="Cormorant Garamond">Cormorant Garamond (klasyczna)</option><option value="Sora">Sora (nowoczesna)</option><option value="Manrope">Manrope (prosta)</option></select></div><div><label class="lbl">Rozmiar tekstu (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.fs" min="85" max="120" class="w-full" style="accent-color:var(--a2)"></div><div><label class="lbl">Zaokrąglenie rogów</label><select data-set="wyglad.radius" class="field"><option value="sharp">Ostre</option><option value="soft">Średnie</option><option value="round">Mocno zaokrąglone</option></select></div></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Animacje i efekty</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Tempo animacji (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.speed" min="40" max="200" class="w-full" style="accent-color:var(--a2)"></div><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.particles" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Cząsteczki w tle</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.grid" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Siatka w tle</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.vignette" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Winieta (ciemne brzegi)</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.gradanim" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Animowany gradient tytułu</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.shine" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Połysk na przyciskach</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.progress" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Pasek postępu przewijania</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.intro" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Animacja startowa (intro)</span></label></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Widoczność sekcji</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_marquee" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Pasek przewijany</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_zalety" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Zalety</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_kroki" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Jak to działa</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_mapa" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Mapa / poziomy</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_sklepy" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Katalog sklepów</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_galeria" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Galeria</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_oferta" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Cennik</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_faq" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">FAQ</span></label></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Nagłówki sekcji i przyciski</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Zalety – nadtytuł</label><input data-set="teksty.zalety.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Zalety – tytuł</label><input data-set="teksty.zalety.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Kroki – nadtytuł</label><input data-set="teksty.kroki.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Kroki – tytuł</label><input data-set="teksty.kroki.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Mapa – nadtytuł</label><input data-set="teksty.mapa.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Mapa – tytuł</label><input data-set="teksty.mapa.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Katalog – nadtytuł</label><input data-set="teksty.sklepy.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Katalog – tytuł</label><input data-set="teksty.sklepy.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Galeria – nadtytuł</label><input data-set="teksty.galeria.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Cennik – nadtytuł</label><input data-set="teksty.oferta.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Cennik – tytuł</label><input data-set="teksty.oferta.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">FAQ – nadtytuł</label><input data-set="teksty.faq.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">FAQ – tytuł</label><input data-set="teksty.faq.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Przycisk główny (hero)</label><input data-set="teksty.przyciski.btn1" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Przycisk drugi (hero)</label><input data-set="teksty.przyciski.btn2" class="field" placeholder="(domyślny tekst)"></div></div></details><p class="text-[11px] text-slate-500">Zmiany wyglądu widać na żywo. Trwale zapisują się po kliknięciu „Zapisz zmiany”.</p>
+<details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Motyw i kolory</summary><div class="flex flex-wrap gap-2 mt-4"><button type="button" data-preset="klasyk" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Błękit i róż</button><button type="button" data-preset="chlodny" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Chłodny</button><button type="button" data-preset="cieply" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Ciepły róż</button><button type="button" data-preset="granat" class="chip px-3.5 py-2 rounded-xl border border-white/10 text-xs font-bold text-slate-300">Granat</button></div><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Kolor detali 1 (błękit)</label><input type="color" data-set="wyglad.a1" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Kolor detali 2 (róż)</label><input type="color" data-set="wyglad.a2" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Tło strony</label><input type="color" data-set="wyglad.bg" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Kolor tekstu</label><input type="color" data-set="wyglad.txt" class="field" style="height:2.6rem;padding:.25rem"></div><div><label class="lbl">Krycie kart i paneli (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.glass" min="30" max="98" class="w-full" style="accent-color:var(--a2)"></div><div><label class="lbl">Poświata tła <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.glow" min="0" max="100" class="w-full" style="accent-color:var(--a2)"></div><div><label class="lbl">Widoczność obrazu tła (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.bgimg" min="0" max="40" class="w-full" style="accent-color:var(--a2)"></div></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Typografia i kształty</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Czcionka nagłówków</label><select data-set="wyglad.font" class="field"><option value="Playfair Display">Playfair Display (elegancka)</option><option value="Cormorant Garamond">Cormorant Garamond (klasyczna)</option><option value="Sora">Sora (nowoczesna)</option><option value="Manrope">Manrope (prosta)</option></select></div><div><label class="lbl">Rozmiar tekstu (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.fs" min="85" max="120" class="w-full" style="accent-color:var(--a2)"></div><div><label class="lbl">Zaokrąglenie rogów</label><select data-set="wyglad.radius" class="field"><option value="sharp">Ostre</option><option value="soft">Średnie</option><option value="round">Mocno zaokrąglone</option></select></div></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Animacje i efekty</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Tempo animacji (%) <output class="text-white normal-case tracking-normal"></output></label><input type="range" data-set="wyglad.speed" min="40" max="200" class="w-full" style="accent-color:var(--a2)"></div><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.particles" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Cząsteczki w tle</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.grid" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Siatka w tle</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.vignette" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Winieta (ciemne brzegi)</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.gradanim" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Animowany gradient tytułu</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.shine" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Połysk na przyciskach</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.progress" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Pasek postępu przewijania</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.intro" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Animacja startowa (intro)</span></label></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Widoczność sekcji</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_marquee" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Pasek przewijany</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_kategorie" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Kafle kategorii</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_zalety" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Zalety</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_kroki" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Jak to działa</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_mapa" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Mapa / poziomy</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_sklepy" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Katalog sklepów</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_galeria" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Galeria</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_oferta" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">Cennik</span></label><label class="flex items-center gap-3 cursor-pointer select-none"><input type="checkbox" data-set="wyglad.sec_faq" class="sr-only"><span class="toggle"></span><span class="text-sm text-slate-300 font-semibold">FAQ</span></label></div></details><details class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="cursor-pointer font-display font-bold text-white">Nagłówki sekcji i przyciski</summary><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"><div><label class="lbl">Zalety – nadtytuł</label><input data-set="teksty.zalety.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Zalety – tytuł</label><input data-set="teksty.zalety.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Kroki – nadtytuł</label><input data-set="teksty.kroki.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Kroki – tytuł</label><input data-set="teksty.kroki.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Mapa – nadtytuł</label><input data-set="teksty.mapa.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Mapa – tytuł</label><input data-set="teksty.mapa.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Katalog – nadtytuł</label><input data-set="teksty.sklepy.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Katalog – tytuł</label><input data-set="teksty.sklepy.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Galeria – nadtytuł</label><input data-set="teksty.galeria.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Cennik – nadtytuł</label><input data-set="teksty.oferta.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Cennik – tytuł</label><input data-set="teksty.oferta.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">FAQ – nadtytuł</label><input data-set="teksty.faq.e" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">FAQ – tytuł</label><input data-set="teksty.faq.h" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Przycisk główny (hero)</label><input data-set="teksty.przyciski.btn1" class="field" placeholder="(domyślny tekst)"></div><div><label class="lbl">Przycisk drugi (hero)</label><input data-set="teksty.przyciski.btn2" class="field" placeholder="(domyślny tekst)"></div></div></details><p class="text-[11px] text-slate-500">Zmiany wyglądu widać na żywo. Trwale zapisują się po kliknięciu „Zapisz zmiany”.</p>
                         </section>
 
                         <!-- ZAKŁADKA: KONTA -->
                         <section data-pane="konta" class="pane hidden space-y-6">
                             <div class="rounded-2xl bg-black/30 border border-white/5 p-5">
                                 <h3 class="font-display font-bold text-white">Dodaj pracownika</h3>
-                                <p class="text-xs text-slate-400 mt-1 mb-4">Pracownik loguje się nickiem i hasłem, które tu ustawisz. Rola „Pracownik – płatności” daje dostęp wyłącznie do zakładki Płatności.</p>
-                                <form id="accountForm" autocomplete="off" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+                                <p class="text-xs text-slate-400 mt-1 mb-4">Pracownik loguje się nickiem i hasłem. Zaznacz, co może robić – możesz to zmienić w każdej chwili.</p>
+                                <form id="accountForm" autocomplete="off" class="space-y-3">
+                                    <div class="grid sm:grid-cols-3 gap-3">
                                     <div><label class="lbl">Nick</label><input id="accNick" required class="field" placeholder="np. Janek123" autocomplete="off"></div>
-                                    <div><label class="lbl">Hasło</label><div class="flex gap-2"><input id="accPass" required minlength="4" class="field" autocomplete="new-password"><button type="button" data-action="gen-pass" class="px-3 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300 whitespace-nowrap">Losuj</button></div></div>
-                                    <div><label class="lbl">Rola</label><select id="accRole" class="field"><option value="platnosci">Pracownik – płatności</option><option value="pracownik">Właściciel lokalu</option><option value="admin">Administrator</option></select></div>
-                                    <button type="submit" class="py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Dodaj konto</button>
+                                    <div><label class="lbl">Hasło</label><div class="flex gap-2"><input id="accPass" required minlength="4" class="field" autocomplete="new-password"><button type="button" data-action="gen-pass" class="mini">Losuj</button></div></div>
+                                    <div><label class="lbl">Rodzaj konta</label><select id="accRole" class="field"><option value="personel">Pracownik</option><option value="pracownik">Właściciel lokalu</option><option value="admin">Administrator</option></select></div>
+                                    </div>
+                                    <div id="accPerms" class="grid sm:grid-cols-3 gap-3"></div>
+                                    <button type="submit" class="px-6 py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Dodaj konto</button>
                                 </form>
                             </div>
                             <div class="overflow-x-auto rounded-2xl border border-white/5 scroll-thin">
                                 <table class="w-full min-w-[720px] text-left text-xs text-slate-300 bg-black/30">
                                     <thead><tr class="bg-white/5 text-slate-400 uppercase tracking-wider text-[10px]">
-                                        <th class="py-3 px-4">Nick</th><th class="py-3 px-4">Rola</th><th class="py-3 px-4">Przypisane lokale</th><th class="py-3 px-4">Utworzono</th><th class="py-3 px-4 text-right">Akcje</th>
+                                        <th class="py-3 px-4">Nick</th><th class="py-3 px-4">Rola i uprawnienia</th><th class="py-3 px-4">Przypisane lokale</th><th class="py-3 px-4">Utworzono</th><th class="py-3 px-4 text-right">Akcje</th>
                                     </tr></thead>
                                     <tbody id="accountsTableBody" class="divide-y divide-white/5"></tbody>
                                 </table>
@@ -914,6 +1041,16 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         </div>
     </div>
 
+    <div id="dlg" class="fixed inset-0 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <form id="dlgForm" class="modal-enter w-full max-w-sm box !bg-ink-900">
+            <h3 id="dlgTitle" class="font-display font-bold text-white text-lg"></h3>
+            <p id="dlgText" class="text-sm text-slate-400 mt-1 mb-4"></p>
+            <input id="dlgInput" class="field mb-4">
+            <div class="flex justify-end gap-2"><button type="button" id="dlgNo" class="mini">Anuluj</button><button id="dlgOk" type="submit"></button></div>
+        </form>
+    </div>
+    <div id="editBar"><span class="text-xs font-bold text-white">✎ Tryb edycji</span><button class="mini" data-action="cancel-edit">Anuluj</button><button class="px-4 py-2 rounded-xl btn-grad text-white text-xs font-bold" data-action="save-edit">Zapisz</button></div>
+
     <datalist id="accountsDatalist"></datalist>
     <datalist id="payersDatalist"></datalist>
 
@@ -944,7 +1081,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
 
         // ================== KONFIGURACJA ==================
         const BOSS_NICK = 'kubagood';
-        // SHA-256 hasła szefa (obecnie „kubagood”). Aby zmienić hasło: policz SHA-256 nowego hasła i wklej tutaj.
+        // SHA-256 hasła szefa. Aby zmienić hasło: policz SHA-256 nowego hasła i wklej tutaj.
         const BOSS_HASH = '4592e71925e624ccd05efa64246bc8d238cdcbea991c0e5afa9d46e89a27e4fd';
         const DEFAULT_VISIBLE = 6;
 
@@ -982,14 +1119,26 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 { pytanie: 'Jak zarezerwować lokal?', odpowiedz: 'Zgłoszenia przyjmowane są za pośrednictwem ticketa na naszym serwerze Discord.' }
             ],
             kategorie: [
-                { id: 'lokale gastronomiczne', nazwa: 'Gastronomia', ikona: '' },
-                { id: 'budowa', nazwa: 'Budowa', ikona: '' },
-                { id: 'usługi', nazwa: 'Usługi', ikona: '' },
-                { id: 'redstone', nazwa: 'Redstone', ikona: '' },
-                { id: 'inne', nazwa: 'Inne', ikona: '' }
+                { id: 'lokale gastronomiczne', nazwa: 'Gastronomia', ikona: 'food', kolor: '#ffb454' },
+                { id: 'spożywczy', nazwa: 'Sklep spożywczy', ikona: 'cart', kolor: '#4ade80' },
+                { id: 'budowa', nazwa: 'Budowa', ikona: 'bricks', kolor: '#f97316' },
+                { id: 'redstone', nazwa: 'Redstone', ikona: 'bolt', kolor: '#ff4d6d' },
+                { id: 'usługi', nazwa: 'Usługi', ikona: 'wrench', kolor: '#38b6ff' },
+                { id: 'firmy', nazwa: 'Firmy', ikona: 'case', kolor: '#9b8cff' },
+                { id: 'farmy', nazwa: 'Farmy i uprawy', ikona: 'leaf', kolor: '#a3e635' },
+                { id: 'sprzęt', nazwa: 'Narzędzia i zbroje', ikona: 'sword', kolor: '#22d3ee' },
+                { id: 'dekoracje', nazwa: 'Bloki i dekoracje', ikona: 'cube', kolor: '#f472b6' },
+                { id: 'magia', nazwa: 'Enchanty i mikstury', ikona: 'flask', kolor: '#c084fc' },
+                { id: 'inne', nazwa: 'Inne', ikona: 'dots', kolor: '#94a3b8' },
             ],
+            kroki: [
+                { tytul: 'Teleportuj się', tekst: 'Wpisz komendę teleportu na serwerze.' },
+                { tytul: 'Znajdź sklep', tekst: 'Sprawdź w katalogu numer boksu i poziom.' },
+                { tytul: 'Kupuj lub sprzedawaj', tekst: 'Albo wynajmij własny lokal i zarabiaj.' }
+            ],
+            napisy: {},
             cta: { tytul: 'Zgłoś chęć wynajmu lokalu', opis: 'Zgłoszenia przyjmujemy przez ticket na naszym serwerze Discord. Odpowiadamy zwykle w ciągu doby.', przycisk: 'Złóż wniosek przez Discord' },
-            wyglad: {"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#000000", "txt": "#ffffff", "glass": 72, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true},
+            wyglad: {"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#000000", "txt": "#ffffff", "glass": 72, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kategorie": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true},
             teksty: {"zalety": {"e": "", "h": ""}, "kroki": {"e": "", "h": ""}, "mapa": {"e": "", "h": ""}, "sklepy": {"e": "", "h": ""}, "galeria": {"e": ""}, "oferta": {"e": "", "h": ""}, "faq": {"e": "", "h": ""}, "przyciski": {"btn1": "", "btn2": ""}},
             stopka: '© 2026 Centrum Handlowe OB. Wszelkie prawa zastrzeżone.'
         };
@@ -1039,7 +1188,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }
         };
         const money = (n) => '$' + Number(n || 0).toLocaleString('pl-PL');
-        const thisMonth = () => new Date().toISOString().slice(0, 7);
+        const thisMonth = () => monthKey(new Date());
         const isBoss = () => state.user?.rola === 'boss';
 
         function toast(msg, type = 'ok') {
@@ -1099,7 +1248,9 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             $('heroTitle2').textContent = s.hero.tytul2;
             $('heroDesc').textContent = s.hero.opis;
             $('warpCmd').textContent = s.hero.komenda;
-            $('stepWarp').textContent = s.hero.komenda;
+            $('stepsGrid').innerHTML = (s.kroki || []).map((k, i) => `<div class="spot lift glass rounded-3xl p-6 relative"><span class="absolute top-4 right-5 font-display text-5xl font-extrabold text-white/5">${String(i + 1).padStart(2, '0')}</span><div class="w-11 h-11 rounded-xl ico-tile flex items-center justify-center font-display text-lg mb-4">${String(i + 1).padStart(2, '0')}</div><h3 data-path="kroki.${i}.tytul" class="font-display font-bold text-white mb-1">${esc(k.tytul)}</h3><p data-path="kroki.${i}.tekst" class="text-xs text-slate-400">${esc(k.tekst)}</p></div>`).join('');
+            store.set('chob_brand', { logo: s.logoTekst || 'CH', name: s.nazwa });
+            applyNapisy();
             const mq = [s.nazwa, ...s.kategorie.map(c => c.nazwa), s.hero.komenda, 'OneBlock · Anarchia.GG'];
             const mqHtml = mq.map(t => `<span class="flex items-center gap-10"><span>${esc(t)}</span><span class="w-px h-4 bg-white/20 inline-block"></span></span>`).join('');
             $('marqueeTrack').innerHTML = mqHtml + mqHtml;
@@ -1117,8 +1268,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <div class="absolute inset-0 bg-gradient-to-br ${grads[i % 3]} to-transparent opacity-60 pointer-events-none rounded-3xl"></div>
                     <div class="relative">
                         <div class="w-12 h-12 rounded-2xl ico-tile flex items-center justify-center font-display text-lg mb-5">${String(i + 1).padStart(2, '0')}</div>
-                        <h3 class="font-display font-bold text-white text-lg mb-2">${esc(z.tytul)}</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">${esc(z.tekst)}</p>
+                        <h3 class="font-display font-bold text-white text-lg mb-2" data-path="zalety.${i}.tytul">${esc(z.tytul)}</h3>
+                        <p data-path="zalety.${i}.tekst" class="text-sm text-slate-400 leading-relaxed">${esc(z.tekst)}</p>
                     </div>
                 </div>`).join('');
 
@@ -1129,11 +1280,11 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <div class="h-full rounded-[calc(1.5rem-1.5px)] ${hl ? 'bg-ink-900' : ''} p-6 flex flex-col relative overflow-hidden">
                         ${hl ? '<span class="absolute top-4 right-4 px-2.5 py-1 rounded-full grad-bg text-[9px] font-black uppercase tracking-widest text-white">Popularny</span>' : ''}
                         <div class="w-11 h-11 rounded-xl ${hl ? 'grad-bg' : 'bg-white/5 border border-white/10'} flex items-center justify-center font-display font-extrabold text-white mb-6">${i + 1}</div>
-                        <h4 class="font-display font-bold text-white text-lg">${esc(p.nazwa)}</h4>
-                        <p class="text-xs text-slate-400 mt-1 mb-6">${esc(p.opis)}</p>
+                        <h4 data-path="cennik.${i}.nazwa" class="font-display font-bold text-white text-lg">${esc(p.nazwa)}</h4>
+                        <p data-path="cennik.${i}.opis" class="text-xs text-slate-400 mt-1 mb-6">${esc(p.opis)}</p>
                         <div class="mt-auto">
-                            <span class="font-display text-4xl font-extrabold ${hl ? 'grad-text' : 'text-white'}">${esc(p.cena)}</span>
-                            <span class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">${esc(p.okres || '')}</span>
+                            <span data-path="cennik.${i}.cena" class="font-display text-4xl font-extrabold ${hl ? 'grad-text' : 'text-white'}">${esc(p.cena)}</span>
+                            <span data-path="cennik.${i}.okres" class="block text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">${esc(p.okres || '')}</span>
                         </div>
                     </div>`;
                 return hl
@@ -1142,13 +1293,13 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             }).join('');
 
             // FAQ
-            $('faqList').innerHTML = (s.faq || []).map(f => `
+            $('faqList').innerHTML = (s.faq || []).map((f, i) => `
                 <div class="faq-item py-4">
                     <button class="faq-q w-full flex items-center justify-between gap-4 text-left">
-                        <span class="text-sm font-bold text-slate-200 hover:text-white">${esc(f.pytanie)}</span>
+                        <span data-path="faq.${i}.pytanie" class="text-sm font-bold text-slate-200 hover:text-white">${esc(f.pytanie)}</span>
                         <span class="faq-ic w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 text-lg transition-transform flex-shrink-0">+</span>
                     </button>
-                    <div class="faq-a"><div class="text-sm text-slate-400 leading-relaxed whitespace-pre-line">${esc(f.odpowiedz)}</div></div>
+                    <div class="faq-a"><div data-path="faq.${i}.odpowiedz" class="text-sm text-slate-400 leading-relaxed whitespace-pre-line">${esc(f.odpowiedz)}</div></div>
                 </div>`).join('');
 
             // CTA / stopka
@@ -1161,12 +1312,16 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             $('formShopCategory').innerHTML = s.kategorie.map(c => `<option value="${esc(c.id)}">${esc(c.nazwa)}</option>`).join('');
             $('formShopSize').innerHTML = `<option value="">—</option>` + (s.cennik || []).map(p => `<option value="${esc(p.nazwa)}">${esc(p.nazwa)}</option>`).join('');
 
+            const af = $('adminShopCat'), cur = af.value;
+            af.innerHTML = '<option value="">Wszystkie kategorie</option>' + $('formShopCategory').innerHTML; af.value = cur;
             renderShops();
         }
 
         onSnapshot(doc(db, 'ustawienia', 'strona'), (snap) => {
-            state.settings = snap.exists() ? deepMerge(structuredClone(DEFAULTS), snap.data()) : structuredClone(DEFAULTS);
+            state.settings = migrateSettings(snap.exists() ? deepMerge(structuredClone(DEFAULTS), snap.data()) : { ...structuredClone(DEFAULTS), katWersja: 2 });
+            if (draft) return; // nie nadpisuj tekstów w trakcie edycji
             applySettings();
+            if (state.user && !$('panelModal').classList.contains('hidden')) { renderCatAdmin(); renderCharts(); }
         }, (err) => { console.warn('Ustawienia:', err); applySettings(); });
 
         // ================== LOKALE ==================
@@ -1181,7 +1336,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 const m = location.hash.match(/^#sklep=(.+)$/);
                 if (m && list.some(s => s.id === decodeURIComponent(m[1]))) setTimeout(() => openShop(decodeURIComponent(m[1])), 900);
             }
-            if (!$('panelModal').classList.contains('hidden')) { renderAdminShops(); renderEmployee(); renderFinances(); renderAccounts(); }
+            if (!$('panelModal').classList.contains('hidden')) { renderAdminShops(); renderEmployee(); renderFinances(); renderAccounts(); renderOverview(); renderCatAdmin(); fillShopSelect(); showTabs(); }
             updateDatalists();
         }, (err) => {
             $('shopsContainer').innerHTML = `<div class="col-span-full py-12 text-center text-rose-300 text-sm">Nie udało się połączyć z bazą: ${esc(err.message)}</div>`;
@@ -1195,7 +1350,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 <div class="h-full rounded-[calc(1.25rem-1px)] ${featured ? 'bg-ink-900' : ''} p-5 flex flex-col">
                     <div class="flex items-start justify-between gap-3 mb-4">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center font-display text-lg flex-shrink-0">${esc((cat.nazwa || '?').charAt(0).toUpperCase())}</div>
+                            ${catBadge(cat)}
                             <div class="min-w-0">
                                 <span class="block text-[10px] font-black tracking-widest uppercase text-violet-300/90 truncate">${esc(sk.lokal || 'Brak boksu')} · Poziom ${esc(sk.poziom ?? 0)}</span>
                                 <h3 class="font-display font-bold text-white truncate">${esc(sk.nazwa || 'Bez nazwy')}</h3>
@@ -1206,6 +1361,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                             ${preview ? '' : `<button data-action="fav" data-id="${esc(sk.id)}" aria-label="Ulubione" class="fav-btn ${isFav(sk.id) ? 'on' : ''} w-7 h-7 rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-pink-300 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`}
                         </div>
                     </div>
+                    ${safeUrl(sk.obraz) ? `<img src="${esc(safeUrl(sk.obraz))}" alt="" loading="lazy" class="w-full h-32 object-cover rounded-xl mb-3">` : ''}
                     <p class="text-sm text-slate-400 leading-relaxed mb-5 line-clamp-3">${esc(sk.opis || 'Brak opisu działalności.')}</p>
                     <div class="mt-auto pt-4 border-t border-white/5 flex items-center justify-between gap-2 text-[11px]">
                         <span class="text-slate-500 truncate">Właściciel <span class="text-slate-300 font-semibold">${esc(sk.wlasciciel || 'N/A')}</span></span>
@@ -1253,6 +1409,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             countTo($('statOpen'), state.shops.filter(s => s.status === 'OTWARTE').length);
             countTo($('statSoon'), state.shops.filter(s => (s.status || 'WKRÓTCE') === 'WKRÓTCE').length);
             renderLevels();
+            renderCatShowcase();
 
             const c = $('shopsContainer');
             if (!state.shops.length) {
@@ -1276,17 +1433,17 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             const st = statusStyle(sk.status); const cat = catOf(sk.kategoria || 'inne');
             const row = (k, v) => v ? `<div class="flex justify-between gap-4 py-2.5 border-b border-white/5 text-sm"><span class="text-slate-500">${k}</span><span class="text-white font-semibold text-right">${esc(v)}</span></div>` : '';
             $('shopModalBody').innerHTML = `
-                <div class="rounded-3xl p-[1.5px] grad-bg shadow-2xl"><div class="rounded-[calc(1.5rem-1.5px)] bg-ink-900 p-7 relative">
+                <div class="rounded-3xl p-[1.5px] grad-bg shadow-2xl"><div class="rounded-[calc(1.5rem-1.5px)] bg-ink-900 p-7 relative max-h-[90vh] overflow-y-auto">
                     <button data-action="close-shop" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/5"><svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     <div class="flex items-center gap-4 mb-5">
-                        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center font-display text-2xl">${esc((cat.nazwa || '?').charAt(0).toUpperCase())}</div>
+                        ${catBadge(cat)}
                         <div>
                             <span class="text-[10px] font-black tracking-widest uppercase text-violet-300">${esc(sk.lokal || 'Brak boksu')}</span>
                             <h3 class="font-display text-2xl font-extrabold text-white">${esc(sk.nazwa || 'Bez nazwy')}</h3>
                         </div>
                     </div>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-extrabold border ${st.pill} uppercase tracking-wider mb-4"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${esc(sk.status || 'WKRÓTCE')}</span>
-                    <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line mb-5">${esc(sk.opis || 'Brak opisu działalności.')}</p>
+                    ${safeUrl(sk.obraz) ? `<img src="${esc(safeUrl(sk.obraz))}" alt="" class="w-full h-44 object-cover rounded-2xl mb-4">` : ''}<p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line mb-5">${esc(sk.opis || 'Brak opisu działalności.')}</p>
                     ${row('Właściciel', sk.wlasciciel)}${row('Kategoria', cat.nazwa)}${row('Poziom', 'Poziom ' + (sk.poziom ?? 0))}${row('Rozmiar', sk.rozmiar)}${row('Godziny otwarcia', sk.godziny)}
                     <div class="mt-6 grid grid-cols-[1fr_auto_auto] gap-2">
                         <button data-action="copy-warp" class="py-3 rounded-xl btn-grad text-white text-sm font-bold">Kopiuj teleport</button>
@@ -1361,7 +1518,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             const btn = $('authSubmitBtn'); btn.disabled = true; btn.style.opacity = .6;
             try {
                 if (state.loginMode) {
-                    if (lower === BOSS_NICK && await sha256(pass) === BOSS_HASH) return loginSuccess(nick, 'boss');
+                    if (lower === BOSS_NICK && await sha256(pass) === BOSS_HASH) return loginSuccess({ nick, rola: 'boss', perms: [] });
                     const snap = await getDoc(doc(db, 'konta', lower));
                     if (!snap.exists()) return toast('Niepoprawny nick lub hasło.', 'err');
                     const d = snap.data();
@@ -1369,7 +1526,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     const ok = d.hasloHash ? d.hasloHash === h : d.haslo === pass;
                     if (!ok) return toast('Niepoprawny nick lub hasło.', 'err');
                     if (!d.hasloHash) updateDoc(doc(db, 'konta', lower), { hasloHash: h, haslo: deleteField() }).catch(() => {});
-                    loginSuccess(d.nick || nick, d.rola === 'admin' ? 'boss' : d.rola === 'platnosci' ? 'platnosci' : 'pracownik');
+                    loginSuccess(sessionOf(d.nick || nick, d));
                 } else {
                     return toast('Rejestracja jest wyłączona. Konta zakłada administrator.', 'err');
                     if (pass.length < 4) return toast('Hasło musi mieć min. 4 znaki.', 'err');
@@ -1387,21 +1544,28 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             } finally { btn.disabled = false; btn.style.opacity = 1; }
         });
 
-        function loginSuccess(nick, rola, silent = false) {
-            state.user = { nick, rola };
+        function showUser() {
+            const { nick, rola } = state.user;
+            const tag = rola === 'boss' ? 'Admin' : rola === 'personel' ? 'Pracownik' : '';
+            $('userGreeting').innerHTML = `<span class="w-7 h-7 rounded-lg grad-bg flex items-center justify-center text-[11px] text-white">${esc(nick.slice(0, 2).toUpperCase())}</span>${esc(nick)}${tag ? `<span class="px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 text-[9px] uppercase tracking-widest border border-pink-500/30">${tag}</span>` : ''}`;
+        }
+        function loginSuccess(user, silent = false) {
+            state.user = { nick: user.nick, rola: user.rola, perms: user.perms || [] };
             store.set('chob_session', state.user);
             $('loggedOutButtons').classList.add('hidden');
             $('loggedInButtons').classList.remove('hidden'); $('loggedInButtons').classList.add('flex');
-            $('userGreeting').innerHTML = `<span class="w-7 h-7 rounded-lg grad-bg flex items-center justify-center text-[11px] text-white">${esc(nick.slice(0, 2).toUpperCase())}</span>${esc(nick)}${rola === 'boss' ? '<span class="px-1.5 py-0.5 rounded bg-pink-500/15 text-pink-300 text-[9px] uppercase tracking-widest border border-pink-500/30">Admin</span>' : rola === 'platnosci' ? '<span class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300 text-[9px] uppercase tracking-widest border border-white/15">Płatności</span>' : ''}`;
+            showUser();
             closeModal('authModal'); $('authForm').reset();
             $('bnAccountLabel').textContent = 'Panel';
-            if (rola === 'boss') subscribeBoss(); else if (rola === 'platnosci') subscribeBoss(false);
-            if (!silent) toast(`Witaj, ${nick}!`, 'info');
+            subscribeData(); watchAccount();
+            if (!silent) toast(`Witaj, ${user.nick}!`, 'info');
         }
 
         function logout() {
             state.user = null; store.del('chob_session');
             state.unsubBoss.forEach(u => u()); state.unsubBoss = [];
+            accUnsub?.(); accUnsub = null; state.finances = []; state.accounts = []; state.lastTab = null;
+            if (draft) stopEdit();
             $('loggedOutButtons').classList.remove('hidden');
             $('loggedInButtons').classList.add('hidden'); $('loggedInButtons').classList.remove('flex');
             closeModal('panelModal');
@@ -1409,19 +1573,19 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             toast('Wylogowano.', 'info');
         }
 
-        function subscribeBoss(withAccounts = true) {
+        function subscribeData() {
             if (state.unsubBoss.length) return;
-            state.unsubBoss.push(onSnapshot(collection(db, 'finanse'), (snap) => {
+            const fail = (e) => toast('Brak dostępu do danych: ' + e.message, 'err');
+            if (can('platnosci')) state.unsubBoss.push(onSnapshot(collection(db, 'finanse'), (snap) => {
                 const list = []; snap.forEach(d => list.push({ id: d.id, ...d.data() }));
                 list.sort((a, b) => (b.miesiac || '').localeCompare(a.miesiac || '') || (b.dataWplaty || '').localeCompare(a.dataWplaty || ''));
-                state.finances = list; renderFinances(); updateDatalists();
-            }));
-            if (!withAccounts) return;
-            state.unsubBoss.push(onSnapshot(collection(db, 'konta'), (snap) => {
+                state.finances = list; renderFinances(); renderOverview(); updateDatalists();
+            }, fail));
+            if (isBoss()) state.unsubBoss.push(onSnapshot(collection(db, 'konta'), (snap) => {
                 const list = []; snap.forEach(d => list.push({ id: d.id, ...d.data() }));
                 list.sort((a, b) => a.id.localeCompare(b.id));
-                state.accounts = list; renderAccounts(); updateDatalists();
-            }));
+                state.accounts = list; renderAccounts(); renderOverview(); updateDatalists();
+            }, fail));
         }
 
         // ================== PANEL ==================
@@ -1430,42 +1594,50 @@ const NAV_META = {
             lokale: ['Lokale', 'Dodawaj, edytuj i usuwaj sklepy'],
             finanse: ['Płatności', 'Rejestr wpłat i kontrola opłat za lokale'],
             strona: ['Treści i wygląd', 'Edytuj teksty, kolory i animacje strony'],
-            konta: ['Konta i pracownicy', 'Dodawaj pracowników i zarządzaj dostępem'],
+            kategorie: ['Kategorie', 'Dodawaj i porządkuj branże lokali'],
+            konta: ['Pracownicy', 'Dodawaj pracowników i zarządzaj dostępem'],
             moj: ['Mój lokal', 'Edytuj dane swojego lokalu']
         };
-        const ROLE_LABEL = { boss: 'Administrator', platnosci: 'Pracownik · płatności', pracownik: 'Właściciel lokalu' };
         const openNav = () => { $('panelNav').classList.remove('-translate-x-full'); $('navOverlay').classList.remove('hidden'); };
         const closeNav = () => { $('panelNav').classList.add('-translate-x-full'); $('navOverlay').classList.add('hidden'); };
-        const canPay = () => isBoss() || state.user?.rola === 'platnosci';
+        const canPay = () => can('platnosci');
+        function showTabs() {
+            if (!state.user) return;
+            document.querySelectorAll('#panelModal [data-perm]').forEach(el => {
+                const p = el.dataset.perm;
+                const ok = p === 'boss' ? isBoss() : p === 'moj' ? !isBoss() && (state.user.rola === 'pracownik' || myShops().length > 0) : can(p);
+                el.classList.toggle('hidden', !ok);
+            });
+        }
 
         function openPanel() {
             if (!state.user) return openAuth();
-            const role = state.user.rola, boss = isBoss();
-            document.querySelectorAll('#panelModal [data-roles]').forEach(el => el.classList.toggle('hidden', !el.dataset.roles.split(' ').includes(role)));
-            $('panelBrand').textContent = state.settings.nazwa || 'Centrum';
-            $('panelUser').innerHTML = `<span class="w-9 h-9 rounded-xl ico-tile flex items-center justify-center text-[11px] font-bold text-white">${esc(state.user.nick.slice(0, 2).toUpperCase())}</span><div class="min-w-0"><div class="text-sm font-bold text-white truncate">${esc(state.user.nick)}</div><div class="text-[10px] text-slate-500">${ROLE_LABEL[role] || ''}</div></div>`;
-            openModal('panelModal');
-            const first = boss ? 'przeglad' : role === 'platnosci' ? 'finanse' : 'moj';
+            if (draft) return toast('Najpierw zapisz lub anuluj edycję.', 'err');
+            showTabs();
             const allowed = [...document.querySelectorAll('#panelNav .tab-btn:not(.hidden)')].map(b => b.dataset.tab);
-            switchTab(allowed.includes(state.lastTab) ? state.lastTab : first);
-            if (boss) { renderAdminShops(); renderAccounts(); fillSettingsForm(); }
-            if (canPay()) { renderFinances(); if (!$('finMonth').value) $('finMonth').value = thisMonth(); if (!$('finFilterMonth').value) $('finFilterMonth').value = thisMonth(); }
-            if (role === 'pracownik') renderEmployee();
+            if (!allowed.length) return toast('To konto nie ma jeszcze żadnych uprawnień.', 'err');
+            $('panelBrand').textContent = state.settings.nazwa || 'Centrum';
+            $('panelUser').innerHTML = `<span class="w-9 h-9 rounded-xl ico-tile flex items-center justify-center text-[11px] font-bold text-white">${esc(state.user.nick.slice(0, 2).toUpperCase())}</span><div class="min-w-0"><div class="text-sm font-bold text-white truncate">${esc(state.user.nick)}</div><div class="text-[10px] text-slate-500">${esc(roleLabel(state.user))}</div></div>`;
+            openModal('panelModal');
+            if (!$('finMonth').value) $('finMonth').value = thisMonth();
+            if (!$('finFilterMonth').value) $('finFilterMonth').value = thisMonth();
+            fillShopSelect(); renderAdminShops(); renderAccounts(); renderFinances(); renderCatAdmin(); renderEmployee();
+            switchTab(allowed.includes(state.lastTab) ? state.lastTab : allowed[0]);
         }
 
         function renderOverview() {
             if (!isBoss()) return;
             const m = thisMonth(), paid = (f) => f.zaplacone !== false;
             const mp = state.finances.filter(f => f.miesiac === m && paid(f));
-            const payers = new Set(mp.map(f => (f.nick || '').toLowerCase()));
-            const unpaid = state.shops.filter(sk => { const ids = [sk.wlasciciel, sk.przypisanyPracownik].filter(Boolean).map(x => x.toLowerCase()); return ids.length && !ids.some(x => payers.has(x)); });
+            const unpaid = unpaidShops(mp);
+            renderCharts();
             $('ovShops').textContent = state.shops.length;
             $('ovOpen').textContent = `${state.shops.filter(sk => sk.status === 'OTWARTE').length} otwartych`;
             $('ovIncome').textContent = money(mp.reduce((a, f) => a + (Number(f.kwota) || 0), 0));
             $('ovPays').textContent = `${mp.length} wpłat`;
             $('ovUnpaid').textContent = unpaid.length;
             $('ovAccounts').textContent = state.accounts.length;
-            $('ovStaff').textContent = `${state.accounts.filter(a => a.rola === 'platnosci').length} pracowników płatności`;
+            $('ovStaff').textContent = `pracowników: ${state.accounts.filter(a => kindOf(a) === 'personel').length}`;
             $('ovRecent').innerHTML = state.finances.slice(0, 6).map(f => `<div class="flex items-center justify-between gap-3 py-2.5"><div class="min-w-0"><span class="font-bold text-white">${esc(f.nick)}</span><span class="text-slate-500 ml-2">${esc(f.miesiac)}</span></div><span class="font-bold ${paid(f) ? 'text-emerald-300' : 'text-slate-500'}">${money(f.kwota)}</span></div>`).join('') || '<div class="py-6 text-center text-slate-500">Brak wpłat.</div>';
         }
 
@@ -1482,9 +1654,10 @@ const NAV_META = {
 
         // ---------- Lokale (szef) ----------
         function renderAdminShops() {
-            if (!isBoss()) return;
+            if (!can('lokale')) return;
             const q = ($('adminShopSearch').value || '').toLowerCase();
-            const list = state.shops.filter(s => !q || [s.nazwa, s.lokal, s.przypisanyPracownik, s.wlasciciel].join(' ').toLowerCase().includes(q));
+            const fc = $('adminShopCat').value;
+            const list = state.shops.filter(s => (!fc || (s.kategoria || 'inne') === fc) && (!q || [s.nazwa, s.lokal, s.przypisanyPracownik, s.wlasciciel].join(' ').toLowerCase().includes(q)));
             $('sklepyCount').textContent = `(${state.shops.length})`;
             $('adminShopsTableBody').innerHTML = list.length ? list.map(sk => {
                 const st = statusStyle(sk.status); const cat = catOf(sk.kategoria || 'inne');
@@ -1496,6 +1669,7 @@ const NAV_META = {
                     <td class="py-3 px-4"><select data-action="quick-status" data-id="${esc(sk.id)}" class="bg-transparent border rounded-md px-1.5 py-1 text-[10px] font-bold ${st.pill}">${['OTWARTE', 'WKRÓTCE', 'ZAMKNIĘTE'].map(o => `<option ${o === (sk.status || 'WKRÓTCE') ? 'selected' : ''}>${o}</option>`).join('')}</select></td>
                     <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
                         <button data-action="edit-shop" data-id="${esc(sk.id)}" class="text-[10px] font-bold text-violet-300 bg-violet-500/10 border border-violet-500/25 px-2.5 py-1 rounded-lg hover:bg-violet-500/25">Edytuj</button>
+                        <button data-action="copy-shop" data-id="${esc(sk.id)}" class="mini !text-[10px] !py-1">Kopiuj</button>
                         <button data-action="delete-shop" data-id="${esc(sk.id)}" class="text-[10px] font-bold text-rose-300 bg-rose-500/10 border border-rose-500/25 px-2.5 py-1 rounded-lg hover:bg-rose-500/25">Usuń</button>
                     </td></tr>`;
             }).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-500">Brak lokali.</td></tr>`;
@@ -1517,6 +1691,7 @@ const NAV_META = {
             $('formShopHours').value = sk.godziny || '';
             $('formShopFeatured').checked = !!sk.wyroznione;
             $('formShopDesc').value = sk.opis || '';
+            $('formShopImg').value = sk.obraz || '';
             $('shopFormTitle').textContent = `Edycja: ${sk.nazwa || 'lokal'}`;
             $('formCancelBtn').classList.remove('hidden');
             $('adminStoreForm').closest('.overflow-y-auto').scrollTo({ top: 0, behavior: 'smooth' });
@@ -1529,7 +1704,7 @@ const NAV_META = {
         }
 
         $('adminStoreForm').addEventListener('submit', async (e) => {
-            e.preventDefault(); if (!isBoss()) return;
+            e.preventDefault(); if (!can('lokale')) return;
             const id = $('formShopId').value;
             const data = {
                 nazwa: $('formShopName').value.trim(),
@@ -1542,8 +1717,10 @@ const NAV_META = {
                 status: $('formShopStatus').value,
                 godziny: $('formShopHours').value.trim(),
                 wyroznione: $('formShopFeatured').checked,
-                opis: $('formShopDesc').value.trim()
+                opis: $('formShopDesc').value.trim(),
+                obraz: $('formShopImg').value.trim()
             };
+            if (data.lokal && state.shops.some(s => s.id !== id && (s.lokal || '').toLowerCase() === data.lokal.toLowerCase()) && !await ask({ title: 'Boks zajęty', text: `Inny lokal ma już numer „${data.lokal}”. Zapisać mimo to?`, ok: 'Zapisz' })) return;
             try {
                 if (id) { await updateDoc(doc(db, 'sklepy', id), data); toast('Zaktualizowano lokal.'); }
                 else { await setDoc(doc(db, 'sklepy', 'boks_' + Date.now()), data); toast('Dodano nowy lokal.'); }
@@ -1559,6 +1736,7 @@ const NAV_META = {
         }
         function renderEmployee() {
             if (!state.user || isBoss()) return;
+            showTabs();
             const mine = myShops();
             $('empNoShop').classList.toggle('hidden', mine.length > 0);
             $('empShopWrap').classList.toggle('hidden', mine.length === 0);
@@ -1605,43 +1783,48 @@ const NAV_META = {
             $('finSumAll').textContent = money(state.finances.filter(paid).reduce((a, f) => a + (Number(f.kwota) || 0), 0));
             $('finCountMonth').textContent = monthList.length;
 
-            const list = $('finFilterMonth').value ? monthList : state.finances;
+            const fq = $('finSearch').value.toLowerCase().trim();
+            const list = ($('finFilterMonth').value ? monthList : state.finances).filter(f => !fq || (f.nick || '').toLowerCase().includes(fq));
             $('adminFinancesTableBody').innerHTML = list.length ? list.map(f => `
                 <tr class="hover:bg-white/[.03]">
                     <td class="py-3 px-4 font-mono">${esc(f.miesiac)}</td>
                     <td class="py-3 px-4"><span class="font-bold text-white">${esc(f.nick)}</span>${f.notatka ? `<span class="block text-[10px] text-slate-500">${esc(f.notatka)}</span>` : ''}</td>
                     <td class="py-3 px-4 font-bold ${paid(f) ? 'text-emerald-300' : 'text-slate-400'}">${money(f.kwota)}</td>
                     <td class="py-3 px-4"><button data-action="toggle-paid" data-id="${esc(f.id)}" class="px-2 py-1 rounded-md text-[10px] font-bold border ${paid(f) ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/10 text-amber-300 border-amber-500/30'}">${paid(f) ? 'Opłacone' : 'Oczekuje'}</button></td>
-                    <td class="py-3 px-4 text-right"><button data-action="delete-payment" data-id="${esc(f.id)}" class="text-[10px] font-bold text-rose-300 hover:text-rose-200">Usuń</button></td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap"><button data-action="edit-payment" data-id="${esc(f.id)}" class="mini !text-[10px] !py-1 mr-2">Edytuj</button><button data-action="delete-payment" data-id="${esc(f.id)}" class="text-[10px] font-bold text-rose-300 hover:text-rose-200">Usuń</button></td>
                 </tr>`).join('') : `<tr><td colspan="5" class="py-6 text-center text-slate-500">Brak wpłat${$('finFilterMonth').value ? ' w tym miesiącu' : ''}.</td></tr>`;
 
             // Kto nie zapłacił
-            const payers = new Set(monthList.filter(paid).map(f => (f.nick || '').toLowerCase()));
-            const unpaid = state.shops.filter(s => {
-                const ids = [s.wlasciciel, s.przypisanyPracownik].filter(Boolean).map(x => x.toLowerCase());
-                return ids.length && !ids.some(x => payers.has(x));
-            });
+            const unpaid = unpaidShops(monthList);
             $('finUnpaidCount').textContent = unpaid.length;
             $('unpaidList').innerHTML = unpaid.length ? unpaid.map(s => `
                 <div class="flex items-center justify-between gap-2 px-4 py-2.5">
                     <div class="min-w-0"><div class="font-bold text-white truncate">${esc(s.nazwa || 'Bez nazwy')}</div><div class="text-[10px] text-slate-500">${esc(s.lokal || '')} · ${esc(s.wlasciciel || s.przypisanyPracownik)}${s.rozmiar ? ' · ' + esc(s.rozmiar) : ''}</div></div>
-                    <button data-action="prefill-payment" data-nick="${esc(s.wlasciciel || s.przypisanyPracownik)}" data-size="${esc(s.rozmiar || '')}" class="text-[10px] font-bold text-violet-300 hover:text-white whitespace-nowrap">+ Wpłata</button>
+                    <button data-action="prefill-payment" data-nick="${esc(s.wlasciciel || s.przypisanyPracownik)}" data-shop="${esc(s.id)}" data-size="${esc(s.rozmiar || '')}" class="text-[10px] font-bold text-violet-300 hover:text-white whitespace-nowrap">+ Wpłata</button>
                 </div>`).join('') : '<div class="px-4 py-6 text-center text-slate-500">Wszyscy opłaceni</div>';
             if (!isBoss()) {
-                $('adminFinancesTableBody').querySelectorAll('[data-action="toggle-paid"]').forEach(b => { b.removeAttribute('data-action'); b.style.pointerEvents = 'none'; });
                 $('adminFinancesTableBody').querySelectorAll('[data-action="delete-payment"]').forEach(b => b.remove());
             }
         }
         $('finFilterMonth').addEventListener('change', renderFinances);
+        $('finSearch').addEventListener('input', renderFinances);
+        $('finShop').addEventListener('change', () => {
+            const s = state.shops.find(x => x.id === $('finShop').value); if (!s) return;
+            $('finNick').value = s.wlasciciel || s.przypisanyPracownik || $('finNick').value;
+            const tier = state.settings.cennik.find(p => p.nazwa === s.rozmiar); if (tier) $('finAmount').value = parsePrice(tier.cena);
+        });
 
         $('financeForm').addEventListener('submit', async (e) => {
             e.preventDefault(); if (!canPay()) return;
             const kwota = parseFloat($('finAmount').value);
             if (!$('finMonth').value || !$('finNick').value.trim() || isNaN(kwota)) return toast('Wypełnij wszystkie pola poprawnie.', 'err');
+            const id = $('finId').value;
+            const data = { miesiac: $('finMonth').value, nick: $('finNick').value.trim(), kwota, notatka: $('finNote').value.trim(), lokalId: $('finShop').value, zaplacone: $('finStatus').value === '1' };
             try {
-                await addDoc(collection(db, 'finanse'), { miesiac: $('finMonth').value, nick: $('finNick').value.trim(), kwota, notatka: $('finNote').value.trim(), zaplacone: true, dataWplaty: new Date().toISOString() });
-                toast('Wpłata zapisana.');
-                const m = $('finMonth').value; $('financeForm').reset(); $('finMonth').value = m;
+                if (id) await updateDoc(doc(db, 'finanse', id), data);
+                else await addDoc(collection(db, 'finanse'), { ...data, dataWplaty: new Date().toISOString(), dodal: state.user.nick });
+                toast(id ? 'Zaktualizowano wpłatę.' : 'Wpłata zapisana.');
+                resetFinForm();
             } catch (err) { toast('Błąd: ' + err.message, 'err'); }
         });
 
@@ -1651,12 +1834,12 @@ const NAV_META = {
 function renderAccounts() {
             if (!isBoss()) return;
             $('accountsTableBody').innerHTML = state.accounts.length ? state.accounts.map(a => {
-                const rola = a.rola === 'admin' ? 'admin' : a.rola === 'platnosci' ? 'platnosci' : 'pracownik';
+                const rola = kindOf(a), perms = permsOf(a);
                 const shops = state.shops.filter(sk => (sk.przypisanyPracownik || '').toLowerCase() === a.id).map(sk => sk.lokal || sk.nazwa);
                 const opt = (v, l) => `<option value="${v}" ${rola === v ? 'selected' : ''}>${l}</option>`;
                 return `<tr class="hover:bg-white/[.03]">
                     <td class="py-3 px-4 font-bold text-white">${esc(a.nick || a.id)}${a.haslo !== undefined ? ' <span title="Hasło zapisane jawnie – zostanie zabezpieczone przy następnym logowaniu" class="text-amber-400 font-black">!</span>' : ''}</td>
-                    <td class="py-3 px-4"><select data-acc-role="${esc(a.id)}" class="field !w-auto !py-1.5 !text-[11px]">${opt('platnosci', 'Pracownik – płatności')}${opt('pracownik', 'Właściciel lokalu')}${opt('admin', 'Administrator')}</select></td>
+                    <td class="py-3 px-4"><select data-acc-role="${esc(a.id)}" class="field !w-auto !py-1.5 !text-[11px]">${opt('personel', 'Pracownik')}${opt('pracownik', 'Właściciel lokalu')}${opt('admin', 'Administrator')}</select>${rola === 'personel' ? `<div class="mt-2 flex flex-col gap-1">${Object.entries(PERMS).map(([k, [l]]) => `<label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" data-acc-perm="${esc(a.id)}" value="${k}" ${perms.includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div>` : ''}</td>
                     <td class="py-3 px-4 text-slate-400">${shops.length ? esc(shops.join(', ')) : '<span class="opacity-40">—</span>'}</td>
                     <td class="py-3 px-4 text-slate-500">${a.utworzono ? esc(new Date(a.utworzono).toLocaleDateString('pl-PL')) : '—'}</td>
                     <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
@@ -1675,14 +1858,21 @@ function renderAccounts() {
             try {
                 const ref = doc(db, 'konta', lower);
                 if ((await getDoc(ref)).exists()) return toast('Konto z tym nickiem już istnieje.', 'err');
-                await setDoc(ref, { nick, hasloHash: await accHash(lower, pass), rola, utworzono: new Date().toISOString(), utworzyl: state.user.nick });
+                const perms = [...$('accPerms').querySelectorAll('input:checked')].map(x => x.value);
+                if (rola === 'personel' && !perms.length) return toast('Zaznacz przynajmniej jedno uprawnienie.', 'err');
+                await setDoc(ref, { nick, hasloHash: await accHash(lower, pass), ...accData(rola, perms), utworzono: new Date().toISOString(), utworzyl: state.user.nick });
                 toast(`Dodano konto: ${nick}. Przekaż mu hasło.`);
-                $('accountForm').reset();
+                $('accountForm').reset(); syncAccForm();
             } catch (err) { toast('Błąd: ' + err.message, 'err'); }
         });
         document.addEventListener('change', async (e) => {
-            const sel = e.target.closest && e.target.closest('[data-acc-role]'); if (!sel || !isBoss()) return;
-            try { await updateDoc(doc(db, 'konta', sel.dataset.accRole), { rola: sel.value }); toast('Zmieniono rolę.'); } catch (err) { toast(err.message, 'err'); }
+            if (!isBoss()) return;
+            const sel = e.target.closest?.('[data-acc-role]'), box = e.target.closest?.('[data-acc-perm]');
+            if (!sel && !box) return;
+            const id = sel ? sel.dataset.accRole : box.dataset.accPerm;
+            const a = state.accounts.find(x => x.id === id); if (!a) return;
+            const perms = box ? [...document.querySelectorAll(`[data-acc-perm="${CSS.escape(id)}"]:checked`)].map(x => x.value) : (permsOf(a).length ? permsOf(a) : ['platnosci']);
+            try { await updateDoc(doc(db, 'konta', id), accData(sel ? sel.value : 'personel', perms)); toast('Zapisano uprawnienia.'); } catch (err) { toast(err.message, 'err'); }
         });
 
         function updateDatalists() {
@@ -1693,7 +1883,7 @@ function renderAccounts() {
 
         // ---------- Treści strony ----------
         const LIST_SCHEMAS = {
-            kategorie: { el: 'edKategorie', empty: { id: '', nazwa: '', ikona: '' }, fields: [['nazwa', 'Nazwa', 'flex-1'], ['id', 'Klucz', 'flex-1']] },
+            kroki: { el: 'edKroki', empty: { tytul: '', tekst: '' }, fields: [['tytul', 'Tytuł', 'flex-1'], ['tekst', 'Tekst', 'flex-[2]']] },
             zalety: { el: 'edZalety', empty: { ikona: '', tytul: '', tekst: '' }, fields: [['tytul', 'Tytuł', 'flex-1'], ['tekst', 'Tekst', 'flex-[2]']] },
             cennik: { el: 'edCennik', empty: { nazwa: '', opis: '', cena: '', okres: 'miesięcznie', wyrozniony: false }, fields: [['nazwa', 'Nazwa', 'flex-1'], ['opis', 'Opis', 'flex-1'], ['cena', 'Cena', 'w-24'], ['okres', 'Okres', 'w-28'], ['wyrozniony', 'Wyróżn.', 'check']] },
             faq: { el: 'edFaq', empty: { pytanie: '', odpowiedz: '' }, fields: [['pytanie', 'Pytanie', 'flex-1'], ['odpowiedz', 'Odpowiedź', 'flex-[2]', 'textarea']] }
@@ -1739,8 +1929,8 @@ function renderAccounts() {
         });
 
         async function saveSettings(data) {
-            if (!isBoss()) return;
-            try { await setDoc(doc(db, 'ustawienia', 'strona'), JSON.parse(JSON.stringify(data))); return true; }
+            if (!can('tresci')) return;
+            try { await setDoc(doc(db, 'ustawienia', 'strona'), JSON.parse(JSON.stringify({ ...data, katWersja: 2 }))); return true; }
             catch (err) { toast('Błąd zapisu ustawień: ' + err.message, 'err'); return false; }
         }
 
@@ -1748,8 +1938,6 @@ function renderAccounts() {
             const data = structuredClone(state.settings);
             document.querySelectorAll('[data-set]').forEach(el => setPath(data, el.dataset.set, el.type === 'checkbox' ? el.checked : el.value.trim()));
             Object.keys(LIST_SCHEMAS).forEach(n => data[n] = state.editLists[n]);
-            data.kategorie = data.kategorie.filter(c => c.nazwa || c.id).map(c => ({ ...c, id: (c.id || c.nazwa).trim().toLowerCase() }));
-            if (!data.kategorie.length) data.kategorie = structuredClone(DEFAULTS.kategorie);
             if (await saveSettings(data)) toast('Zapisano treści strony.');
         }
 
@@ -1762,6 +1950,7 @@ function renderAccounts() {
 
             const tab = e.target.closest('.tab-btn');
             if (tab) return switchTab(tab.dataset.tab);
+            if (e.target.closest('#dlg')) return;
 
             // zamykanie modala kliknięciem w tło
             if (['authModal', 'shopModal', 'panelModal'].includes(e.target.id)) return closeModal(e.target.id);
@@ -1793,35 +1982,30 @@ function renderAccounts() {
                 case 'reset-shop-form': return resetShopForm();
                 case 'delete-shop': {
                     const sk = state.shops.find(s => s.id === id);
-                    if (!isBoss() || !confirm(`Na pewno usunąć lokal „${sk?.nazwa || id}”?`)) return;
+                    if (!can('lokale') || !await ask({ title: 'Usunąć lokal?', text: `„${sk?.nazwa || id}” zniknie z katalogu.`, ok: 'Usuń', danger: true })) return;
                     try { await deleteDoc(doc(db, 'sklepy', id)); toast('Lokal usunięty.'); } catch (err) { toast(err.message, 'err'); }
                     return;
                 }
                 case 'toggle-paid': {
-                    if (!isBoss()) return;
+                    if (!canPay()) return;
                     const f = state.finances.find(x => x.id === id); if (!f) return;
                     try { await updateDoc(doc(db, 'finanse', id), { zaplacone: f.zaplacone === false }); } catch (err) { toast(err.message, 'err'); }
                     return;
                 }
                 case 'delete-payment':
-                    if (!isBoss() || !confirm('Usunąć tę wpłatę z rejestru?')) return;
+                    if (!isBoss() || !await ask({ title: 'Usunąć wpłatę?', text: 'Wpis zniknie z rejestru.', ok: 'Usuń', danger: true })) return;
                     try { await deleteDoc(doc(db, 'finanse', id)); toast('Wpłata usunięta.'); } catch (err) { toast(err.message, 'err'); }
                     return;
                 case 'prefill-payment': {
                     if (!canPay()) return;
-                    $('finNick').value = el.dataset.nick;
+                    resetFinForm(); $('finShop').value = el.dataset.shop; $('finNick').value = el.dataset.nick;
                     $('finMonth').value = $('finFilterMonth').value || thisMonth();
                     const tier = state.settings.cennik.find(p => p.nazwa === el.dataset.size);
                     if (tier) $('finAmount').value = parsePrice(tier.cena);
                     $('finAmount').focus(); return;
                 }
-                case 'toggle-admin': {
-                    const a = state.accounts.find(x => x.id === id); if (!a) return;
-                    try { await updateDoc(doc(db, 'konta', id), { rola: a.rola === 'admin' ? 'pracownik' : 'admin' }); toast('Zmieniono rolę.'); } catch (err) { toast(err.message, 'err'); }
-                    return;
-                }
                 case 'delete-account':
-                    if (!isBoss() || !confirm(`Usunąć konto „${id}”? Tej operacji nie można cofnąć.`)) return;
+                    if (!isBoss() || !await ask({ title: 'Usunąć konto?', text: `Konto „${id}” zostanie usunięte na stałe.`, ok: 'Usuń', danger: true })) return;
                     try { await deleteDoc(doc(db, 'konta', id)); toast('Konto usunięte.'); } catch (err) { toast(err.message, 'err'); }
                     return;
 
@@ -1834,14 +2018,14 @@ function renderAccounts() {
                 }
                 case 'reset-pass': {
                     if (!isBoss()) return;
-                    const np = prompt(`Nowe hasło dla „${id}” (min. 4 znaki):`); if (np === null) return;
+                    const np = await ask({ title: 'Nowe hasło', text: `Konto „${id}”, minimum 4 znaki.`, input: '', ok: 'Zmień' }); if (np === null) return;
                     if (np.length < 4) return toast('Hasło musi mieć min. 4 znaki.', 'err');
                     try { await updateDoc(doc(db, 'konta', id), { hasloHash: await accHash(id, np), haslo: deleteField() }); toast('Hasło zmienione.'); } catch (err) { toast(err.message, 'err'); }
                     return;
                 }
                 case 'save-settings': return saveSettingsFromForm();
                 case 'restore-defaults':
-                    if (!confirm('Przywrócić wszystkie treści strony do domyślnych? (lokale i finanse zostaną bez zmian)')) return;
+                    if (!await ask({ title: 'Przywrócić domyślne?', text: 'Teksty, wygląd i kategorie wrócą do ustawień początkowych. Lokale i wpłaty zostaną.', ok: 'Przywróć', danger: true })) return;
                     if (await saveSettings(structuredClone(DEFAULTS))) { toast('Przywrócono domyślne treści.'); setTimeout(fillSettingsForm, 300); }
                     return;
                 case 'add-row': state.editLists[el.dataset.list].push(structuredClone(LIST_SCHEMAS[el.dataset.list].empty)); return renderListEditor(el.dataset.list);
@@ -1864,6 +2048,40 @@ function renderAccounts() {
                     $('sklepy').scrollIntoView({ behavior: 'smooth' }); return;
                 case 'account': return state.user ? openPanel() : openAuth();
                 case 'top': return window.scrollTo({ top: 0, behavior: 'smooth' });
+                case 'cat-go': state.category = el.dataset.cat; state.level = 'all'; state.expanded = false; renderShops(); $('sklepy').scrollIntoView({ behavior: 'smooth' }); return;
+                case 'cat-edit': {
+                    const c = state.settings.kategorie.find(x => x.id === id); if (!c) return;
+                    $('catId').value = c.id; $('catName').value = c.nazwa; $('catIcon').value = catIcon(c); $('catColor').value = catColor(c);
+                    $('catFormTitle').textContent = 'Edycja: ' + c.nazwa; $('catCancel').classList.remove('hidden'); $('panelMain').scrollTo({ top: 0, behavior: 'smooth' }); return;
+                }
+                case 'cat-cancel': return resetCatForm();
+                case 'cat-move': {
+                    const i = +el.dataset.i, arr = structuredClone(state.settings.kategorie); if (i < 1) return;
+                    [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; return saveCategories(arr, 'Zmieniono kolejność.');
+                }
+                case 'cat-del': {
+                    const c = state.settings.kategorie.find(x => x.id === id); if (!c || id === 'inne' || !can('lokale')) return;
+                    const used = state.shops.filter(s => s.kategoria === id);
+                    if (!await ask({ title: 'Usunąć kategorię?', text: `„${c.nazwa}”. Lokale z tej kategorii (${used.length}) trafią do „Inne”.`, ok: 'Usuń', danger: true })) return;
+                    try { await Promise.all(used.map(s => updateDoc(doc(db, 'sklepy', s.id), { kategoria: 'inne' }))); } catch (err) { return toast(err.message, 'err'); }
+                    const list = state.settings.kategorie.filter(x => x.id !== id);
+                    if (!list.some(x => x.id === 'inne')) list.push(structuredClone(DEFAULTS.kategorie.at(-1)));
+                    if (state.category === id) state.category = 'all';
+                    return saveCategories(list, 'Usunięto kategorię.');
+                }
+                case 'copy-shop': {
+                    const sk = state.shops.find(s => s.id === id); if (!sk || !can('lokale')) return;
+                    const { id: _, ...data } = sk;
+                    try { await setDoc(doc(db, 'sklepy', 'boks_' + Date.now()), { ...data, nazwa: (data.nazwa || 'Lokal') + ' (kopia)', lokal: '', status: 'WKRÓTCE', przypisanyPracownik: '' }); toast('Utworzono kopię lokalu.'); } catch (err) { toast(err.message, 'err'); }
+                    return;
+                }
+                case 'edit-payment': return editPayment(id);
+                case 'fin-cancel': return resetFinForm();
+                case 'export-csv': return exportCsv();
+                case 'start-edit': return startEdit();
+                case 'cancel-edit': return stopEdit();
+                case 'save-edit': return saveEdit();
+                case 'replay-intro': window.scrollTo({ top: 0, behavior: 'instant' }); return window.__intro();
                 case 'move-row': {
                     const arr = state.editLists[el.dataset.list]; const i = +el.dataset.i; const j = i + (+el.dataset.dir);
                     if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; return renderListEditor(el.dataset.list);
@@ -1874,12 +2092,13 @@ function renderAccounts() {
 
         document.addEventListener('change', async (e) => {
             const el = e.target;
-            if (el.dataset.action === 'quick-status' && isBoss()) {
+            if (el.dataset.action === 'quick-status' && can('lokale')) {
                 try { await updateDoc(doc(db, 'sklepy', el.dataset.id), { status: el.value }); toast('Zmieniono status.'); } catch (err) { toast(err.message, 'err'); }
             }
         });
 
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !$('dlg').classList.contains('hidden')) return $('dlgNo').click();
             if (e.key === 'Escape') ['shopModal', 'authModal', 'panelModal'].forEach(id => { if (!$(id).classList.contains('hidden')) closeModal(id); });
             if (e.key === 'Enter' && e.target.dataset?.action === 'open-shop') openShop(e.target.dataset.id);
         });
@@ -1888,6 +2107,7 @@ function renderAccounts() {
         $('statusFilter').addEventListener('change', (e) => { state.status = e.target.value; state.expanded = false; renderShops(); });
         $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderShops(); });
         $('adminShopSearch').addEventListener('input', renderAdminShops);
+        $('adminShopCat').addEventListener('change', renderAdminShops);
         $('filtersToggle').addEventListener('click', () => $('filtersMore').classList.toggle('hidden'));
 
         // Reflektor pod kursorem
@@ -1898,9 +2118,246 @@ function renderAccounts() {
             c.style.setProperty('--my', `${e.clientY - r.top}px`);
         });
 
+
+        // ================== V3: UPRAWNIENIA ==================
+        const PERMS = {
+            platnosci: ['Płatności', 'Dodaje wpłaty i zmienia ich status'],
+            lokale: ['Lokale i kategorie', 'Dodaje, edytuje i usuwa lokale oraz kategorie'],
+            tresci: ['Treści i wygląd', 'Edytuje teksty, obrazy i kolory strony']
+        };
+        const can = (p) => isBoss() || !!state.user?.perms?.includes(p);
+        const permsOf = (a) => Array.isArray(a.uprawnienia) ? a.uprawnienia : a.rola === 'platnosci' ? ['platnosci'] : [];
+        const kindOf = (a) => a.rola === 'admin' ? 'admin' : (a.rola === 'platnosci' || a.rola === 'personel') ? 'personel' : 'pracownik';
+        const sessionOf = (nick, d) => ({ nick, rola: d.rola === 'admin' ? 'boss' : kindOf(d), perms: kindOf(d) === 'personel' ? permsOf(d) : [] });
+        const roleLabel = (u) => u.rola === 'boss' ? 'Administrator' : u.rola === 'personel' ? 'Pracownik · ' + (u.perms.map(p => PERMS[p]?.[0]).join(', ') || 'bez uprawnień') : 'Właściciel lokalu';
+
+        // ================== V3: OKNO DIALOGOWE ==================
+        function ask({ title, text = '', input = null, ok = 'OK', danger = false }) {
+            return new Promise(res => {
+                const m = $('dlg');
+                $('dlgTitle').textContent = title; $('dlgText').textContent = text;
+                $('dlgInput').classList.toggle('hidden', input === null); $('dlgInput').value = input ?? '';
+                $('dlgOk').textContent = ok; $('dlgOk').className = 'px-5 py-2.5 rounded-xl text-white text-xs font-bold ' + (danger ? 'bg-rose-600 hover:bg-rose-500' : 'btn-grad');
+                m.classList.remove('hidden'); m.classList.add('flex'); setTimeout(() => (input === null ? $('dlgOk') : $('dlgInput')).focus(), 30);
+                const done = (v) => { m.classList.add('hidden'); m.classList.remove('flex'); res(v); };
+                $('dlgForm').onsubmit = (e) => { e.preventDefault(); done(input === null ? true : $('dlgInput').value); };
+                $('dlgNo').onclick = () => done(input === null ? false : null);
+            });
+        }
+
+        // ================== V3: KATEGORIE ==================
+        const ICONS = {
+            food: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/>',
+            cart: '<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+            bricks: '<path d="M3 5h18v14H3zM3 12h18M9 5v7M15 12v7"/>',
+            bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+            wrench: '<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5M14.5 6.5a4 4 0 0 1 5-3l-3 3 1.5 2.5"/>',
+            case: '<path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/>',
+            leaf: '<path d="M5 19C5 9 11 5 20 4c0 10-5 15-12 14M5 20c2-5 5-8 9-10"/>',
+            sword: '<path d="M20 4h-4L6 14l4 4 10-10zM5 13l6 6M7 17l-3 3"/>',
+            cube: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+            flask: '<path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M8 3h8M7 15h10"/>',
+            dots: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+            star: '<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/>'
+        };
+        const ICON_NAMES = { food: 'Jedzenie', cart: 'Koszyk', bricks: 'Cegły', bolt: 'Redstone', wrench: 'Klucz', case: 'Teczka', leaf: 'Liść', sword: 'Miecz', cube: 'Blok', flask: 'Mikstura', dots: 'Kropki', star: 'Gwiazda' };
+        const COLORS = ['#ffb454', '#4ade80', '#f97316', '#ff4d6d', '#38b6ff', '#9b8cff', '#a3e635', '#22d3ee', '#f472b6', '#c084fc', '#94a3b8'];
+        const svgIcon = (k) => `<svg fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${ICONS[k] || ICONS.dots}</svg>`;
+        const catIcon = (c) => ICONS[c.ikona] ? c.ikona : (DEFAULTS.kategorie.find(d => d.id === c.id)?.ikona || 'star');
+        const catColor = (c) => /^#[0-9a-f]{6}$/i.test(c.kolor || '') ? c.kolor : (DEFAULTS.kategorie.find(d => d.id === c.id)?.kolor || '#38b6ff');
+        const catBadge = (c) => `<span class="cat-ic" style="--c:${catColor(c)}">${svgIcon(catIcon(c))}</span>`;
+        // dokłada nowe kategorie do wcześniej zapisanej bazy (jednorazowo)
+        function migrateSettings(s) {
+            if (s.katWersja >= 2) return s;
+            const have = new Set(s.kategorie.flatMap(c => [c.id, (c.nazwa || '').toLowerCase()]));
+            const add = DEFAULTS.kategorie.filter(c => !have.has(c.id) && !have.has(c.nazwa.toLowerCase()));
+            const rest = s.kategorie.filter(c => c.id !== 'inne'), other = s.kategorie.find(c => c.id === 'inne');
+            s.kategorie = [...rest, ...add.filter(c => c.id !== 'inne'), other || DEFAULTS.kategorie.at(-1)];
+            return s;
+        }
+        async function saveCategories(list, msg) {
+            if (!can('lokale')) return false;
+            try {
+                await setDoc(doc(db, 'ustawienia', 'strona'), { kategorie: list, katWersja: 2 }, { merge: true });
+                state.settings.kategorie = list; applySettings(); renderCatAdmin(); toast(msg); return true;
+            } catch (err) { toast('Błąd zapisu: ' + err.message, 'err'); return false; }
+        }
+        function renderCatShowcase() {
+            const g = $('catGrid'); if (!g) return;
+            g.innerHTML = state.settings.kategorie.map(c => {
+                const n = state.shops.filter(s => (s.kategoria || 'inne') === c.id).length;
+                return `<button class="cat-tile" style="--c:${catColor(c)}" data-action="cat-go" data-cat="${esc(c.id)}">${catBadge(c)}<span class="block font-display font-bold text-white mt-3 leading-tight">${esc(c.nazwa)}</span><span class="block text-[11px] text-slate-500 mt-1">Lokale: ${n}</span></button>`;
+            }).join('');
+        }
+        function renderCatAdmin() {
+            if (!can('lokale')) return;
+            const list = state.settings.kategorie;
+            $('catAdmin').innerHTML = list.map((c, i) => {
+                const n = state.shops.filter(s => (s.kategoria || 'inne') === c.id).length;
+                return `<div class="box flex items-center gap-3 !p-3">${catBadge(c)}
+                    <div class="min-w-0 flex-1"><div class="font-bold text-white text-sm truncate">${esc(c.nazwa)}</div><div class="text-[11px] text-slate-500">Lokale: ${n}</div></div>
+                    <div class="flex gap-1 flex-wrap justify-end">
+                        <button class="mini" data-action="cat-move" data-i="${i}" title="W górę">↑</button>
+                        <button class="mini" data-action="cat-edit" data-id="${esc(c.id)}">Edytuj</button>
+                        ${c.id === 'inne' ? '' : `<button class="mini red" data-action="cat-del" data-id="${esc(c.id)}">Usuń</button>`}
+                    </div></div>`;
+            }).join('');
+        }
+        function resetCatForm() { $('catForm').reset(); $('catId').value = ''; $('catColor').value = '#38b6ff'; $('catFormTitle').textContent = 'Dodaj kategorię'; $('catCancel').classList.add('hidden'); }
+        $('catIcon').innerHTML = Object.entries(ICON_NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+        $('catForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nazwa = $('catName').value.trim(); if (!nazwa) return;
+            const list = structuredClone(state.settings.kategorie), id = $('catId').value;
+            if (list.some(c => c.id !== id && c.nazwa.toLowerCase() === nazwa.toLowerCase())) return toast('Taka kategoria już istnieje.', 'err');
+            const data = { nazwa, ikona: $('catIcon').value, kolor: $('catColor').value };
+            if (id) Object.assign(list.find(c => c.id === id), data);
+            else {
+                let key = nazwa.toLowerCase(); while (list.some(c => c.id === key) || key === 'all' || key === 'fav') key += '-2';
+                const at = list.findIndex(c => c.id === 'inne');
+                list.splice(at < 0 ? list.length : at, 0, { id: key, ...data });
+            }
+            if (await saveCategories(list, id ? 'Zapisano kategorię.' : 'Dodano kategorię.')) resetCatForm();
+        });
+
+        // ================== V3: PRZEGLĄD ==================
+        function renderCharts() {
+            if (!isBoss()) return;
+            const now = new Date(), months = [...Array(6)].map((_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1); return { k: monthKey(d), l: d.toLocaleDateString('pl-PL', { month: 'short' }) }; });
+            const sums = months.map(m => state.finances.filter(f => f.miesiac === m.k && f.zaplacone !== false).reduce((a, f) => a + (Number(f.kwota) || 0), 0));
+            const max = Math.max(1, ...sums);
+            const short = (n) => n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : n;
+            $('ovChart').innerHTML = months.map((m, i) => `<div class="bar-col"><span class="text-[10px] font-bold text-slate-300">${sums[i] ? '$' + short(sums[i]) : '—'}</span><i style="height:${Math.max(3, sums[i] / max * 100)}px;animation-delay:${i * .07}s"></i><span class="text-[10px] text-slate-500 uppercase">${m.l}</span></div>`).join('');
+            const counts = state.settings.kategorie.map(c => [c, state.shops.filter(s => (s.kategoria || 'inne') === c.id).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+            $('ovCats').innerHTML = counts.map(([c, n]) => `<div><div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${esc(c.nazwa)}</span><b class="text-white">${n}</b></div><div class="h-1.5 rounded-full bg-white/5"><div class="h-full rounded-full" style="width:${n / state.shops.length * 100}%;background:${catColor(c)}"></div></div></div>`).join('') || '<p class="text-xs text-slate-500">Brak lokali.</p>';
+        }
+
+        // ================== V3: PŁATNOŚCI ==================
+        const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        function unpaidShops(monthList) {
+            const ok = monthList.filter(f => f.zaplacone !== false);
+            const payers = new Set(ok.filter(f => !f.lokalId).map(f => (f.nick || '').toLowerCase()));
+            const ids = new Set(ok.map(f => f.lokalId).filter(Boolean));
+            return state.shops.filter(s => {
+                const who = [s.wlasciciel, s.przypisanyPracownik].filter(Boolean).map(x => x.toLowerCase());
+                return who.length && !ids.has(s.id) && !who.some(x => payers.has(x));
+            });
+        }
+        function resetFinForm() {
+            const m = $('finMonth').value; $('financeForm').reset(); $('finId').value = ''; $('finMonth').value = m || thisMonth();
+            $('finFormTitle').textContent = 'Zapisz wpłatę'; $('finCancel').classList.add('hidden');
+        }
+        function editPayment(id) {
+            const f = state.finances.find(x => x.id === id); if (!f) return;
+            $('finId').value = id; $('finMonth').value = f.miesiac; $('finNick').value = f.nick; $('finAmount').value = f.kwota; $('finNote').value = f.notatka || '';
+            $('finShop').value = f.lokalId || ''; $('finStatus').value = f.zaplacone === false ? '0' : '1';
+            $('finFormTitle').textContent = 'Edycja wpłaty'; $('finCancel').classList.remove('hidden');
+            $('financeForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function fillShopSelect() {
+            const sel = $('finShop'), cur = sel.value;
+            sel.innerHTML = '<option value="">— bez przypisania —</option>' + state.shops.map(s => `<option value="${esc(s.id)}">${esc([s.lokal, s.nazwa].filter(Boolean).join(' – '))}</option>`).join('');
+            sel.value = cur;
+        }
+        function exportCsv() {
+            const q = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+            const rows = [['Miesiąc', 'Nick', 'Lokal', 'Kwota', 'Status', 'Notatka'], ...state.finances.map(f => [f.miesiac, f.nick, state.shops.find(s => s.id === f.lokalId)?.nazwa || '', f.kwota, f.zaplacone === false ? 'Oczekuje' : 'Opłacone', f.notatka || ''])];
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['﻿' + rows.map(r => r.map(q).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' }));
+            a.download = 'platnosci.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+
+        // ================== V3: PRACOWNICY ==================
+        const permBoxes = (sel) => Object.entries(PERMS).map(([k, [l, d]]) => `<label class="perm"><input type="checkbox" value="${k}" ${sel.includes(k) ? 'checked' : ''}><span><b class="block text-white">${l}</b><span class="text-slate-500">${d}</span></span></label>`).join('');
+        $('accPerms').innerHTML = permBoxes(['platnosci']);
+        const syncAccForm = () => $('accPerms').classList.toggle('hidden', $('accRole').value !== 'personel');
+        $('accRole').addEventListener('change', syncAccForm);
+        const accData = (kind, perms) => kind === 'personel'
+            ? { rola: perms.length === 1 && perms[0] === 'platnosci' ? 'platnosci' : 'personel', uprawnienia: perms }
+            : { rola: kind, uprawnienia: [] };
+
+        // ================== V3: EDYCJA NA STRONIE ==================
+        let draft = null;
+        function applyNapisy() {
+            const n = state.settings.napisy || {};
+            document.querySelectorAll('[data-path^="napisy."]').forEach(el => {
+                if (el.dataset.def === undefined) el.dataset.def = el.textContent;
+                el.textContent = n[el.dataset.path.slice(7)] || el.dataset.def;
+            });
+        }
+        function startEdit() {
+            if (!can('tresci')) return;
+            closeModal('panelModal');
+            draft = {};
+            document.body.classList.add('editing');
+            document.querySelectorAll('main [data-path], header [data-path], footer [data-path]').forEach(el => { el.contentEditable = 'true'; el.spellcheck = false; });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            toast('Klikaj teksty i obrazki, aby je zmieniać.', 'info');
+        }
+        function stopEdit() {
+            draft = null; document.body.classList.remove('editing');
+            document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+            applySettings();
+        }
+        async function saveEdit() {
+            if (!draft || !can('tresci')) return;
+            const data = structuredClone(state.settings);
+            Object.entries(draft).forEach(([p, v]) => setPath(data, p, v));
+            if (await saveSettings(data)) { state.settings = data; stopEdit(); toast('Zapisano zmiany na stronie.'); }
+        }
+        document.addEventListener('input', (e) => {
+            const el = e.target.closest?.('[data-path]'); if (!draft || !el) return;
+            draft[el.dataset.path] = el.innerText.trim();
+        });
+        document.addEventListener('paste', (e) => {
+            if (!draft || !e.target.closest?.('[data-path]')) return;
+            e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+        });
+        // w trybie edycji kliknięcia nie uruchamiają przycisków ani linków
+        document.addEventListener('click', async (e) => {
+            if (!draft || e.target.closest('#editBar, #dlg, #toasts')) return;
+            const img = e.target.closest('[data-img]') || (e.target.closest('[data-img-wrap]') && !e.target.closest('[data-path]') ? e.target.closest('[data-img-wrap]').querySelector('[data-img]') : null);
+            if (img) {
+                e.preventDefault(); e.stopImmediatePropagation();
+                const url = await ask({ title: 'Adres obrazka', text: 'Wklej link (https://…) do nowego zdjęcia.', input: img.getAttribute('src') || '', ok: 'Ustaw' });
+                if (url === null || !draft) return;
+                if (!safeUrl(url)) return toast('To nie wygląda na poprawny link.', 'err');
+                img.src = safeUrl(url); draft[img.dataset.img] = url.trim(); return;
+            }
+            if (e.target.closest('[data-path], a, button, [data-action]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+
+        // ================== V3: SESJA NA ŻYWO ==================
+        let accUnsub = null;
+        function watchAccount() {
+            accUnsub?.(); accUnsub = null;
+            const u = state.user; if (!u || u.nick.toLowerCase() === BOSS_NICK) return;
+            accUnsub = onSnapshot(doc(db, 'konta', u.nick.toLowerCase()), (snap) => {
+                if (!state.user) return;
+                if (!snap.exists()) { if (!snap.metadata?.fromCache) { logout(); toast('Twoje konto zostało usunięte.', 'err'); } return; }
+                const next = sessionOf(state.user.nick, snap.data());
+                if (JSON.stringify(next) !== JSON.stringify(state.user)) {
+                    const open = !$('panelModal').classList.contains('hidden');
+                    state.unsubBoss.forEach(x => x()); state.unsubBoss = []; state.finances = []; state.accounts = [];
+                    state.user = next; store.set('chob_session', next); showUser(); subscribeData();
+                    if (draft && !can('tresci')) stopEdit();
+                    if (open) { closeModal('panelModal'); openPanel(); }
+                    toast('Zaktualizowano Twoje uprawnienia.', 'info');
+                }
+            }, () => {});
+        }
+
+        // ================== V3: EFEKTY ==================
+        document.addEventListener('pointermove', (e) => {
+            const t = e.target.closest?.('.cat-tile'); document.querySelectorAll('.cat-tile[style*="perspective"]').forEach(x => { if (x !== t) x.style.transform = ''; });
+            if (!t || e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const r = t.getBoundingClientRect();
+            t.style.transform = `perspective(600px) rotateY(${((e.clientX - r.left) / r.width - .5) * 16}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 16}deg) translateY(-4px)`;
+        });
+
         // Przywrócenie sesji
         const saved = store.get('chob_session');
-        if (saved?.nick && saved?.rola) loginSuccess(saved.nick, saved.rola, true);
+        if (saved?.nick && saved?.rola) loginSuccess(saved.rola === 'platnosci' ? { nick: saved.nick, rola: 'personel', perms: ['platnosci'] } : saved, true);
         applySettings();
     </script>
     <!-- EFEKTY (działają niezależnie od bazy danych) -->
