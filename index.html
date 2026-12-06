@@ -243,16 +243,28 @@ body.intro-done #intro{clip-path:none;opacity:1;pointer-events:none;visibility:h
 .door.l{left:0;--ox:100%;border-right:1px solid var(--a1);box-shadow:0 0 40px var(--a1)}
 .door.r{right:0;--ox:0%;border-left:1px solid var(--a2);box-shadow:0 0 40px var(--a2)}
 body.intro-done .door.l{transform:translateX(-102%)} body.intro-done .door.r{transform:translateX(102%)}
-#introCanvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
 .intro-ui{position:absolute;left:0;right:0;bottom:11%;display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .35s,transform .5s}
-body.intro-done :is(#introCanvas,.intro-ui,.intro-skip,.intro-flash){opacity:0}
+body.intro-done :is(.intro-stage,.intro-ui,.intro-skip){opacity:0}
+body.intro-done .intro-stage{transform:scale(1.08)}
 body.intro-done .intro-ui{transform:translateY(30px)}
-#introName{font-size:clamp(1.3rem,4vw,2.4rem);opacity:0;animation:inName 1s cubic-bezier(.2,1,.2,1) 2.1s forwards;text-align:center;padding:0 20px}
-@keyframes inName{from{opacity:0;letter-spacing:.5em;filter:blur(14px)}to{opacity:1;letter-spacing:.01em;filter:none}}
 .intro-bar{width:min(320px,70vw)} .intro-bar>span{animation-duration:3.6s}
 .intro-skip{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#aab;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:8px 16px}
-.intro-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff,transparent 60%);opacity:0;animation:flash .8s ease-out 2s}
-@keyframes flash{0%{opacity:0;transform:scale(.2)}20%{opacity:.8}100%{opacity:0;transform:scale(2.5)}}
+/* intro: CH -> Centrum Handlowe OB */
+.intro-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .35s,transform .6s}
+.intro-glow{position:absolute;width:min(78vw,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(var(--a1c),.38),rgba(var(--a2c),.2) 45%,transparent 70%);filter:blur(36px);opacity:0;animation:iglow 3.6s ease-out .1s forwards}
+@keyframes iglow{0%{opacity:0;transform:scale(.35)}30%{opacity:1;transform:scale(.9)}100%{opacity:.75;transform:scale(1.5)}}
+.intro-ring{position:absolute;width:clamp(150px,34vw,230px);aspect-ratio:1;border-radius:50%;opacity:0;background:conic-gradient(from 0deg,var(--a1),transparent 30%,var(--a2) 55%,transparent 80%,var(--a1));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:iring 1.9s cubic-bezier(.4,0,.2,1) .05s forwards}
+@keyframes iring{0%{opacity:0;transform:scale(.5) rotate(0)}25%{opacity:1;transform:scale(1) rotate(160deg)}60%{opacity:1;transform:scale(1.05) rotate(300deg)}100%{opacity:0;transform:scale(3.2) rotate(520deg)}}
+#introName{position:relative;display:flex;align-items:baseline;justify-content:center;white-space:nowrap;max-width:100vw;font:800 clamp(1.5rem,7.6vw,4.6rem)/1.15 Sora,Manrope,sans-serif;letter-spacing:.015em;color:#fff;transform-origin:50% 55%;animation:iscale 1.5s cubic-bezier(.7,0,.2,1) 1.05s both}
+@keyframes iscale{from{transform:scale(1.9)}to{transform:scale(1)}}
+#introName .ix{display:inline-block;background:linear-gradient(120deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:0;filter:blur(0) drop-shadow(0 0 18px rgba(var(--a1c),.55));animation:ixin .9s cubic-bezier(.2,1,.2,1) calc(.2s + var(--k) * .14s) forwards}
+@keyframes ixin{from{opacity:0;transform:translateY(.45em) scale(.6);filter:blur(12px) drop-shadow(0 0 18px transparent)}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 18px rgba(var(--a1c),.55))}}
+#introName .ie{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0;opacity:0;padding-bottom:.12em;margin-bottom:-.12em;text-shadow:0 0 26px rgba(var(--a1c),.5);animation:ieopen .95s cubic-bezier(.65,0,.2,1) calc(1.15s + var(--i) * .17s) forwards}
+@keyframes ieopen{from{max-width:0;opacity:0;filter:blur(8px)}to{max-width:var(--w);opacity:1;filter:blur(0)}}
+.intro-line{margin-top:20px;height:2px;width:0;border-radius:2px;background:var(--grad);box-shadow:0 0 14px rgba(var(--a2c),.8);animation:iline 1.1s cubic-bezier(.2,1,.2,1) 2.3s forwards}
+@keyframes iline{to{width:min(300px,60vw)}}
+.intro-sub{margin-top:16px;font-size:clamp(9px,2.4vw,12px);font-weight:800;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.55);opacity:0;animation:isub 1s ease 2.5s forwards}
+@keyframes isub{from{opacity:0;transform:translateY(10px);letter-spacing:.7em}to{opacity:1;transform:none;letter-spacing:.42em}}
 body.intro-done .intro-item{animation:rise3 1.2s cubic-bezier(.2,1,.2,1) forwards;animation-delay:calc(.55s + var(--d,0)*.13s)}
 @keyframes rise3{0%{opacity:0;transform:perspective(900px) translateY(70px) rotateX(-45deg);filter:blur(14px)}100%{opacity:1;transform:none;filter:none}}
 body.intro-done .hero-visual{animation:hv 1.7s cubic-bezier(.2,1,.2,1) .6s both}
@@ -296,6 +308,74 @@ body.editing .faq-a{grid-template-rows:1fr}
 body.editing .reveal{opacity:1;transform:none}
 #dlg{z-index:120}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<style id="shop-css">
+/* filtry pod jedną ikoną */
+.fpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,1,.2,1),opacity .3s;opacity:0}
+.fpanel>div{overflow:hidden;min-height:0}
+.fpanel.open{grid-template-rows:1fr;opacity:1}
+.ftoggle{transition:all .25s}
+.ftoggle.on{border-color:var(--a1);color:#fff;background:rgba(var(--a1c),.16);box-shadow:0 10px 26px -12px rgba(var(--a1c),.8)}
+.ftoggle svg{transition:transform .35s cubic-bezier(.2,1.6,.4,1)}.ftoggle.on svg{transform:rotate(90deg)}
+/* kafelki lokali */
+.shopc{position:relative;height:100%;display:flex;flex-direction:column;padding:1.15rem 1.15rem 1rem;overflow:hidden}
+.shopc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c),transparent 85%)}
+.shopc::after{content:"";position:absolute;width:170px;height:170px;right:-70px;top:-80px;border-radius:50%;background:var(--c);filter:blur(60px);opacity:.14;transition:opacity .3s;pointer-events:none}
+.shop-card:hover .shopc::after{opacity:.34}
+.shop-logo{position:relative;display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:17px;flex-shrink:0;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);box-shadow:0 10px 24px -14px var(--c)}
+.shop-logo.lg{width:66px;height:66px;border-radius:21px}
+.shop-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.shop-logo .cat-ic{display:none;width:100%;height:100%;border:0;border-radius:0;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.shop-logo.fail img{display:none}.shop-logo.fail .cat-ic{display:flex}
+.shop-logo .cat-ic svg{width:26px;height:26px}
+.shop-go{font-weight:800;color:var(--c);opacity:.55;transition:opacity .25s,transform .25s;white-space:nowrap}
+.shop-card:hover .shop-go{opacity:1;transform:translateX(3px)}
+</style>
+<style id="map-css">
+.fmap{display:block;height:auto}
+.mfoot{fill:rgba(255,255,255,.03);stroke:var(--a1);stroke-width:5;stroke-linejoin:round}
+.mzone{fill:rgba(var(--a1c),.13);stroke:rgba(var(--a1c),.75);stroke-width:2.5;transition:fill .2s}
+.fmap[data-mode=ord] .mzone,.fmap[data-mode=loc] .mzone{cursor:crosshair}
+.fmap[data-mode=ord] .mzone:hover,.fmap[data-mode=loc] .mzone:hover{fill:rgba(var(--a2c),.32)}
+.fmap[data-mode=ord] .mpin{pointer-events:none}
+.mvoid{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.18);stroke-width:2.5;stroke-dasharray:10 8}
+.mlbl{fill:#6b7290;font:800 24px Manrope,sans-serif;letter-spacing:.22em;text-anchor:middle;text-transform:uppercase;pointer-events:none}.mlbl.sm{font-size:19px;fill:#5a6180}
+.mdeco{fill:none;stroke:#8a90b4;stroke-width:3}
+.mpin{cursor:pointer}
+.mpin-halo{opacity:.3;transition:opacity .2s;transform-box:fill-box;transform-origin:center}.mpin:hover .mpin-halo{opacity:.6}
+.mpin-b{transition:transform .25s cubic-bezier(.2,1.6,.4,1);transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}.mpin:hover .mpin-b{transform:scale(1.2)}
+.mpin.sel .mpin-halo{animation:mping 1.4s ease-out infinite}
+@keyframes mping{from{transform:scale(.5);opacity:.8}to{transform:scale(1.8);opacity:0}}
+.mpin-l{font:800 25px Sora,Manrope,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none;letter-spacing:.02em}
+.mfloor{padding:.5rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:12px;font-weight:800;color:#cfd3ea;transition:all .2s}
+.mfloor:hover{border-color:rgba(var(--a1c),.5)}.mfloor.on{background:var(--grad);color:#fff;border-color:transparent}
+.loc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:.6rem .8rem;border-radius:.8rem;border:1px solid transparent;font-size:12px}
+.loc-row:hover{background:rgba(255,255,255,.05)}.loc-row.on{border-color:var(--a1);background:rgba(var(--a1c),.13)}
+</style>
+<style id="ord-css">
+#ordWiz{background:radial-gradient(800px 500px at 100% 0,rgba(var(--a2c),.12),transparent 60%),radial-gradient(800px 500px at 0 100%,rgba(var(--a1c),.14),transparent 60%),#050507}
+.ord-h{font-family:Sora,sans-serif;font-weight:800;font-size:1.5rem;color:#fff}.ord-p{font-size:.85rem;color:#8a90b4;margin-top:.4rem}
+.ord-steps{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.05);justify-content:center}
+.ord-st{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:700;color:#6b7290;white-space:nowrap;border:1px solid rgba(255,255,255,.06)}
+.ord-st i{width:20px;height:20px;border-radius:99px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px}
+.ord-st.cur{color:#fff;border-color:var(--a1);background:rgba(var(--a1c),.12)}.ord-st.cur i{background:var(--grad)}.ord-st.ok{color:#6ee7b7}.ord-st.ok i{background:rgba(16,185,129,.25)}
+@media(max-width:640px){.ord-st span{display:none}.ord-st.cur span{display:inline}}
+.ord-card{text-align:left;padding:1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s,background .2s}
+.ord-card:hover{transform:translateY(-2px);border-color:rgba(var(--a1c),.5)}.ord-card.on{border-color:var(--a1);background:rgba(var(--a1c),.13);box-shadow:0 0 0 2px rgba(var(--a1c),.25)}
+.ord-sum{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:1rem 1.2rem;border-radius:1.1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ord-chk{display:flex;align-items:center;gap:12px;padding:1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.09);cursor:pointer;font-size:.9rem;color:#cfd3ea;transition:all .2s}
+.ord-chk input{width:20px;height:20px;accent-color:#10b981;flex-shrink:0}.ord-chk.on{border-color:rgba(16,185,129,.6);background:rgba(16,185,129,.1);color:#fff}
+.ord-tbl{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(255,255,255,.08);border-radius:1rem;overflow:hidden}
+.ord-tbl th{width:38%;text-align:left;padding:.55rem .9rem;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a90b4;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.05)}
+.ord-tbl td{padding:.4rem .6rem;border-bottom:1px solid rgba(255,255,255,.05);color:#cfd3ea;font-size:.85rem}.ord-tbl tr:last-child>*{border-bottom:0}
+.ord-ok{width:84px;height:84px;margin:0 auto;border-radius:99px;background:rgba(16,185,129,.18);border:2px solid #10b981;color:#6ee7b7;font-size:42px;display:flex;align-items:center;justify-content:center;animation:ordPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ordPop{from{transform:scale(0)}}
+.nav-lbl{font-size:9px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:#4b5374;padding:.9rem .9rem .3rem}
+#panelNav .tab-cta{background:var(--grad);color:#fff;font-weight:800;box-shadow:0 10px 26px -12px rgba(var(--a1c),.9);margin-bottom:.4rem}
+#panelNav .tab-cta:hover{filter:brightness(1.12);background:var(--grad)}
+#panelNav .tab-cta.active{box-shadow:0 10px 26px -10px rgba(var(--a2c),.9),inset 0 0 0 2px rgba(255,255,255,.35)}
+#shopFormBox>summary{list-style:none;cursor:pointer}#shopFormBox>summary::-webkit-details-marker{display:none}
+#shopFormBox[open]>summary{margin-bottom:1rem}
 </style>
 <script id="upgrade-head">
 (function(){
@@ -341,68 +421,49 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
     <!-- INTRO -->
     <div id="intro" title="Kliknij, aby pominąć">
         <div class="door l"></div><div class="door r"></div>
-        <canvas id="introCanvas"></canvas>
-        <div class="intro-flash"></div>
+        <div class="intro-stage">
+            <div class="intro-glow"></div>
+            <div class="intro-ring"></div>
+            <div id="introName" aria-label="Centrum Handlowe OB"></div>
+            <div class="intro-line"></div>
+            <div class="intro-sub">OneBlock · Anarchia.GG</div>
+        </div>
         <span class="intro-skip">Pomiń ➜</span>
         <div class="intro-ui">
-            <h1 id="introName" class="font-display font-bold text-white">Centrum Handlowe OB</h1>
             <div class="intro-bar"><span></span></div>
             <p class="text-[10px] uppercase tracking-[.35em] text-slate-500 font-bold">Otwieramy drzwi…</p>
         </div>
     </div>
     <script>
-    // Intro działa niezależnie od bazy danych
+    // Intro: "CH" rozwija się w pełną nazwę centrum
     (function () {
-        var el = document.getElementById('intro'), c = document.getElementById('introCanvas'), body = document.body, run = 0, timer;
+        var el = document.getElementById('intro'), body = document.body, timer, NB = '\u00a0';
+        function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function wd(t) { var w = 0.12; for (var i = 0; i < t.length; i++) { var ch = t[i]; w += ch === NB || ch === ' ' ? .32 : (ch !== ch.toLowerCase() ? .92 : .72); } return w.toFixed(2) + 'em'; }
+        function build(logo, name) {
+            var words = String(name || 'Centrum Handlowe OB').trim().split(/\s+/).filter(Boolean);
+            var keep = Math.max(1, Math.min(String(logo || 'CH').length, words.length)), h = '', i = 0;
+            function ie(t) { return '<span class="ie" style="--i:' + (i++) + ';--w:' + wd(t) + '">' + esc(t) + '</span>'; }
+            words.forEach(function (w, n) {
+                if (n < keep) {
+                    if (n > 0) h += ie(NB);
+                    h += '<span class="ix" style="--k:' + n + '">' + esc(w.charAt(0)) + '</span>';
+                    if (w.length > 1) h += ie(w.slice(1));
+                } else h += ie(NB + w);
+            });
+            return h;
+        }
         function play() {
-            var id = ++run; clearTimeout(timer);
+            clearTimeout(timer);
             var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (reduced || document.documentElement.classList.contains('off-intro')) { body.classList.add('intro-done'); return; }
             var logo = 'CH', name = '';
-            try { var s = JSON.parse(localStorage.getItem('chob_brand')) || {}; logo = s.logo || logo; name = s.name || ''; } catch (e) {}
-            if (name) document.getElementById('introName').textContent = name;
+            try { var sv = JSON.parse(localStorage.getItem('chob_brand')) || {}; logo = sv.logo || logo; name = sv.name || ''; } catch (e) {}
+            var nm = document.getElementById('introName');
+            nm.innerHTML = build(logo, name); nm.setAttribute('aria-label', name || 'Centrum Handlowe OB');
             el.style.display = 'none'; void el.offsetWidth; el.style.display = '';
             body.classList.remove('intro-done'); body.classList.add('intro-lock');
-            var W = innerWidth, H = innerHeight, d = Math.min(devicePixelRatio || 1, 2), x = c.getContext('2d');
-            c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-            var css = getComputedStyle(document.documentElement), A = css.getPropertyValue('--a1').trim() || '#38b6ff', B = css.getPropertyValue('--a2').trim() || '#ff4d9d';
-            // piksele logo -> bloki
-            var o = document.createElement('canvas'); o.width = 360; o.height = 170; var q = o.getContext('2d');
-            q.fillStyle = '#fff'; q.font = '900 140px Sora, Arial, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(logo, 180, 88, 340);
-            var px = q.getImageData(0, 0, 360, 170).data, step = 8, scale = Math.min(W * .8 / 360, H * .42 / 170, 2.4), blocks = [];
-            for (var j = 0; j < 170; j += step) for (var i = 0; i < 360; i += step) if (px[(j * 360 + i) * 4 + 3] > 128) {
-                var an = Math.random() * 6.283, r = Math.max(W, H) * (.6 + Math.random() * .6);
-                blocks.push({ tx: W / 2 + (i - 180) * scale, ty: H * .42 + (j - 85) * scale, sx: W / 2 + Math.cos(an) * r, sy: H / 2 + Math.sin(an) * r, dl: Math.random() * .55 + i / 360 * .3, col: i < 180 ? A : B, vx: (Math.random() - .5) * 16, vy: (Math.random() - .8) * 14 });
-            }
-            var stars = []; for (var k = 0; k < (W < 640 ? 140 : 320); k++) stars.push({ x: (Math.random() - .5) * 2, y: (Math.random() - .5) * 2, z: Math.random() });
-            var t0 = performance.now(), size = step * scale * .82;
-            (function frame(now) {
-                if (id !== run) return;
-                var t = Math.max(0, (now - t0) / 1000);
-                x.clearRect(0, 0, W, H);
-                var speed = t < 1.7 ? .004 + t * .009 : .003;
-                stars.forEach(function (s, n) {
-                    var pz = s.z; s.z -= speed; if (s.z <= .02) { s.z = 1; pz = 1; }
-                    var f = .35; x.strokeStyle = n % 2 ? A : B; x.globalAlpha = (1 - s.z) * .8; x.lineWidth = (1 - s.z) * 2.2;
-                    x.beginPath(); x.moveTo(W / 2 + s.x / pz * W * f, H / 2 + s.y / pz * H * f); x.lineTo(W / 2 + s.x / s.z * W * f + .5, H / 2 + s.y / s.z * H * f); x.stroke();
-                });
-                // fale uderzeniowe po złożeniu
-                [0, .18, .36].forEach(function (off, n) { var p = (t - 2 - off) / 1.1; if (p > 0 && p < 1) { x.globalAlpha = (1 - p) * .7; x.strokeStyle = n % 2 ? B : A; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, H * .42, p * Math.max(W, H) * .7, 0, 6.283); x.stroke(); } });
-                blocks.forEach(function (b) {
-                    var p = Math.min(1, Math.max(0, (t - .35 - b.dl) / 1.05)), e = 1 - Math.pow(1 - p, 4);
-                    var X = b.sx + (b.tx - b.sx) * e, Y = b.sy + (b.ty - b.sy) * e, boom = Math.max(0, t - 3.55);
-                    X += b.vx * boom * boom * 140; Y += b.vy * boom * boom * 140;
-                    var sz = size * (1 + (1 - e) * 2) * (1 + Math.max(0, .25 - Math.abs(t - 2.1)) * 1.4);
-                    x.save(); x.translate(X, Y); x.rotate((1 - e) * 4 + boom * b.vx * .4); x.globalAlpha = p;
-                    x.fillStyle = b.col; x.fillRect(-sz / 2, -sz / 2, sz, sz);
-                    x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(-sz / 2, -sz / 2, sz, sz * .22);
-                    x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(-sz / 2, sz * .28, sz, sz * .22);
-                    x.restore();
-                });
-                x.globalAlpha = 1;
-                if (t < 5.4) requestAnimationFrame(frame);
-            })(t0);
-            timer = setTimeout(finish, 4000);
+            timer = setTimeout(finish, 3900);
         }
         function finish() { clearTimeout(timer); body.classList.add('intro-done'); body.classList.remove('intro-lock'); }
         el.addEventListener('click', finish);
@@ -562,6 +623,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 <p class="hidden sm:block text-xs text-slate-500"><span data-path="napisy.mapaOpis">Kliknij poziom, aby zobaczyć jego sklepy</span></p>
             </div>
             <div id="levelsGrid" class="reveal stagger grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            <div id="guestMap" class="mt-6"></div>
         </section>
 
         <!-- KATALOG SKLEPÓW -->
@@ -572,36 +634,42 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1" data-t="sklepy.h" data-path="teksty.sklepy.h">Znajdź swój sklep</h2>
                     <p class="text-slate-400 text-sm mt-1"><span data-path="napisy.katalogOpis">Szukaj po nazwie, właścicielu, boksie lub opisie. Kliknij kartę, aby zobaczyć szczegóły.</span></p>
                 </div>
-                <div class="relative w-full md:w-96">
-                    <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
-                    <input id="shopSearch" type="text" placeholder="Szukaj…" class="field !pl-11 !py-3 !rounded-2xl">
+                <div class="flex items-center gap-2 w-full md:w-[27rem]">
+                    <div class="relative flex-1 min-w-0">
+                        <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+                        <input id="shopSearch" type="text" placeholder="Szukaj…" class="field !pl-11 !py-3 !rounded-2xl">
+                    </div>
+                    <button id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersMore" title="Filtry" class="ftoggle relative w-12 h-12 flex-shrink-0 rounded-2xl glass flex items-center justify-center text-slate-300 hover:text-white transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></svg>
+                        <span id="filtersBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full grad-bg text-white text-[10px] font-black text-center leading-5">0</span>
+                    </button>
                 </div>
             </div>
 
-            <div class="reveal glass rounded-2xl p-3 mb-5 flex flex-col gap-3">
-                <div id="categoryChips" class="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 pb-0.5 snap-x"></div>
-                <button id="filtersToggle" class="sm:hidden flex items-center justify-between text-xs font-bold text-slate-300 pt-2 border-t border-white/5">
-                    <span>Więcej filtrów</span><span id="resultsCountMobile" class="text-slate-500"></span>
-                </button>
-                <div id="filtersMore" class="hidden sm:flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-2 pt-3 border-t border-white/5">
-                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 w-14 sm:w-auto flex-shrink-0">Poziom</span>
-                        <div id="levelFilter" class="flex gap-1 p-1 rounded-xl bg-black/30 border border-white/5 text-xs font-bold"></div>
+            <p id="resultsCount" class="text-xs text-slate-500 font-semibold mb-4 -mt-2"></p>
+
+            <div id="filtersMore" class="fpanel">
+                <div>
+                    <div class="glass rounded-2xl p-4 sm:p-5 mb-5 grid gap-5">
+                        <div><div class="lbl">Kategoria</div><div id="categoryChips" class="flex flex-wrap gap-2"></div></div>
+                        <div class="grid sm:grid-cols-3 gap-4 items-end">
+                            <div><div class="lbl">Poziom</div><div id="levelFilter" class="flex gap-1 p-1 rounded-xl bg-black/30 border border-white/5 text-xs font-bold w-fit max-w-full overflow-x-auto no-scrollbar"></div></div>
+                            <div><label class="lbl" for="statusFilter">Status</label>
+                                <select id="statusFilter" class="field !py-2 !text-xs">
+                                    <option value="all">Wszystkie</option>
+                                    <option value="OTWARTE">Otwarte</option>
+                                    <option value="WKRÓTCE">Wkrótce</option>
+                                    <option value="ZAMKNIĘTE">Zamknięte</option>
+                                </select></div>
+                            <div><label class="lbl" for="sortSelect">Sortowanie</label>
+                                <select id="sortSelect" class="field !py-2 !text-xs">
+                                    <option value="lokal">Według boksu</option>
+                                    <option value="nazwa">Nazwa A–Z</option>
+                                    <option value="status">Najpierw otwarte</option>
+                                </select></div>
+                        </div>
+                        <div class="flex justify-end"><button type="button" data-action="reset-filters" class="text-xs font-bold text-violet-300 hover:text-white">Wyczyść filtry</button></div>
                     </div>
-                    <div class="grid grid-cols-2 sm:flex gap-2 sm:items-center sm:ml-2">
-                        <select id="statusFilter" class="field sm:!w-auto !py-2 sm:!py-1.5 !text-xs" aria-label="Status">
-                            <option value="all">Status: wszystkie</option>
-                            <option value="OTWARTE">Otwarte</option>
-                            <option value="WKRÓTCE">Wkrótce</option>
-                            <option value="ZAMKNIĘTE">Zamknięte</option>
-                        </select>
-                        <select id="sortSelect" class="field sm:!w-auto !py-2 sm:!py-1.5 !text-xs" aria-label="Sortowanie">
-                            <option value="lokal">Sortuj: boks</option>
-                            <option value="nazwa">Nazwa A–Z</option>
-                            <option value="status">Najpierw otwarte</option>
-                        </select>
-                    </div>
-                    <span id="resultsCount" class="hidden sm:inline ml-auto text-xs text-slate-500 font-semibold"></span>
                 </div>
             </div>
 
@@ -731,12 +799,17 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                     <div id="panelBrand" class="font-display font-bold text-white text-lg truncate mt-1">Centrum</div>
                 </div>
                 <nav class="flex-1 overflow-y-auto scroll-thin p-3 space-y-1">
-                    <button class="tab-btn" data-tab="przeglad" data-perm="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Przegląd</span></button>
+                    <button class="tab-btn tab-cta" data-tab="zamowienia" data-perm="zamowienia"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Przyjmij zamówienie</span></button>
+<div class="nav-lbl">Codziennie</div>
+<button class="tab-btn" data-tab="przeglad" data-perm="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Przegląd</span></button>
                     <button class="tab-btn" data-tab="lokale" data-perm="lokale"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg><span>Lokale</span></button>
-                    <button class="tab-btn" data-tab="kategorie" data-perm="lokale"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM8 8h.01"/></svg><span>Kategorie</span></button>
+                    <button class="tab-btn" data-tab="lokalizacja" data-perm="lokale"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Lokalizacja lokali</span></button>
+<div class="nav-lbl">Strona</div>
+<button class="tab-btn" data-tab="kategorie" data-perm="lokale"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8zM8 8h.01"/></svg><span>Kategorie</span></button>
                     <button class="tab-btn" data-tab="finanse" data-perm="platnosci"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 7l2-3h14l2 3M16 13h2"/></svg><span>Płatności</span></button>
                     <button class="tab-btn" data-tab="strona" data-perm="tresci"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Treści i wygląd</span></button>
-                    <button class="tab-btn" data-tab="konta" data-perm="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.4c2 .7 3.5 2.5 3.5 5.6"/></svg><span>Pracownicy</span></button>
+                    <div class="nav-lbl">Zespół</div>
+<button class="tab-btn" data-tab="konta" data-perm="boss"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.4c2 .7 3.5 2.5 3.5 5.6"/></svg><span>Pracownicy</span></button>
                     <button class="tab-btn" data-tab="moj" data-perm="moj"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9h18"/></svg><span>Mój lokal</span></button>
                 </nav>
                 <div class="p-3 border-t border-white/5 space-y-2">
@@ -755,6 +828,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                         <p id="panelSub" class="text-[11px] text-slate-400 truncate"></p>
                     </div>
                     <div class="ml-auto flex items-center gap-2">
+                        <button data-ord="open" data-perm="zamowienia" class="hidden sm:block px-4 py-2.5 rounded-xl btn-grad text-white text-xs font-bold">＋ Przyjmij zamówienie</button>
                         <button id="panelSaveBtn" data-action="save-settings" class="hidden px-5 py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Zapisz zmiany</button>
                         <button data-action="close-panel" class="hidden sm:block px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200">Wróć na stronę</button>
                     </div>
@@ -783,6 +857,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                 <div class="rounded-2xl bg-black/30 border border-white/5 p-5">
                                     <h3 class="font-display font-bold text-white mb-3">Szybkie akcje</h3>
                                     <div class="grid gap-2">
+                                        <button data-ord="open" data-perm="zamowienia" class="text-left px-4 py-4 rounded-xl btn-grad text-base font-extrabold text-white">＋ Przyjmij zamówienie</button>
                                         <button data-action="goto-tab" data-tab="lokale" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Dodaj lub edytuj lokal</button>
                                         <button data-action="goto-tab" data-tab="finanse" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Zapisz wpłatę</button>
                                         <button data-action="goto-tab" data-tab="konta" class="text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-semibold text-white">Dodaj pracownika</button>
@@ -793,10 +868,38 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                             </div>
                         </section>
 
+                        <!-- ZAKŁADKA: LOKALIZACJA -->
+                        <section data-pane="lokalizacja" class="pane hidden">
+                            <div class="grid lg:grid-cols-[320px_1fr] gap-6">
+                                <div class="box flex flex-col" style="max-height:78vh">
+                                    <div id="locChips" class="flex flex-wrap gap-2 mb-3"></div>
+                                    <input id="locSearch" placeholder="Szukaj lokalu…" class="field !py-2 !text-xs mb-3">
+                                    <div id="locList" class="overflow-y-auto scroll-thin space-y-1 flex-1"></div>
+                                </div>
+                                <div class="box min-w-0">
+                                    <div id="locHint" class="text-sm text-slate-300 mb-3"></div>
+                                    <div id="locTabs" class="flex gap-2 mb-3"></div>
+                                    <div id="locMap" class="overflow-x-auto scroll-thin rounded-2xl border border-white/5 bg-black/30"></div>
+                                    <p class="text-[11px] text-slate-500 mt-3">Klikaj w strefy „lokale”. Kliknięcie pinezki zaznacza dany lokal, a kliknięcie w pustą strefę przenosi tam wybrany lokal.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ZAKŁADKA: ZAMÓWIENIA -->
+                        <section data-pane="zamowienia" class="pane hidden space-y-6">
+                            <div class="box text-center py-10 sm:py-14" style="background:radial-gradient(600px 240px at 50% 0,rgba(var(--a1c),.18),transparent 70%),rgba(255,255,255,.028)">
+                                <div class="text-[10px] uppercase tracking-[.3em] font-bold text-slate-500 mb-3">Nowy klient?</div>
+                                <button data-ord="open" class="px-10 sm:px-16 py-5 sm:py-6 rounded-2xl btn-grad text-white text-xl sm:text-2xl font-display font-extrabold">＋ Przyjmij zamówienie</button>
+                                <p class="text-xs text-slate-400 mt-5 max-w-md mx-auto">Kreator poprowadzi Cię krok po kroku: rozmiar i cena, przyjęcie pieniędzy, dane klienta, dane lokalu i wprowadzenie na wyspę. Lokal i wpłata dodadzą się same.</p>
+                            </div>
+                            <div id="ordStats" class="grid grid-cols-2 gap-4"></div>
+                            <div class="rounded-2xl bg-black/30 border border-white/5 p-5"><h3 class="font-display font-bold text-white mb-3">Ostatnie zamówienia</h3><div id="ordRecent" class="divide-y divide-white/5 text-xs"></div></div>
+                        </section>
+
                         <!-- ZAKŁADKA: LOKALE (SZEF) -->
                         <section data-pane="lokale" class="pane hidden space-y-6">
-                            <div class="rounded-2xl bg-black/30 border border-white/5 p-5">
-                                <div class="flex items-center justify-between mb-4">
+<details id="shopFormBox" class="rounded-2xl bg-black/30 border border-white/5 p-5"><summary class="font-display font-bold text-white flex items-center justify-between">＋ Dodaj lub edytuj lokal<span class="text-[11px] text-slate-500 font-semibold">kliknij, aby rozwinąć</span></summary>
+<div class="flex items-center justify-between mb-4">
                                     <h3 id="shopFormTitle" class="font-display font-bold text-white">Dodaj nowy lokal</h3>
                                     <button type="button" id="formCancelBtn" data-action="reset-shop-form" class="hidden text-xs font-bold text-slate-400 hover:text-white">Anuluj edycję</button>
                                 </div>
@@ -817,23 +920,22 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                             <span class="text-sm text-slate-300 font-semibold">Wyróżniony lokal</span>
                                         </label>
                                     </div>
-                                    <div class="sm:col-span-2 lg:col-span-4"><label class="lbl">Zdjęcie lokalu – URL (opcjonalnie)</label><input id="formShopImg" placeholder="https://…" class="field"></div>
+                                    <div class="sm:col-span-2 lg:col-span-4"><label class="lbl">Logo lokalu – URL (opcjonalnie)</label><input id="formShopImg" placeholder="https://…" class="field"></div>
                                     <div class="sm:col-span-2 lg:col-span-4"><label class="lbl">Opis działalności</label><textarea id="formShopDesc" rows="2" placeholder="Krótki opis asortymentu…" class="field resize-y"></textarea></div>
                                     <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
                                         <button type="submit" class="px-6 py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Zapisz lokal</button>
                                     </div>
                                 </form>
-                            </div>
-
-                            <div>
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+</details>
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
                                     <h3 class="font-display font-bold text-white">Wszystkie lokale <span id="sklepyCount" class="text-slate-500 font-normal">(0)</span></h3>
                                     <div class="flex flex-col sm:flex-row gap-2"><select id="adminShopCat" class="field sm:!w-48 !py-2 !text-xs"></select><input id="adminShopSearch" placeholder="Szukaj lokalu…" class="field sm:!w-56 !py-2 !text-xs"></div>
                                 </div>
                                 <div class="overflow-x-auto rounded-2xl border border-white/5 scroll-thin">
-                                    <table class="w-full min-w-[620px] text-left text-xs text-slate-300 bg-black/30">
+                                    <table class="w-full min-w-[720px] text-left text-xs text-slate-300 bg-black/30">
                                         <thead><tr class="bg-white/5 text-slate-400 uppercase tracking-wider text-[10px]">
-                                            <th class="py-3 px-4">Boks</th><th class="py-3 px-4">Nazwa</th><th class="py-3 px-4">Kategoria</th><th class="py-3 px-4">Pracownik</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Akcje</th>
+                                            <th class="py-3 px-4">Boks</th><th class="py-3 px-4">Nazwa</th><th class="py-3 px-4">Kategoria</th><th class="py-3 px-4">Pracownik</th><th class="py-3 px-4">Lokalizacja</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Akcje</th>
                                         </tr></thead>
                                         <tbody id="adminShopsTableBody" class="divide-y divide-white/5"></tbody>
                                     </table>
@@ -1336,36 +1438,42 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 const m = location.hash.match(/^#sklep=(.+)$/);
                 if (m && list.some(s => s.id === decodeURIComponent(m[1]))) setTimeout(() => openShop(decodeURIComponent(m[1])), 900);
             }
-            if (!$('panelModal').classList.contains('hidden')) { renderAdminShops(); renderEmployee(); renderFinances(); renderAccounts(); renderOverview(); renderCatAdmin(); fillShopSelect(); showTabs(); }
+            if (!$('panelModal').classList.contains('hidden')) { renderAdminShops(); renderLoc(); renderEmployee(); renderFinances(); renderAccounts(); renderOverview(); renderCatAdmin(); fillShopSelect(); showTabs(); }
             updateDatalists();
         }, (err) => {
             $('shopsContainer').innerHTML = `<div class="col-span-full py-12 text-center text-rose-300 text-sm">Nie udało się połączyć z bazą: ${esc(err.message)}</div>`;
         });
 
+        const shopLogo = (sk, cat, lg) => {
+            const u = safeUrl(sk.obraz);
+            return `<span class="shop-logo ${lg ? 'lg' : ''} ${u ? '' : 'fail'}" style="--c:${catColor(cat)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fail')">` : ''}${catBadge(cat)}</span>`;
+        };
         function shopCard(sk, { preview = false } = {}) {
             const st = statusStyle(sk.status);
             const cat = catOf(sk.kategoria || 'inne');
             const featured = sk.wyroznione;
+            const owner = sk.wlasciciel || 'N/A';
             const inner = `
-                <div class="h-full rounded-[calc(1.25rem-1px)] ${featured ? 'bg-ink-900' : ''} p-5 flex flex-col">
-                    <div class="flex items-start justify-between gap-3 mb-4">
-                        <div class="flex items-center gap-3 min-w-0">
-                            ${catBadge(cat)}
-                            <div class="min-w-0">
-                                <span class="block text-[10px] font-black tracking-widest uppercase text-violet-300/90 truncate">${esc(sk.lokal || 'Brak boksu')} · Poziom ${esc(sk.poziom ?? 0)}</span>
-                                <h3 class="font-display font-bold text-white truncate">${esc(sk.nazwa || 'Bez nazwy')}</h3>
+                <div class="shopc rounded-[calc(1.25rem-1px)] ${featured ? 'bg-ink-900' : ''}" style="--c:${catColor(cat)}">
+                    <div class="flex items-start gap-3.5">
+                        ${shopLogo(sk, cat)}
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-display font-bold text-white text-[1.05rem] leading-snug line-clamp-2">${esc(sk.nazwa || 'Bez nazwy')}</h3>
+                                ${preview ? '' : `<button data-action="fav" data-id="${esc(sk.id)}" aria-label="Ulubione" class="fav-btn ${isFav(sk.id) ? 'on' : ''} w-7 h-7 flex-shrink-0 rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-pink-300 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`}
                             </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-shrink-0">
-                            <span class="px-2 py-1 rounded-md text-[9px] font-extrabold border ${st.pill} tracking-wider uppercase whitespace-nowrap flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${esc(sk.status || 'WKRÓTCE')}</span>
-                            ${preview ? '' : `<button data-action="fav" data-id="${esc(sk.id)}" aria-label="Ulubione" class="fav-btn ${isFav(sk.id) ? 'on' : ''} w-7 h-7 rounded-lg border border-white/10 bg-white/5 text-slate-400 hover:text-pink-300 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>`}
+                            <span class="block text-[10px] font-black tracking-widest uppercase text-violet-300/90 mt-1 truncate">${esc(sk.lokal || 'Brak boksu')} · Poziom ${esc(sk.poziom ?? 0)}</span>
                         </div>
                     </div>
-                    ${safeUrl(sk.obraz) ? `<img src="${esc(safeUrl(sk.obraz))}" alt="" loading="lazy" class="w-full h-32 object-cover rounded-xl mb-3">` : ''}
-                    <p class="text-sm text-slate-400 leading-relaxed mb-5 line-clamp-3">${esc(sk.opis || 'Brak opisu działalności.')}</p>
-                    <div class="mt-auto pt-4 border-t border-white/5 flex items-center justify-between gap-2 text-[11px]">
-                        <span class="text-slate-500 truncate">Właściciel <span class="text-slate-300 font-semibold">${esc(sk.wlasciciel || 'N/A')}</span></span>
-                        <span class="px-2 py-0.5 rounded-md bg-white/5 text-slate-300 font-semibold whitespace-nowrap">${esc(cat.nazwa)}</span>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-4">
+                        <span class="px-2 py-1 rounded-md text-[9px] font-extrabold border ${st.pill} tracking-wider uppercase whitespace-nowrap flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${esc(sk.status || 'WKRÓTCE')}</span>
+                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[10px] font-bold bg-white/5 border border-white/5 text-slate-300"><i class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--c)"></i>${esc(cat.nazwa)}</span>
+                        ${sk.godziny ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-bold bg-white/5 border border-white/5 text-slate-400"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(sk.godziny)}</span>` : ''}
+                    </div>
+                    <p class="text-[13px] text-slate-400 leading-relaxed mt-3.5 mb-4 line-clamp-2">${esc(sk.opis || 'Brak opisu działalności.')}</p>
+                    <div class="mt-auto pt-3 border-t border-white/5 flex items-center justify-between gap-2 text-[11px]">
+                        <span class="flex items-center gap-2 min-w-0"><span class="w-5 h-5 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-[9px] font-black text-slate-300 flex-shrink-0">${esc(initials(owner))}</span><span class="text-slate-300 font-semibold truncate">${esc(owner)}</span></span>
+                        ${preview ? '' : '<span class="shop-go">Szczegóły →</span>'}
                     </div>
                 </div>`;
             const attrs = preview ? '' : `data-action="open-shop" data-id="${esc(sk.id)}" role="button" tabindex="0"`;
@@ -1393,11 +1501,11 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         function renderFilters() {
             const counts = {};
             state.shops.forEach(s => { const k = s.kategoria || 'inne'; counts[k] = (counts[k] || 0) + 1; });
-            const chip = (id, label, icon, n) => `
-                <button data-action="cat" data-cat="${esc(id)}" class="chip snap-start ${state.category === id ? 'active' : ''} flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/5 text-xs font-bold text-slate-300 hover:text-white whitespace-nowrap">
-                    ${esc(label)}<span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px]">${n}</span>
+            const chip = (id, label, color, n) => `
+                <button data-action="cat" data-cat="${esc(id)}" class="chip ${state.category === id ? 'active' : ''} flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/5 text-xs font-bold text-slate-300 hover:text-white whitespace-nowrap">
+                    ${color ? `<i class="w-2 h-2 rounded-full inline-block" style="background:${color}"></i>` : ''}${esc(label)}<span class="px-1.5 py-0.5 rounded-md bg-black/30 text-[10px]">${n}</span>
                 </button>`;
-            $('categoryChips').innerHTML = chip('all', 'Wszystkie', '', state.shops.length) + chip('fav', 'Ulubione', '', state.shops.filter(s => isFav(s.id)).length) + state.settings.kategorie.map(c => chip(c.id, c.nazwa, c.ikona, counts[c.id] || 0)).join('');
+            $('categoryChips').innerHTML = chip('all', 'Wszystkie', '', state.shops.length) + chip('fav', 'Ulubione', '', state.shops.filter(s => isFav(s.id)).length) + state.settings.kategorie.map(c => chip(c.id, c.nazwa, catColor(c), counts[c.id] || 0)).join('');
 
             const levels = [...new Set(['0', '1', '2', ...state.shops.map(s => String(s.poziom ?? 0))])].sort();
             $('levelFilter').innerHTML = ['all', ...levels].map(l => `<button data-action="level" data-level="${l}" class="px-3 py-1 rounded-lg transition ${state.level === l ? 'grad-bg text-white' : 'text-slate-400 hover:text-white'}">${l === 'all' ? 'Wszystkie' : 'P' + l}</button>`).join('');
@@ -1410,6 +1518,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             countTo($('statSoon'), state.shops.filter(s => (s.status || 'WKRÓTCE') === 'WKRÓTCE').length);
             renderLevels();
             renderCatShowcase();
+            const nAct = (state.category !== 'all') + (state.level !== 'all') + (state.status !== 'all') + (state.sort !== 'lokal');
+            $('filtersBadge').textContent = nAct; $('filtersBadge').classList.toggle('hidden', !nAct);
 
             const c = $('shopsContainer');
             if (!state.shops.length) {
@@ -1420,8 +1530,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             const list = filteredShops();
             const shown = state.expanded ? list : list.slice(0, DEFAULT_VISIBLE);
             c.innerHTML = shown.map(sk => shopCard(sk)).join('');
-            $('resultsCount').textContent = `${list.length} z ${state.shops.length}`;
-            $('resultsCountMobile').textContent = `${list.length} z ${state.shops.length}`;
+            $('resultsCount').textContent = `Wyświetlono ${list.length} z ${state.shops.length} lokali`;
             $('noResultsAlert').classList.toggle('hidden', list.length > 0);
             const more = list.length > DEFAULT_VISIBLE;
             $('toggleShopsContainer').classList.toggle('hidden', !more);
@@ -1436,15 +1545,16 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                 <div class="rounded-3xl p-[1.5px] grad-bg shadow-2xl"><div class="rounded-[calc(1.5rem-1.5px)] bg-ink-900 p-7 relative max-h-[90vh] overflow-y-auto">
                     <button data-action="close-shop" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-white hover:bg-white/5"><svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     <div class="flex items-center gap-4 mb-5">
-                        ${catBadge(cat)}
+                        ${shopLogo(sk, cat, true)}
                         <div>
                             <span class="text-[10px] font-black tracking-widest uppercase text-violet-300">${esc(sk.lokal || 'Brak boksu')}</span>
                             <h3 class="font-display text-2xl font-extrabold text-white">${esc(sk.nazwa || 'Bez nazwy')}</h3>
                         </div>
                     </div>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-extrabold border ${st.pill} uppercase tracking-wider mb-4"><span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${esc(sk.status || 'WKRÓTCE')}</span>
-                    ${safeUrl(sk.obraz) ? `<img src="${esc(safeUrl(sk.obraz))}" alt="" class="w-full h-44 object-cover rounded-2xl mb-4">` : ''}<p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line mb-5">${esc(sk.opis || 'Brak opisu działalności.')}</p>
+                    <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line mb-5">${esc(sk.opis || 'Brak opisu działalności.')}</p>
                     ${row('Właściciel', sk.wlasciciel)}${row('Kategoria', cat.nazwa)}${row('Poziom', 'Poziom ' + (sk.poziom ?? 0))}${row('Rozmiar', sk.rozmiar)}${row('Godziny otwarcia', sk.godziny)}
+                    ${locBlock(sk)}
                     <div class="mt-6 grid grid-cols-[1fr_auto_auto] gap-2">
                         <button data-action="copy-warp" class="py-3 rounded-xl btn-grad text-white text-sm font-bold">Kopiuj teleport</button>
                         <button data-action="fav" data-id="${esc(sk.id)}" class="fav-btn ${isFav(sk.id) ? 'on' : ''} w-12 rounded-xl border border-white/10 bg-white/5 text-slate-300 flex items-center justify-center" aria-label="Ulubione"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
@@ -1476,6 +1586,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         }
 
         function renderLevels() {
+            renderGuestMap();
             const levels = [...new Set(['0', '1', '2', ...state.shops.map(s => String(s.poziom ?? 0))])].sort();
             const grads = ['from-blue-500/25', 'from-violet-500/25', 'from-pink-500/25'];
             $('levelsGrid').innerHTML = levels.map((l, i) => {
@@ -1590,6 +1701,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
 
         // ================== PANEL ==================
 const NAV_META = {
+            lokalizacja: ['Lokalizacja lokali', 'Zaznacz na mapie, gdzie leży każdy lokal'],
+            zamowienia: ['Przyjmij zamówienie', 'Kreator krok po kroku: płatność, klient, lokal'],
             przeglad: ['Przegląd', 'Podsumowanie centrum i szybkie skróty'],
             lokale: ['Lokale', 'Dodawaj, edytuj i usuwaj sklepy'],
             finanse: ['Płatności', 'Rejestr wpłat i kontrola opłat za lokale'],
@@ -1605,7 +1718,7 @@ const NAV_META = {
             if (!state.user) return;
             document.querySelectorAll('#panelModal [data-perm]').forEach(el => {
                 const p = el.dataset.perm;
-                const ok = p === 'boss' ? isBoss() : p === 'moj' ? !isBoss() && (state.user.rola === 'pracownik' || myShops().length > 0) : can(p);
+                const ok = p === 'boss' ? isBoss() : p === 'moj' ? !isBoss() && (state.user.rola === 'pracownik' || myShops().length > 0) : p === 'zamowienia' ? (can('platnosci') && can('lokale')) : can(p);
                 el.classList.toggle('hidden', !ok);
             });
         }
@@ -1622,7 +1735,7 @@ const NAV_META = {
             if (!$('finMonth').value) $('finMonth').value = thisMonth();
             if (!$('finFilterMonth').value) $('finFilterMonth').value = thisMonth();
             fillShopSelect(); renderAdminShops(); renderAccounts(); renderFinances(); renderCatAdmin(); renderEmployee();
-            switchTab(allowed.includes(state.lastTab) ? state.lastTab : allowed[0]);
+            switchTab(allowed.includes(state.lastTab) ? state.lastTab : (allowed.includes('przeglad') ? 'przeglad' : allowed[0]));
         }
 
         function renderOverview() {
@@ -1649,6 +1762,8 @@ const NAV_META = {
             $('panelSaveBtn').classList.toggle('hidden', tab !== 'strona');
             if (tab === 'strona') fillSettingsForm();
             if (tab === 'przeglad') renderOverview();
+            if (tab === 'zamowienia') renderOrders();
+            if (tab === 'lokalizacja') renderLoc();
             closeNav(); $('panelMain').scrollTop = 0;
         }
 
@@ -1666,13 +1781,14 @@ const NAV_META = {
                     <td class="py-3 px-4 font-bold text-white">${sk.wyroznione ? '' : ''}${esc(sk.nazwa || 'Bez nazwy')}</td>
                     <td class="py-3 px-4 whitespace-nowrap">${esc(cat.nazwa)}</td>
                     <td class="py-3 px-4 text-slate-400">${sk.przypisanyPracownik ? esc(sk.przypisanyPracownik) : '<span class="opacity-40">brak</span>'}</td>
+                    <td class="py-3 px-4"><button data-loc="goto" data-id="${esc(sk.id)}" class="text-[10px] font-bold ${sk.mapa ? 'text-emerald-300' : 'text-amber-300'} hover:underline">${sk.mapa ? '📍 P' + esc(sk.poziom ?? 0) : 'brak – dodaj'}</button></td>
                     <td class="py-3 px-4"><select data-action="quick-status" data-id="${esc(sk.id)}" class="bg-transparent border rounded-md px-1.5 py-1 text-[10px] font-bold ${st.pill}">${['OTWARTE', 'WKRÓTCE', 'ZAMKNIĘTE'].map(o => `<option ${o === (sk.status || 'WKRÓTCE') ? 'selected' : ''}>${o}</option>`).join('')}</select></td>
                     <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
                         <button data-action="edit-shop" data-id="${esc(sk.id)}" class="text-[10px] font-bold text-violet-300 bg-violet-500/10 border border-violet-500/25 px-2.5 py-1 rounded-lg hover:bg-violet-500/25">Edytuj</button>
                         <button data-action="copy-shop" data-id="${esc(sk.id)}" class="mini !text-[10px] !py-1">Kopiuj</button>
                         <button data-action="delete-shop" data-id="${esc(sk.id)}" class="text-[10px] font-bold text-rose-300 bg-rose-500/10 border border-rose-500/25 px-2.5 py-1 rounded-lg hover:bg-rose-500/25">Usuń</button>
                     </td></tr>`;
-            }).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-500">Brak lokali.</td></tr>`;
+            }).join('') : `<tr><td colspan="7" class="py-6 text-center text-slate-500">Brak lokali.</td></tr>`;
         }
 
         function editShop(id) {
@@ -1692,13 +1808,14 @@ const NAV_META = {
             $('formShopFeatured').checked = !!sk.wyroznione;
             $('formShopDesc').value = sk.opis || '';
             $('formShopImg').value = sk.obraz || '';
+            $('shopFormBox').open = true;
             $('shopFormTitle').textContent = `Edycja: ${sk.nazwa || 'lokal'}`;
             $('formCancelBtn').classList.remove('hidden');
             $('adminStoreForm').closest('.overflow-y-auto').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetShopForm() {
-            $('adminStoreForm').reset(); $('formShopId').value = '';
+            $('adminStoreForm').reset(); $('formShopId').value = ''; $('shopFormBox').open = false;
             $('shopFormTitle').textContent = 'Dodaj nowy lokal';
             $('formCancelBtn').classList.add('hidden');
         }
@@ -1775,6 +1892,7 @@ const NAV_META = {
 
         // ---------- Finanse ----------
         function renderFinances() {
+            renderOrders();
             if (!canPay()) return;
             const m = $('finFilterMonth').value || thisMonth();
             const monthList = state.finances.filter(f => f.miesiac === m);
@@ -1976,7 +2094,7 @@ function renderAccounts() {
                 case 'level': state.level = el.dataset.level; state.expanded = false; return renderShops();
                 case 'toggle-shops': state.expanded = !state.expanded; return renderShops();
                 case 'reset-filters':
-                    state.category = 'all'; state.level = 'all'; state.status = 'all'; $('statusFilter').value = 'all'; $('shopSearch').value = ''; return renderShops();
+                    state.category = 'all'; state.level = 'all'; state.status = 'all'; state.sort = 'lokal'; $('statusFilter').value = 'all'; $('sortSelect').value = 'lokal'; $('shopSearch').value = ''; return renderShops();
 
                 case 'edit-shop': return editShop(id);
                 case 'reset-shop-form': return resetShopForm();
@@ -2108,7 +2226,7 @@ function renderAccounts() {
         $('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderShops(); });
         $('adminShopSearch').addEventListener('input', renderAdminShops);
         $('adminShopCat').addEventListener('change', renderAdminShops);
-        $('filtersToggle').addEventListener('click', () => $('filtersMore').classList.toggle('hidden'));
+        $('filtersToggle').addEventListener('click', () => { const o = $('filtersMore').classList.toggle('open'); $('filtersToggle').classList.toggle('on', o); $('filtersToggle').setAttribute('aria-expanded', o); });
 
         // Reflektor pod kursorem
         document.addEventListener('pointermove', (e) => {
@@ -2240,7 +2358,7 @@ function renderAccounts() {
             const ids = new Set(ok.map(f => f.lokalId).filter(Boolean));
             return state.shops.filter(s => {
                 const who = [s.wlasciciel, s.przypisanyPracownik].filter(Boolean).map(x => x.toLowerCase());
-                return who.length && !ids.has(s.id) && !who.some(x => payers.has(x));
+                return who.length && !s.naZawsze && !ids.has(s.id) && !who.some(x => payers.has(x));
             });
         }
         function resetFinForm() {
@@ -2354,6 +2472,259 @@ function renderAccounts() {
             const r = t.getBoundingClientRect();
             t.style.transform = `perspective(600px) rotateY(${((e.clientX - r.left) / r.width - .5) * 16}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 16}deg) translateY(-4px)`;
         });
+
+        // ================== MAPA LOKALI ==================
+        const lad = (x, y, w, h, n = 5) => `<g class="mdeco"><rect x="${x}" y="${y}" width="${w}" height="${h}"/>${[...Array(n)].map((_, i) => `<path d="M${x} ${y + (i + 1) * h / (n + 1)}h${w}"/>`).join('')}</g>`;
+        const FLOOR_FOOT = 'M70,212H1975V1080H1455V745C1250,745 1130,600 1130,478H70Z';
+        const FLOORS = {
+            '0': {
+                name: 'Piętro 0', foot: FLOOR_FOOT,
+                zones: [
+                    { id: '0A', d: 'M70,212H1815V292H70Z', lx: 940, ly: 262 }, { id: '0B', d: 'M70,370H1130V478H70Z', lx: 600, ly: 432 },
+                    { id: '0C', d: 'M1885,212H1975V1080H1825L1823,590L1888,478Z', lx: 1930, ly: 800, rot: 1 }, { id: '0D', d: 'M1455,745H1677L1680,1080H1455Z', lx: 1566, ly: 930 }],
+                voids: [],
+                deco: lad(1152, 372, 28, 118) + '<path class="mdeco" d="M1398,400H1523V497H1481V437H1398Z"/><text x="1460" y="540" class="mlbl sm">Informacja</text><text x="1255" y="640" class="mlbl sm" transform="rotate(32 1255 640)">Wejście</text>'
+            },
+            '1': {
+                name: 'Piętro 1', foot: FLOOR_FOOT,
+                zones: [
+                    { id: '1A', d: 'M70,212H1133V292H70Z', lx: 600, ly: 262 }, { id: '1B', d: 'M70,370H1130V478H70Z', lx: 600, ly: 432 },
+                    { id: '1C', d: 'M1208,212H1975V1080H1825L1822,610C1822,430 1760,340 1608,290H1208Z', lx: 1420, ly: 262 },
+                    { id: '1D', d: 'M1458,607L1604,630L1676,760L1678,1080H1455L1455,745Z', lx: 1566, ly: 930 }],
+                voids: [
+                    { d: 'M1208,368C1400,375 1490,410 1603,545L1608,630L1676,760L1678,1080H1825L1822,610C1822,430 1760,340 1608,290H1208Z', t: 'Piętro 0', tx: 1720, ty: 720 },
+                    { d: 'M1130,478C1130,600 1250,745 1455,745L1458,607C1440,540 1410,490 1330,470C1290,460 1250,452 1208,448V478Z', t: 'Piętro 0', tx: 1300, ty: 620 },
+                    { d: 'M1133,212H1208V370H1133Z', t: 'WC', tx: 1170, ty: 300 }],
+                deco: lad(1068, 430, 46, 28, 3) + lad(1160, 478, 36, 44, 3) + lad(1492, 665, 30, 96)
+            }
+        };
+        const nextLokal = () => 'Lokal #' + String(Math.max(0, ...state.shops.map(s => parseInt((String(s.lokal || '').match(/\d+/) || [0])[0], 10) || 0)) + 1).padStart(2, '0');
+        const initials = (n) => { const w = String(n || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || '?').slice(0, 2)).toUpperCase(); };
+        const pinOf = (s, action) => ({ id: s.id, x: s.mapa.x, y: s.mapa.y, c: catColor(catOf(s.kategoria || 'inne')), name: `${s.nazwa || 'Lokal'} · ${s.lokal || ''}`, ini: initials(s.nazwa), img: s.obraz, act: action });
+        let _pn = 0;
+        const pinSvg = (p, sel, mode) => {
+            const cid = 'pc' + (++_pn), img = safeUrl(p.img);
+            return `<g class="mpin ${p.id === sel ? 'sel' : ''}" ${p.act ? `data-action="${p.act}"` : mode === 'loc' ? 'data-loc="sel"' : ''} data-id="${esc(p.id)}" transform="translate(${p.x},${p.y})"><title>${esc(p.name)}</title><circle r="58" class="mpin-halo" fill="${p.c}"/><g class="mpin-b"><clipPath id="${cid}"><circle r="26"/></clipPath><circle r="42" fill="#07080f" stroke="${p.c}" stroke-width="7"/><circle r="33" fill="none" stroke="${p.c}" stroke-opacity=".4" stroke-width="2"/><circle r="26" fill="${p.c}" fill-opacity=".22"/>${img ? `<image href="${esc(img)}" x="-26" y="-26" width="52" height="52" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})" onerror="this.style.display='none';this.nextElementSibling.style.display=''"/>` : ''}<text class="mpin-l" y="9" ${img ? 'style="display:none"' : ''}>${esc(p.ini || '')}</text></g></g>`;
+        };
+        const pinsFor = (fl, action) => state.shops.filter(s => s.mapa && String(s.poziom ?? 0) === fl).map(s => pinOf(s, action));
+
+        function mapSvg(fl, o = {}) {
+            const F = FLOORS[fl]; if (!F) return '';
+            const pins = [...(o.pins || [])];
+            if (o.temp) pins.push({ id: '_t', x: o.temp.x, y: o.temp.y, c: '#22d3ee', name: 'Nowy lokal', ini: '★' });
+            const sel = o.temp ? '_t' : o.sel;
+            return `<svg class="fmap" data-mode="${o.mode || 'guest'}" data-floor="${fl}" viewBox="${o.vb || '40 190 1960 900'}" style="${o.mini ? '' : 'min-width:860px;'}width:100%" role="img" aria-label="${F.name}">
+                <path class="mfoot" d="${F.foot}"/>
+                ${F.voids.map(v => `<path class="mvoid" d="${v.d}"/><text x="${v.tx}" y="${v.ty}" class="mlbl sm">${v.t}</text>`).join('')}
+                ${F.zones.map(z => `<path class="mzone" data-zone="${z.id}" d="${z.d}"/><text x="${z.lx}" y="${z.ly}" class="mlbl"${z.rot ? ` transform="rotate(90 ${z.lx} ${z.ly})"` : ''}>lokale</text>`).join('')}
+                ${F.deco}
+                ${[...pins].sort((x, y) => (x.id === sel) - (y.id === sel)).map(p => pinSvg(p, sel, o.mode)).join('')}
+            </svg>`;
+        }
+        const floorTabs = (cur, attr, extra = '') => Object.keys(FLOORS).map(k => `<button type="button" ${attr}="${k}" data-v="${k}" class="mfloor ${cur === k ? 'on' : ''}">${FLOORS[k].name}</button>`).join('') + extra;
+
+        // ---- mapa dla gości ----
+        const gm = { floor: '0', hl: null };
+        function renderGuestMap() {
+            const box = $('guestMap'); if (!box) return;
+            const placed = state.shops.filter(s => s.mapa && FLOORS[String(s.poziom ?? 0)]), here = pinsFor(gm.floor, 'open-shop');
+            const cats = [...new Set(state.shops.filter(s => s.mapa && String(s.poziom ?? 0) === gm.floor).map(s => s.kategoria || 'inne'))].map(id => catOf(id));
+            box.innerHTML = `<div class="glass rounded-3xl p-4 sm:p-6"><div class="flex flex-wrap items-center gap-2 mb-4">${floorTabs(gm.floor, 'data-gm')}<span class="ml-auto text-[11px] text-slate-500">Kliknij pinezkę, aby zobaczyć sklep</span></div>
+                <div class="overflow-x-auto scroll-thin rounded-2xl border border-white/5 bg-black/30">${mapSvg(gm.floor, { mode: 'guest', pins: here, sel: gm.hl })}</div>
+                <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[11px] text-slate-400">${cats.map(c => `<span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:${catColor(c)}"></i>${esc(c.nazwa)}</span>`).join('')}<span class="ml-auto">${placed.length} z ${state.shops.length} lokali zaznaczono na mapie</span></div></div>`;
+        }
+        const locBlock = (sk) => {
+            const fl = String(sk.poziom ?? 0);
+            if (!sk.mapa || !FLOORS[fl]) return '<div class="mt-5 rounded-xl border border-white/5 bg-white/[.03] px-4 py-3 text-xs text-slate-400">📍 Lokalizacja: brak lokalu na mapie.</div>';
+            return `<div class="mt-5"><div class="lbl">Lokalizacja · ${FLOORS[fl].name}</div><div class="rounded-2xl overflow-hidden border border-white/5 bg-black/30">${mapSvg(fl, { mode: 'guest', mini: true, pins: [pinOf(sk)], sel: sk.id, vb: `${sk.mapa.x - 480} ${sk.mapa.y - 250} 960 500` })}</div><button data-gm="show" data-id="${esc(sk.id)}" class="mt-2 text-xs font-bold text-violet-300 hover:text-white">Pokaż na całej mapie →</button></div>`;
+        };
+
+        // ---- panel: lokalizacja lokali ----
+        const loc = { sel: null, floor: '0', filter: 'all', q: '' };
+        function renderLoc() {
+            if (!$('locList') || !can('lokale')) return;
+            const q = loc.q.toLowerCase(), list = state.shops.filter(s => (loc.filter === 'all' || !s.mapa) && (!q || [s.nazwa, s.lokal, s.wlasciciel].join(' ').toLowerCase().includes(q)));
+            const none = state.shops.filter(s => !s.mapa).length, sk = state.shops.find(s => s.id === loc.sel);
+            $('locChips').innerHTML = `<button data-loc="filter" data-v="all" class="mfloor ${loc.filter === 'all' ? 'on' : ''}">Wszystkie (${state.shops.length})</button><button data-loc="filter" data-v="none" class="mfloor ${loc.filter === 'none' ? 'on' : ''}">Bez lokalizacji (${none})</button>`;
+            $('locList').innerHTML = list.map(s => `<button data-loc="sel" data-id="${esc(s.id)}" class="loc-row ${s.id === loc.sel ? 'on' : ''}"><span class="min-w-0"><b class="block text-white truncate">${esc(s.nazwa || 'Bez nazwy')}</b><span class="text-[10px] text-slate-500">${esc(s.lokal || '')}</span></span>${s.mapa ? `<span class="text-[10px] font-bold text-emerald-300 whitespace-nowrap">📍 P${esc(s.poziom ?? 0)}</span>` : '<span class="text-[10px] font-bold text-amber-300 whitespace-nowrap">brak</span>'}</button>`).join('') || '<p class="text-xs text-slate-500 p-3">Brak lokali.</p>';
+            $('locHint').innerHTML = !sk ? 'Wybierz lokal z listy, a potem kliknij na mapie miejsce, w którym leży.' : `<b class="text-white">${esc(sk.nazwa)}</b> · ${sk.mapa ? `zaznaczony na piętrze ${esc(sk.poziom ?? 0)}. Kliknij na mapie, aby go przenieść.` : '<span class="text-amber-300">brak lokalizacji.</span> Kliknij na mapie miejsce lokalu.'}${sk.mapa ? ' <button data-loc="clear" class="mini red ml-2">Usuń lokalizację</button>' : ''}`;
+            $('locTabs').innerHTML = floorTabs(loc.floor, 'data-loc="floor"');
+            $('locMap').innerHTML = mapSvg(loc.floor, { mode: 'loc', pins: pinsFor(loc.floor), sel: loc.sel });
+        }
+        async function mapPick(mode, fl, x, y, z) {
+            if (mode === 'ord') return ordKeep(() => { ord.f.mapa = { x, y, z }; ord.f.poziom = fl; ord.later = false; ord.mfloor = fl; ordRender(); });
+            if (mode !== 'loc') return;
+            if (!loc.sel) return toast('Najpierw wybierz lokal z listy po lewej.', 'err');
+            try { await updateDoc(doc(db, 'sklepy', loc.sel), { mapa: { x, y, z }, poziom: parseInt(fl, 10) }); toast('Zapisano lokalizację.'); } catch (err) { toast(err.message, 'err'); }
+        }
+        document.addEventListener('click', async (e) => {
+            const t = e.target;
+            const g = t.closest('[data-gm]');
+            if (g) {
+                if (g.dataset.gm === 'floor') { gm.floor = g.dataset.v; gm.hl = null; return renderGuestMap(); }
+                const sk = state.shops.find(s => s.id === g.dataset.id); if (!sk) return;
+                gm.floor = String(sk.poziom ?? 0); gm.hl = sk.id; renderGuestMap(); closeModal('shopModal'); $('guestMap').scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+            }
+            const l = t.closest('[data-loc]');
+            if (l) {
+                const a = l.dataset.loc;
+                if (a === 'filter') loc.filter = l.dataset.v;
+                else if (a === 'floor') loc.floor = l.dataset.v;
+                else if (a === 'sel') { loc.sel = l.dataset.id; const sk = state.shops.find(s => s.id === loc.sel); if (sk?.mapa) loc.floor = String(sk.poziom ?? 0); }
+                else if (a === 'clear') { try { await updateDoc(doc(db, 'sklepy', loc.sel), { mapa: null }); toast('Usunięto lokalizację.'); } catch (err) { toast(err.message, 'err'); } }
+                else if (a === 'goto') { loc.sel = l.dataset.id; const sk = state.shops.find(s => s.id === loc.sel); loc.floor = String(sk?.poziom ?? 0); switchTab('lokalizacja'); }
+                return renderLoc();
+            }
+            const z = t.closest?.('.fmap .mzone'); if (!z || t.closest('.mpin')) return;
+            const svg = z.closest('svg'); if (svg.dataset.mode === 'guest') return;
+            const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+            const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+            mapPick(svg.dataset.mode, svg.dataset.floor, Math.round(p.x), Math.round(p.y), z.dataset.zone);
+        });
+        document.getElementById('locSearch')?.addEventListener('input', (e) => { loc.q = e.target.value; renderLoc(); });
+
+        // ================== PRZYJMIJ ZAMÓWIENIE (kreator) ==================
+        const ORD_STEPS = ['Rozmiar', 'Płatność', 'Klient', 'Dane lokalu', 'Wprowadzenie'];
+        const ord = { step: 0, size: '', forever: false, ok: {}, nick: '', name: '', desc: '', f: {}, saving: false, done: null };
+        const ordTiers = () => (state.settings.cennik || []).map(p => ({ name: p.nazwa, opis: p.opis, price: Number(parsePrice(p.cena)) || 0 }));
+        const ordPrice = () => { const t = ordTiers().find(x => x.name === ord.size); return t ? t.price * (ord.forever ? 5 : 1) : 0; };
+        const ordNote = () => ord.size + (ord.forever ? ' + na zawsze' : '');
+        const ordReset = () => Object.assign(ord, { later: false, mfloor: '0', lokalNo: '', step: 0, size: '', forever: false, ok: {}, nick: '', name: '', desc: '', f: { poziom: '0', kategoria: state.settings.kategorie[0]?.id || 'inne', status: 'WKRÓTCE' }, saving: false, done: null });
+        const cpBtn = (txt) => `<button type="button" data-ord="copy" data-v="${esc(txt)}" class="mini">Kopiuj</button>`;
+        const chk = (key, label) => `<label class="ord-chk ${ord.ok[key] ? 'on' : ''}"><input type="checkbox" data-ord-chk="${key}" ${ord.ok[key] ? 'checked' : ''}><span>${label}</span></label>`;
+
+        function ordOpen() {
+            if (!(can('platnosci') && can('lokale'))) return toast('Potrzebujesz uprawnień: Płatności oraz Lokale.', 'err');
+            ordReset(); let w = $('ordWiz');
+            if (!w) { w = document.createElement('div'); w.id = 'ordWiz'; document.body.appendChild(w); }
+            w.className = 'fixed inset-0 z-[68] flex flex-col bg-ink-950'; w.style.display = ''; ordRender();
+        }
+        const ordLokalNo = () => (ord.lokalNo ||= nextLokal());
+        const ordKeep = (fn) => { const sc = $('ordWiz')?.querySelector('.overflow-y-auto'), y = sc ? sc.scrollTop : 0; fn(); const n = $('ordWiz')?.querySelector('.overflow-y-auto'); if (n) n.scrollTop = y; };
+        const ordMapBlock = () => { const fl = ord.mfloor, m = ord.f.mapa;
+            return `<div class="mt-4 mb-5"><div class="lbl">Lokalizacja lokalu *</div><div class="flex gap-2 mb-2 flex-wrap">${Object.keys(FLOORS).map(k => `<button type="button" data-ord="mfloor" data-v="${k}" class="mfloor ${fl === k && !ord.later ? 'on' : ''}">${FLOORS[k].name}</button>`).join('')}<button type="button" data-ord="later" class="mfloor ${ord.later ? 'on' : ''}">Dodam później</button></div>
+            ${ord.later ? '<p class="text-xs text-amber-300 py-3">Lokal zapisze się z informacją „brak lokalizacji”. Dodasz ją potem w zakładce Lokalizacja lokali.</p>' : `<p class="text-xs text-slate-400 mb-2">Kliknij na mapie miejsce, w którym leży lokal (strefy „lokale”).</p><div class="overflow-x-auto scroll-thin rounded-xl border border-white/5 bg-black/30">${mapSvg(fl, { mode: 'ord', pins: pinsFor(fl), temp: m && String(ord.f.poziom) === fl ? m : null })}</div>`}
+            ${m ? `<p class="text-xs text-emerald-300 mt-2">✓ Zaznaczono na piętrze ${esc(ord.f.poziom)}.</p>` : ''}</div>`; };
+        const ordClose = () => { const w = $('ordWiz'); if (w) w.style.display = 'none'; };
+
+        function ordRender() {
+            const w = $('ordWiz'), st = ord.step, f = ord.f, last = st === ORD_STEPS.length - 1;
+            let body = '';
+            if (ord.done) {
+                body = `<div class="text-center py-10"><div class="ord-ok">✓</div><h3 class="font-display text-2xl font-bold text-white mt-5">Zamówienie przyjęte!</h3>
+                <p class="text-sm text-slate-400 mt-2">Lokal <b class="text-white">${esc(ord.done.nazwa)}</b> (${esc(ord.done.lokal)}) dla <b class="text-white">${esc(ord.done.nick)}</b> został dodany do katalogu${ord.done.loc ? ' i zaznaczony na mapie' : ' (brak lokalizacji – dodasz ją w zakładce Lokalizacja lokali)'}.<br>Wpłata <b class="text-emerald-300">${money(ord.done.kwota)}</b> trafiła do płatności z notatką „${esc(ord.done.note)}”.</p>
+                <div class="flex justify-center gap-3 mt-8"><button data-ord="new" class="px-6 py-3 rounded-xl btn-grad text-white text-sm font-bold">Nowe zamówienie</button><button data-ord="close" class="px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-white">Zamknij</button></div></div>`;
+            } else if (st === 0) {
+                body = `<h3 class="ord-h">1. Jaki lokal i na jak długo?</h3><p class="ord-p">Zapytaj klienta o rozmiar lokalu oraz czy wynajmuje go na miesiąc, czy na zawsze (cena ×5).</p>
+                <div class="grid sm:grid-cols-2 gap-3 mt-5">${ordTiers().map(t => `<button type="button" data-ord="size" data-v="${esc(t.name)}" class="ord-card ${ord.size === t.name ? 'on' : ''}"><b class="block text-white text-base">${esc(t.name)}</b><span class="text-xs text-slate-400">${esc(t.opis || '')}</span><span class="block font-display text-xl font-extrabold mt-2 grad-text">${money(t.price)}<small class="text-[10px] text-slate-500 font-bold"> / mies.</small></span></button>`).join('')}</div>
+                <div class="grid grid-cols-2 gap-3 mt-5"><button type="button" data-ord="per" data-v="m" class="ord-card text-center ${!ord.forever ? 'on' : ''}"><b class="text-white">Na miesiąc</b><span class="block text-xs text-slate-400">cena podstawowa</span></button><button type="button" data-ord="per" data-v="f" class="ord-card text-center ${ord.forever ? 'on' : ''}"><b class="text-white">Na zawsze</b><span class="block text-xs text-slate-400">5× cena miesięczna</span></button></div>
+                <div class="ord-sum mt-6"><span class="lbl !mb-0">Do zapłaty</span><b class="font-display text-4xl font-extrabold text-white">${ord.size ? money(ordPrice()) : '—'}</b><span class="text-xs text-slate-400">${ord.size ? esc(ordNote()) : 'wybierz rozmiar lokalu'}</span></div>`;
+            } else if (st === 1) {
+                body = `<h3 class="ord-h">2. Pieniądze</h3><p class="ord-p">Klient płaci za lokal <b class="text-white">${esc(ordNote())}</b>.</p>
+                <div class="ord-sum my-5"><span class="lbl !mb-0">Kwota</span><b class="font-display text-4xl font-extrabold text-emerald-300">${money(ordPrice())}</b>${cpBtn(String(ordPrice()))}</div>
+                <div class="space-y-3">${chk('pay1', `Przyjąłem <b>${money(ordPrice())}</b> od klienta`)}${chk('pay2', 'Przelałem całą kwotę na <b>bank wyspy</b>')}</div>`;
+            } else if (st === 2) {
+                body = `<h3 class="ord-h">3. Dane klienta</h3><p class="ord-p">Wszystkie trzy pola są obowiązkowe.</p>
+                <div class="space-y-4 mt-5"><div><label class="lbl">Nick klienta</label><input data-ord-in="nick" class="field" list="payersDatalist" value="${esc(ord.nick)}" placeholder="nick z Minecrafta"></div>
+                <div><label class="lbl">Nazwa lokalu *</label><input data-ord-in="name" class="field" value="${esc(ord.name)}" placeholder="np. Pizzeria u Maćka"></div>
+                <div><label class="lbl">Co będzie sprzedawane? (opis) *</label><textarea data-ord-in="desc" rows="3" class="field resize-y" placeholder="np. pizza, napoje, zestawy rodzinne…">${esc(ord.desc)}</textarea></div></div>`;
+            } else if (st === 3) {
+                const row = (l, inner) => `<tr><th>${l}</th><td>${inner}</td></tr>`, inp = (k, ph = '') => `<input data-ord-f="${k}" class="field" value="${esc(f[k] || '')}" placeholder="${ph}">`;
+                const sel = (k, opts) => `<select data-ord-f="${k}" class="field">${opts.map(o => `<option value="${esc(o[0])}" ${String(f[k]) === String(o[0]) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+                body = `<h3 class="ord-h">4. Uzupełnij dane lokalu</h3><p class="ord-p">Nazwa, opis i rozmiar są już wpisane. Dopisz resztę:</p>${ordMapBlock()}
+                <table class="ord-tbl mt-4"><tbody>
+                ${row('Nazwa lokalu', `<b class="text-white">${esc(ord.name)}</b>`)}${row('Rozmiar', `<b class="text-white">${esc(ord.size)}</b>`)}
+                ${row('Poziom', sel('poziom', [['0', 'Poziom 0'], ['1', 'Poziom 1'], ['2', 'Poziom 2']]))}
+                ${row('Kategoria', sel('kategoria', state.settings.kategorie.map(c => [c.id, c.nazwa])))}${row('Status', sel('status', [['WKRÓTCE', 'WKRÓTCE'], ['OTWARTE', 'OTWARTE'], ['ZAMKNIĘTE', 'ZAMKNIĘTE']]))}
+                ${row('Godziny otwarcia', inp('godziny', 'np. 16:00–22:00'))}${row('Właściciel', inp('wlasciciel', ord.nick))}${row('Pracownik (nick)', inp('pracownik', 'opcjonalnie'))}
+                ${row('Logo (URL)', inp('obraz', 'https://… (opcjonalnie)'))}${row('Wyróżniony', `<label class="flex items-center gap-2 text-sm"><input type="checkbox" data-ord-f="wyroznione" ${f.wyroznione ? 'checked' : ''}> tak</label>`)}
+                </tbody></table>`;
+            } else {
+                const cmd = `/coop ${ord.nick}`;
+                body = `<h3 class="ord-h">5. Wprowadź klienta</h3><p class="ord-p">Ostatni krok – po kliknięciu „Zakończ” lokal i wpłata zapiszą się automatycznie.</p>
+                <div class="ord-sum my-5"><span class="lbl !mb-0">Lokal</span><b class="font-display text-3xl font-extrabold text-white">${esc(ordLokalNo())} · poziom ${esc(f.poziom || 0)}</b><span class="text-xs text-slate-400">${esc(ord.name)} · klient ${esc(ord.nick)}</span></div>
+                ${f.mapa ? `<div class="rounded-2xl overflow-hidden border border-white/5 bg-black/30 mb-5">${mapSvg(String(f.poziom), { mode: 'guest', mini: true, temp: f.mapa, pins: pinsFor(String(f.poziom)), vb: `${f.mapa.x - 480} ${f.mapa.y - 250} 960 500` })}</div>` : '<div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 mb-5">📍 Brak lokalizacji – lokal zostanie zapisany bez miejsca na mapie. Dodasz je później w zakładce Lokalizacja lokali.</div>'}<div class="ord-sum mb-5"><span class="lbl !mb-0">Komenda</span><code class="font-mono text-lg text-white">${esc(cmd)}</code>${cpBtn(cmd)}</div>
+                <div class="space-y-3">${chk('tp', `Zaprowadziłem klienta do lokalu <b>${esc(ordLokalNo())}</b>`)}${chk('coop', `Nadałem <b>${esc(cmd)}</b>`)}${chk('perm', 'Ustawiłem uprawnienia coop: <b>tylko budowanie i niszczenie</b>')}</div>`;
+            }
+            const stepper = ORD_STEPS.map((n, i) => `<div class="ord-st ${i === st && !ord.done ? 'cur' : ''} ${i < st || ord.done ? 'ok' : ''}"><i>${i < st || ord.done ? '✓' : i + 1}</i><span>${n}</span></div>`).join('');
+            w.innerHTML = `<div class="h-16 flex items-center gap-3 px-4 sm:px-8 border-b border-white/5 flex-shrink-0"><div class="font-display font-bold text-white text-lg">Przyjmij zamówienie</div><button data-ord="close" class="ml-auto px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-slate-200">✕ Anuluj</button></div>
+            <div class="ord-steps">${stepper}</div>
+            <div class="flex-1 overflow-y-auto scroll-thin px-4 sm:px-8 py-6"><div class="max-w-2xl mx-auto">${body}</div></div>
+            ${ord.done ? '' : `<div class="flex-shrink-0 border-t border-white/5 px-4 sm:px-8 py-4 bg-black/40"><div class="max-w-2xl mx-auto flex items-center justify-between gap-3"><button data-ord="back" class="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-white ${st ? '' : 'invisible'}">← Wstecz</button><span class="text-sm font-bold text-slate-400">${ord.size ? money(ordPrice()) : ''}</span><button data-ord="next" ${ord.saving ? 'disabled' : ''} class="px-7 py-3 rounded-xl btn-grad text-white text-sm font-bold disabled:opacity-50">${last ? (ord.saving ? 'Zapisuję…' : 'Zakończ i zapisz ✓') : 'Dalej →'}</button></div></div>`}`;
+        }
+
+        function ordValid() {
+            const f = ord.f;
+            if (ord.step === 0 && !ord.size) return toast('Wybierz rozmiar lokalu.', 'err'), false;
+            if (ord.step === 1 && !(ord.ok.pay1 && ord.ok.pay2)) return toast('Potwierdź przyjęcie pieniędzy i przelew na bank wyspy.', 'err'), false;
+            if (ord.step === 2 && !(ord.nick.trim() && ord.name.trim() && ord.desc.trim())) return toast('Podaj nick, nazwę lokalu i opis – to pola obowiązkowe.', 'err'), false;
+            if (ord.step === 3 && !(f.mapa || ord.later)) return toast('Zaznacz lokal na mapie albo wybierz „Dodam później”.', 'err'), false;
+            if (ord.step === 4 && !(ord.ok.tp && ord.ok.coop && ord.ok.perm)) return toast('Zaznacz wszystkie kroki wprowadzenia klienta.', 'err'), false;
+            return true;
+        }
+
+        async function ordFinish() {
+            const f = ord.f, lokal = ordLokalNo();
+            ord.saving = true; ordRender();
+            const id = 'boks_' + Date.now(), kwota = ordPrice(), note = ordNote(), nick = ord.nick.trim();
+            try {
+                await setDoc(doc(db, 'sklepy', id), { nazwa: ord.name.trim(), lokal, poziom: parseInt(f.poziom, 10) || 0, wlasciciel: (f.wlasciciel || '').trim() || nick, przypisanyPracownik: (f.pracownik || '').trim(), kategoria: f.kategoria, rozmiar: ord.size, status: f.status, godziny: (f.godziny || '').trim(), wyroznione: !!f.wyroznione, opis: ord.desc.trim(), obraz: (f.obraz || '').trim(), naZawsze: ord.forever, mapa: f.mapa ? { x: f.mapa.x, y: f.mapa.y, z: f.mapa.z } : null, zrodlo: 'zamowienie' });
+                await addDoc(collection(db, 'finanse'), { miesiac: thisMonth(), nick, kwota, notatka: note, lokalId: id, zaplacone: true, dataWplaty: new Date().toISOString(), dodal: state.user.nick, zrodlo: 'zamowienie' });
+                ord.done = { nazwa: ord.name.trim(), lokal, nick, kwota, note, loc: !!f.mapa }; ord.saving = false; ordRender(); toast('Zamówienie zapisane.');
+            } catch (err) { ord.saving = false; ordRender(); toast('Błąd zapisu: ' + err.message, 'err'); }
+        }
+
+        async function ordDelete(fid) {
+            const f = state.finances.find(x => x.id === fid); if (!f || !isBoss()) return;
+            if (!await ask({ title: 'Usunąć zamówienie?', text: `Wpłata ${money(f.kwota)} od „${f.nick}” zniknie z płatności i statystyk.`, ok: 'Usuń', danger: true })) return;
+            try {
+                await deleteDoc(doc(db, 'finanse', fid));
+                const sk = state.shops.find(z => z.id === f.lokalId);
+                if (sk && await ask({ title: 'Usunąć też lokal?', text: `„${sk.nazwa}” zniknie z katalogu i mapy. Anuluj, aby go zostawić.`, ok: 'Usuń lokal', danger: true })) await deleteDoc(doc(db, 'sklepy', sk.id));
+                toast('Zamówienie usunięte.');
+            } catch (err) { toast(err.message, 'err'); }
+        }
+        function renderOrders() {
+            if (!$('ordStats')) return;
+            const m = thisMonth(), list = state.finances.filter(x => x.zrodlo === 'zamowienie'), mo = list.filter(x => x.miesiac === m && x.zaplacone !== false);
+            $('ordStats').innerHTML = `<div class="box stat"><div class="lbl">Zamówienia w tym miesiącu</div><div class="font-display text-3xl font-bold text-white">${mo.length}</div></div><div class="box stat"><div class="lbl">Przychód z zamówień</div><div class="font-display text-3xl font-bold text-emerald-300">${money(mo.reduce((a, x) => a + (Number(x.kwota) || 0), 0))}</div></div>`;
+            $('ordRecent').innerHTML = list.slice(0, 40).map(x => { const sk = state.shops.find(z => z.id === x.lokalId);
+                const lc = !sk ? '<span class="text-slate-600">lokal usunięty</span>' : sk.mapa ? `<span class="text-emerald-300">📍 piętro ${esc(sk.poziom ?? 0)}</span>` : '<span class="text-amber-300">brak lokalizacji</span>';
+                return `<div class="py-3 flex flex-wrap items-center gap-x-4 gap-y-2"><div class="min-w-0 flex-1"><b class="text-white">${esc(x.nick)}</b><span class="text-slate-400"> · ${esc(sk?.nazwa || '—')}</span><span class="block text-[10px] text-slate-500">${esc(x.notatka || '')} · ${esc(x.miesiac)} · ${lc}</span></div><b class="text-emerald-300">${money(x.kwota)}</b><div class="flex flex-wrap gap-1.5">${sk ? `<button data-ord="loc" data-v="${esc(sk.id)}" class="mini">Lokalizacja</button><button data-ord="edit" data-v="${esc(sk.id)}" class="mini">Edytuj lokal</button>` : ''}${canPay() ? `<button data-ord="pay" data-v="${esc(x.id)}" class="mini">Płatność</button>` : ''}${isBoss() ? `<button data-ord="del" data-v="${esc(x.id)}" class="mini red">Usuń</button>` : ''}</div></div>`; }).join('') || '<div class="py-6 text-center text-slate-500">Brak zamówień.</div>';
+        }
+
+        document.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-ord]'); if (!b) return;
+            const a = b.dataset.ord, v = b.dataset.v;
+            if (a === 'open' || a === 'new') return ordOpen();
+            if (a === 'close') return ordClose();
+            if (a === 'copy') { navigator.clipboard?.writeText(v).then(() => toast('Skopiowano: ' + v), () => toast(v, 'info')); return; }
+            if (a === 'mfloor') return ordKeep(() => { ord.mfloor = v; ord.later = false; ordRender(); });
+            if (a === 'later') return ordKeep(() => { ord.later = !ord.later; ordRender(); });
+            if (a === 'loc') { loc.sel = v; const k = state.shops.find(z => z.id === v); loc.floor = String(k?.poziom ?? 0); return switchTab('lokalizacja'); }
+            if (a === 'edit') { switchTab('lokale'); return editShop(v); }
+            if (a === 'pay') { switchTab('finanse'); return editPayment(v); }
+            if (a === 'del') return ordDelete(v);
+            if (a === 'size') { ord.size = v; return ordRender(); }
+            if (a === 'per') { ord.forever = v === 'f'; return ordRender(); }
+            if (a === 'back') { ord.step = Math.max(0, ord.step - 1); return ordRender(); }
+            if (a === 'next') {
+                if (ord.saving || !ordValid()) return;
+                if (ord.step === ORD_STEPS.length - 1) return ordFinish();
+                if (ord.step === 2 && !ord.f.wlasciciel) ord.f.wlasciciel = ord.nick.trim();
+                ord.step++; ordRender(); $('ordWiz').querySelector('.overflow-y-auto').scrollTop = 0;
+            }
+        });
+        document.addEventListener('input', (e) => {
+            const t = e.target; if (!t.closest?.('#ordWiz')) return;
+            if (t.dataset.ordIn) ord[t.dataset.ordIn] = t.value;
+            if (t.dataset.ordF) ord.f[t.dataset.ordF] = t.type === 'checkbox' ? t.checked : t.value;
+        });
+        document.addEventListener('change', (e) => {
+            const t = e.target; if (!t.closest?.('#ordWiz') || !t.dataset.ordChk) return;
+            ord.ok[t.dataset.ordChk] = t.checked; t.closest('label').classList.toggle('on', t.checked);
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('ordWiz') && $('ordWiz').style.display !== 'none' && $('dlg').classList.contains('hidden')) ordClose(); });
 
         // Przywrócenie sesji
         const saved = store.get('chob_session');
