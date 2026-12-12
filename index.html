@@ -10,7 +10,7 @@
     <meta property="og:image" content="https://imgur.com/kt0OeAH.png">
     <meta property="og:url" content="https://centrumhandloweob.github.io/ch">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#f4f6fb">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -379,7 +379,7 @@ body.editing .reveal{opacity:1;transform:none}
 </style>
 <script id="upgrade-head">
 (function(){
-var D={"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#000000", "txt": "#ffffff", "glass": 72, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kategorie": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true}, R=document.documentElement;
+var D={"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#f4f6fb", "txt": "#171a2b", "glass": 92, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kategorie": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true}, R=document.documentElement;
 function rgb(h){h=String(h||'#000').replace('#','');if(h.length==3)h=h.replace(/./g,'$&$&');var n=parseInt(h,16)||0;return [n>>16&255,n>>8&255,n&255];}
 window.__txt=function(){var t=window.__T||{};document.querySelectorAll('[data-t]').forEach(function(el){
  var p=el.dataset.t.split('.'),v=(t[p[0]]||{})[p[1]];if(el.dataset.o===undefined)el.dataset.o=el.textContent;el.textContent=v?v:el.dataset.o;});};
@@ -387,7 +387,11 @@ window.__tag=function(){
  ['zalety','kroki','mapa','sklepy','oferta','faq','galeria'].forEach(function(k){var e=document.querySelector('[data-t="'+k+'.e"]');if(e&&e.closest('section'))e.closest('section').dataset.sec=k;});
  var m=document.getElementById('marqueeTrack');if(m&&m.parentElement)m.parentElement.dataset.sec='marquee';};
 window.__look=function(w,t,save){
- w=Object.assign({},D,w||{});var st=R.style,a=rgb(w.a1),b=rgb(w.a2);
+ w=Object.assign({},D,w||{});
+ var lum=function(h){var c=rgb(h);return .299*c[0]+.587*c[1]+.114*c[2];};
+ if(lum(w.bg)<160){w.bg=D.bg;w.glass=D.glass;}
+ if(lum(w.txt)>140)w.txt=D.txt;
+ var st=R.style,a=rgb(w.a1),b=rgb(w.a2);
  st.setProperty('--a1',w.a1);st.setProperty('--a2',w.a2);st.setProperty('--a1c',a.join(','));st.setProperty('--a2c',b.join(','));
  st.setProperty('--bg',w.bg);st.setProperty('--txt',w.txt);st.setProperty('--glass',w.glass/100);
  st.setProperty('--fd',"'"+w.font+"'");st.setProperty('--fs',w.fs+'%');st.setProperty('--spd',w.speed/100);
@@ -404,6 +408,50 @@ var c=null;try{c=JSON.parse(localStorage.getItem('chob_look2'));}catch(e){}
 window.__T=c&&c.t||{};window.__look(c&&c.w);
 })();
 </script>
+<style id="light-theme">
+:root{color-scheme:light;--ln:#dfe3ee;--sf:#fff;--mut:#59607a}
+html body .glass,html body .cat-tile,html body .box,html body .ord-card,html body .ord-sum{background:var(--sf)!important;border-color:var(--ln)!important;box-shadow:0 8px 28px -18px rgba(30,40,90,.25)}
+html body :is(.bg-black\/30,.bg-black\/40,.bg-white\/\[\.02\],.bg-white\/\[\.03\]){background-color:var(--sf)!important}
+html body :is(.bg-white\/5,.bg-white\/10){background-color:#eef0f7!important}
+html body :is(.bg-ink-900,.bg-ink-950,.bg-ink-900\/95,.bg-ink-900\/80,.bg-ink-950\/70){background-color:var(--sf)!important}
+html body :is(.border-white\/5,.border-white\/10,.border-white\/15,.divide-white\/5>*){border-color:var(--ln)!important}
+html body :is(.text-white,.text-slate-200,.text-slate-300){color:var(--txt)!important}
+html body :is(.text-slate-400,.text-slate-500,.text-slate-600,.lbl,.ord-p,.ord-st,.nav-lbl){color:var(--mut)!important}
+html body :is(.btn-grad,.btn-grad *,.grad-bg.text-white,.chip.active,.chip.active *,.ftoggle.on,.mfloor.on,.bg-rose-600,#panelNav .tab-btn.active,#panelNav .tab-btn.active *,.bnav .active,.bnav .active *){color:#fff!important}
+html body :is(.text-cyan-200,.text-cyan-300,.text-cyan-400){color:#0e7490!important}
+html body :is(.text-emerald-200,.text-emerald-300,.text-emerald-400,.ord-st.ok){color:#047857!important}
+html body :is(.text-rose-200,.text-rose-300,.text-rose-400,.mini.red){color:#be123c!important}
+html body :is(.text-amber-200,.text-amber-300,.text-amber-400){color:#b45309!important}
+html body :is(.text-pink-200,.text-pink-300,.text-pink-400){color:#be185d!important}
+html body :is(.text-violet-200,.text-violet-300,.text-violet-400){color:#6d28d9!important}
+html body .field{background:#fff!important;color:var(--txt)!important;border-color:#cdd3e3!important}
+html body .field:focus{border-color:var(--a1)!important}
+html body .field::placeholder{color:#8b92a8!important}
+html body select.field option{background:#fff}
+html body .toggle{background:#c5cbdb}
+html body .toggle:is(input:checked+*){background:var(--a2)}
+html body :is(.mini,.mfloor:not(.on),.shop-logo,.ico-tile){background:#eef0f7!important;color:var(--txt)!important}
+html body :is(.ord-tbl th,.ord-tbl td,.ord-chk,.ord-h,.ord-st.cur){color:var(--txt)!important}
+html body .ord-st i{background:#e4e7f1}
+html body :is(#editBar,#ordWiz,#panelModal){background:#f4f6fb!important;color:var(--txt)}
+html body .aurora{opacity:.14!important}
+html body :is(.bg-grid,.bg-image){opacity:.05}
+body::before{display:none!important}
+html body .fmap .mfoot{fill:#e9ecf5!important;stroke:#aab2ca!important}
+html body .fmap :is(.mzone,.mvoid){fill:#fff!important;stroke:#aab2ca!important}
+html body .fmap .mlbl{fill:#59607a!important}
+html body #intro,html body .door{background:#f4f6fb!important}
+html body :is(#introName,.intro-sub,.intro-skip){color:var(--txt)!important}
+html body .intro-core{background:#fff}
+/* panel */
+html body #panelNav{background:#fff!important;box-shadow:8px 0 30px -24px rgba(30,40,90,.35)}
+html body #panelNav .tab-btn{color:var(--mut)!important;border-radius:.8rem}
+html body #panelNav .tab-btn:hover{background:#eef0f7!important;color:var(--txt)!important}
+html body #panelNav .tab-btn:is(.active,.tab-cta){background:var(--grad)!important;color:#fff!important}
+html body #panelNav .tab-cta *{color:#fff!important}
+html body #panelModal header{background:rgba(255,255,255,.9)!important}
+html body #panelModal tbody tr:hover{background:#f6f7fc}
+</style>
 </head>
 <body class="relative min-h-screen font-sans antialiased selection:bg-fuchsia-500 selection:text-white">
 
@@ -818,6 +866,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                         <button data-action="close-panel" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-slate-300">Strona</button>
                         <button data-action="logout" class="py-2 rounded-xl bg-white/5 hover:bg-rose-500/15 border border-white/10 text-[11px] font-bold text-slate-300 flex items-center justify-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>Wyloguj</button>
                     </div>
+                    <button id="logoutAllBtn" data-action="logout-all" class="hidden w-full py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/25 text-[11px] font-bold text-rose-300">Wyloguj ze wszystkich urządzeń</button>
                 </div>
             </aside>
             <div class="flex-1 min-w-0 flex flex-col">
@@ -1102,6 +1151,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
                                     <button type="submit" class="px-6 py-2.5 rounded-xl btn-grad text-white text-xs font-bold">Dodaj konto</button>
                                 </form>
                             </div>
+                            <input id="accSearch" type="search" class="field sm:!w-80" placeholder="Szukaj pracownika po nicku" aria-label="Szukaj pracownika po nicku">
                             <div class="overflow-x-auto rounded-2xl border border-white/5 scroll-thin">
                                 <table class="w-full min-w-[720px] text-left text-xs text-slate-300 bg-black/30">
                                     <thead><tr class="bg-white/5 text-slate-400 uppercase tracking-wider text-[10px]">
@@ -1184,7 +1234,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         // ================== KONFIGURACJA ==================
         const BOSS_NICK = 'kubagood';
         // SHA-256 hasła szefa. Aby zmienić hasło: policz SHA-256 nowego hasła i wklej tutaj.
-        const BOSS_HASH = '4592e71925e624ccd05efa64246bc8d238cdcbea991c0e5afa9d46e89a27e4fd';
+        const BOSS_HASH = 'b9be6a6d635b158f93b3239ecb0bc865ba390bf2fa0c92d5afc7d0a1d7f284e4';
         const DEFAULT_VISIBLE = 6;
 
         const DEFAULTS = {
@@ -1240,7 +1290,7 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             ],
             napisy: {},
             cta: { tytul: 'Zgłoś chęć wynajmu lokalu', opis: 'Zgłoszenia przyjmujemy przez ticket na naszym serwerze Discord. Odpowiadamy zwykle w ciągu doby.', przycisk: 'Złóż wniosek przez Discord' },
-            wyglad: {"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#000000", "txt": "#ffffff", "glass": 72, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kategorie": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true},
+            wyglad: {"a1": "#38b6ff", "a2": "#ff4d9d", "bg": "#f4f6fb", "txt": "#171a2b", "glass": 92, "font": "Playfair Display", "fs": 100, "radius": "soft", "glow": 35, "bgimg": 6, "speed": 100, "grid": true, "particles": false, "stars": true, "cursor": false, "tilt": true, "grain": false, "shine": false, "vignette": true, "sparks": false, "progress": true, "intro": true, "gradanim": true, "sec_marquee": true, "sec_zalety": true, "sec_kategorie": true, "sec_kroki": true, "sec_mapa": true, "sec_sklepy": true, "sec_galeria": true, "sec_oferta": true, "sec_faq": true},
             teksty: {"zalety": {"e": "", "h": ""}, "kroki": {"e": "", "h": ""}, "mapa": {"e": "", "h": ""}, "sklepy": {"e": "", "h": ""}, "galeria": {"e": ""}, "oferta": {"e": "", "h": ""}, "faq": {"e": "", "h": ""}, "przyciski": {"btn1": "", "btn2": ""}},
             stopka: '© 2026 Centrum Handlowe OB. Wszelkie prawa zastrzeżone.'
         };
@@ -1629,7 +1679,10 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
             const btn = $('authSubmitBtn'); btn.disabled = true; btn.style.opacity = .6;
             try {
                 if (state.loginMode) {
-                    if (lower === BOSS_NICK && await sha256(pass) === BOSS_HASH) return loginSuccess({ nick, rola: 'boss', perms: [] });
+                    if (lower === BOSS_NICK && await sha256(pass) === BOSS_HASH) {
+                        const s = await getDoc(bossSessionRef());
+                        return loginSuccess({ nick, rola: 'boss', perms: [], sv: s.data()?.wersja || 0 });
+                    }
                     const snap = await getDoc(doc(db, 'konta', lower));
                     if (!snap.exists()) return toast('Niepoprawny nick lub hasło.', 'err');
                     const d = snap.data();
@@ -1662,6 +1715,8 @@ window.__T=c&&c.t||{};window.__look(c&&c.w);
         }
         function loginSuccess(user, silent = false) {
             state.user = { nick: user.nick, rola: user.rola, perms: user.perms || [] };
+            // wersja sesji - pozwala wylogować konto szefa na wszystkich urządzeniach
+            if (user.nick.toLowerCase() === BOSS_NICK) state.user.sv = user.sv || 0;
             store.set('chob_session', state.user);
             $('loggedOutButtons').classList.add('hidden');
             $('loggedInButtons').classList.remove('hidden'); $('loggedInButtons').classList.add('flex');
@@ -1731,10 +1786,12 @@ const NAV_META = {
             if (!allowed.length) return toast('To konto nie ma jeszcze żadnych uprawnień.', 'err');
             $('panelBrand').textContent = state.settings.nazwa || 'Centrum';
             $('panelUser').innerHTML = `<span class="w-9 h-9 rounded-xl ico-tile flex items-center justify-center text-[11px] font-bold text-white">${esc(state.user.nick.slice(0, 2).toUpperCase())}</span><div class="min-w-0"><div class="text-sm font-bold text-white truncate">${esc(state.user.nick)}</div><div class="text-[10px] text-slate-500">${esc(roleLabel(state.user))}</div></div>`;
+            $('logoutAllBtn').classList.toggle('hidden', state.user.nick.toLowerCase() !== BOSS_NICK);
             openModal('panelModal');
             if (!$('finMonth').value) $('finMonth').value = thisMonth();
             if (!$('finFilterMonth').value) $('finFilterMonth').value = thisMonth();
             fillShopSelect(); renderAdminShops(); renderAccounts(); renderFinances(); renderCatAdmin(); renderEmployee();
+            state.lastTab ||= store.get('chob_tab');
             switchTab(allowed.includes(state.lastTab) ? state.lastTab : (allowed.includes('przeglad') ? 'przeglad' : allowed[0]));
         }
 
@@ -1755,6 +1812,7 @@ const NAV_META = {
         }
 
         function switchTab(tab) {
+            store.set('chob_tab', tab);
             state.lastTab = tab;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
             document.querySelectorAll('.pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== tab));
@@ -1967,6 +2025,13 @@ function renderAccounts() {
             }).join('') : `<tr><td colspan="5" class="py-6 text-center text-slate-500">Brak kont. Dodaj pierwszego pracownika powyżej.</td></tr>`;
         }
 
+        const filterAccounts = () => {
+            const q = $('accSearch').value.trim().toLowerCase();
+            $('accountsTableBody').querySelectorAll('tr').forEach(tr => tr.hidden = !!q && !tr.cells[0].textContent.toLowerCase().includes(q));
+        };
+        $('accSearch').addEventListener('input', filterAccounts);
+        new MutationObserver(filterAccounts).observe($('accountsTableBody'), { childList: true });
+
         $('accountForm').addEventListener('submit', async (e) => {
             e.preventDefault(); if (!isBoss()) return;
             const nick = $('accNick').value.trim(), pass = $('accPass').value, rola = $('accRole').value, lower = nick.toLowerCase();
@@ -2082,6 +2147,15 @@ function renderAccounts() {
                 case 'close-auth': return closeModal('authModal');
                 case 'toggle-auth': return setAuthMode(!state.loginMode);
                 case 'logout': return logout();
+                case 'logout-all': {
+                    if (state.user?.nick.toLowerCase() !== BOSS_NICK) return;
+                    if (!await ask({ title: 'Wylogować wszędzie?', text: 'Konto zostanie wylogowane na wszystkich urządzeniach, także na tym.', ok: 'Wyloguj wszędzie', danger: true })) return;
+                    try {
+                        await setDoc(bossSessionRef(), { wersja: Date.now() });
+                        if (state.user) { logout(); toast('Konto wylogowano ze wszystkich urządzeń.', 'info'); }
+                    } catch (err) { toast('Nie udało się wylogować: ' + err.message, 'err'); }
+                    return;
+                }
                 case 'open-panel': return openPanel();
                 case 'close-panel': return closeModal('panelModal');
                 case 'open-shop': return openShop(id);
@@ -2447,9 +2521,20 @@ function renderAccounts() {
 
         // ================== V3: SESJA NA ŻYWO ==================
         let accUnsub = null;
+        const bossSessionRef = () => doc(db, 'ustawienia', 'sesja_szefa');
         function watchAccount() {
             accUnsub?.(); accUnsub = null;
-            const u = state.user; if (!u || u.nick.toLowerCase() === BOSS_NICK) return;
+            const u = state.user; if (!u) return;
+            if (u.nick.toLowerCase() === BOSS_NICK) {
+                accUnsub = onSnapshot(bossSessionRef(), (snap) => {
+                    // czekamy na dane potwierdzone przez serwer
+                    if (!state.user || snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
+                    if ((snap.data()?.wersja || 0) !== (state.user.sv || 0)) {
+                        logout(); toast('Konto wylogowano ze wszystkich urządzeń.', 'info');
+                    }
+                }, () => {});
+                return;
+            }
             accUnsub = onSnapshot(doc(db, 'konta', u.nick.toLowerCase()), (snap) => {
                 if (!state.user) return;
                 if (!snap.exists()) { if (!snap.metadata?.fromCache) { logout(); toast('Twoje konto zostało usunięte.', 'err'); } return; }
@@ -2807,7 +2892,7 @@ function renderAccounts() {
 (function(){
 var R=document.documentElement;
 window.__tag();window.__txt();
-var PRE={klasyk:{a1:'#38b6ff',a2:'#ff4d9d',bg:'#000000'},chlodny:{a1:'#5ec8ff',a2:'#f0abfc',bg:'#02030a'},cieply:{a1:'#7dd3fc',a2:'#ff2e88',bg:'#070308'},granat:{a1:'#4aa3ff',a2:'#ff6fae',bg:'#01030d'}};
+var PRE={klasyk:{a1:'#38b6ff',a2:'#ff4d9d',bg:'#f4f6fb'},chlodny:{a1:'#5ec8ff',a2:'#f0abfc',bg:'#f1f8fd'},cieply:{a1:'#7dd3fc',a2:'#ff2e88',bg:'#fdf4f8'},granat:{a1:'#4aa3ff',a2:'#ff6fae',bg:'#eef2fc'}};
 function collect(){var w={},t={};
  document.querySelectorAll('[data-set^="wyglad."]').forEach(function(e){w[e.dataset.set.slice(7)]=e.type==='checkbox'?e.checked:e.value;});
  document.querySelectorAll('[data-set^="teksty."]').forEach(function(e){var p=e.dataset.set.slice(7).split('.');(t[p[0]]=t[p[0]]||{})[p[1]]=e.value;});
@@ -2822,4 +2907,4 @@ document.addEventListener('click',function(e){
 })();
 </script>
 </body>
-</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               </html>
